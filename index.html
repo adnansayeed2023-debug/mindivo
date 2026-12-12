@@ -159,13 +159,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const grid=document.getElementById('grid'),count=document.getElementById('count'),upd=document.getElementById('upd');
 const dlg=document.getElementById('dlg'),vid=document.getElementById('vid');
 let all=[],live=[],sig='',cur=0;
+async function fromFile(){const r=await fetch('videos.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 async function getData(){
   if(C.SUPABASE_URL){
-    const r=await fetch(C.SUPABASE_URL+'/rest/v1/videos?select=*&order=episode.asc',{headers:{apikey:C.SUPABASE_KEY,Authorization:'Bearer '+C.SUPABASE_KEY},cache:'no-store'});
-    if(!r.ok)throw new Error(r.status);return r.json();
+    try{
+      const r=await fetch(C.SUPABASE_URL+'/rest/v1/'+(C.TABLE||'mindivo_videos')+'?select=episode,series,title,status,video_url,thumb_url&order=episode.asc',{headers:{apikey:C.SUPABASE_KEY},cache:'no-store'});
+      if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length)return d}
+    }catch(e){}
   }
-  const r=await fetch('videos.json?t='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw new Error(r.status);return r.json();
+  return fromFile();
 }
 function render(){
   live=all.filter(v=>v.status==='live'&&v.video_url);
