@@ -1,0 +1,82 @@
+[
+ {
+  "episode": 1,
+  "title": "ইচ্ছাশক্তি\nনাকি পথ?",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "live",
+  "video_url": "v/short-01.mp4",
+  "thumb_url": "img/short-01.jpg"
+ },
+ {
+  "episode": 2,
+  "title": "অ্যাটমিক হ্যাবিটস\nবইটা কী নিয়ে?",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "live",
+  "video_url": "v/short-02.mp4",
+  "thumb_url": "img/short-02.jpg"
+ },
+ {
+  "episode": 3,
+  "title": "প্রতিদিন ১%\nএক বছরে ৩৭ গুণ",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "live",
+  "video_url": "v/short-03.mp4",
+  "thumb_url": "img/short-03.jpg"
+ },
+ {
+  "episode": 4,
+  "title": "লক্ষ্য নয়,\nসিস্টেম",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "live",
+  "video_url": "v/short-04.mp4",
+  "thumb_url": "img/short-04.jpg"
+ },
+ {
+  "episode": 5,
+  "title": "প্রতিটি অভ্যাসের\n৪টি ধাপ",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "soon",
+  "video_url": null,
+  "thumb_url": null
+ },
+ {
+  "episode": 6,
+  "title": "অভ্যাসকে\nআকর্ষণীয় করুন",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "live",
+  "video_url": "v/short-06.mp4",
+  "thumb_url": "img/short-06.jpg"
+ },
+ {
+  "episode": 7,
+  "title": "দুই মিনিটের\nনিয়ম",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "live",
+  "video_url": "v/short-07.mp4",
+  "thumb_url": "img/short-07.jpg"
+ },
+ {
+  "episode": 8,
+  "title": "পরপর দুবার\nনয়",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "live",
+  "video_url": "v/short-08.mp4",
+  "thumb_url": "img/short-08.jpg"
+ },
+ {
+  "episode": 9,
+  "title": "বইটির\nদুর্বলতা কোথায়?",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "live",
+  "video_url": "v/short-09.mp4",
+  "thumb_url": "img/short-09.jpg"
+ },
+ {
+  "episode": 10,
+  "title": "বইটা কি\nআপনার জন্য?",
+  "series": "অ্যাটমিক হ্যাবিটস",
+  "status": "live",
+  "video_url": "v/short-10.mp4",
+  "thumb_url": "img/short-10.jpg"
+ }
+]

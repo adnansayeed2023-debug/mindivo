@@ -58,7 +58,7 @@ nav ul a{text-decoration:none;color:#d9d2c3;font-weight:500}nav ul a:hover{color
 <h1>পড়ুন। ভাবুন।<span>বিকশিত হোন।</span></h1>
 <p>বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।</p>
 <div class="acts">
-<button class="btn fill" data-play="0">▶ প্রথম ভিডিও দেখুন</button>
+<a class="btn fill" href="#shorts">▶ ভিডিও দেখুন</a>
 <a class="btn line" href="#shorts">সব ভিডিও</a>
 </div>
 </div>
@@ -82,6 +82,7 @@ nav ul a{text-decoration:none;color:#d9d2c3;font-weight:500}nav ul a:hover{color
 .meta h3{font-size:20px;white-space:pre-line}
 .meta small{color:var(--soft);font-size:14px}
 .card.soon{cursor:default;opacity:.7}.card.soon:hover{transform:none;box-shadow:none}
+.upd{color:var(--soft);font-size:14px;margin:20px 0 0}
 .soon .thumb{display:grid;place-items:center;color:var(--gold);font-family:"Tiro Bangla";font-size:22px}
 </style>
 <section class="series" id="shorts"><div class="wrap">
@@ -91,6 +92,7 @@ nav ul a{text-decoration:none;color:#d9d2c3;font-weight:500}nav ul a:hover{color
 <span class="count" id="count"></span>
 </div>
 <div class="grid" id="grid"></div>
+<p class="upd" id="upd"></p>
 </div></section>
 
 <style>
@@ -148,31 +150,50 @@ dialog::backdrop{background:rgba(5,10,18,.88)}
 <button class="pn nx" id="nx" aria-label="পরের ভিডিও">›</button>
 </dialog>
 
+<script src="config.js"></script>
 <script>
 {
-const S=[
-[1,'ইচ্ছাশক্তি\nনাকি পথ?'],[2,'অ্যাটমিক হ্যাবিটস\nবইটা কী নিয়ে?'],[3,'প্রতিদিন ১%\nএক বছরে ৩৭ গুণ'],
-[4,'লক্ষ্য নয়,\nসিস্টেম'],[5,'প্রতিটি অভ্যাসের\n৪টি ধাপ',1],[6,'অভ্যাসকে\nআকর্ষণীয় করুন'],
-[7,'দুই মিনিটের\nনিয়ম'],[8,'পরপর দুবার\nনয়'],[9,'বইটির\nদুর্বলতা কোথায়?'],[10,'বইটা কি\nআপনার জন্য?']];
+const C=window.MINDIVO_CONFIG||{REFRESH_SECONDS:20};
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const pad=n=>String(n).padStart(2,'0');
-const live=S.filter(s=>!s[2]);
-document.getElementById('count').textContent=bn(live.length)+'টি ভিডিও';
-document.getElementById('grid').innerHTML=S.map(([n,t,soon])=>soon?
-`<div class="card soon"><div class="thumb"><span class="num">পর্ব ${bn(n)}</span>শীঘ্রই আসছে</div><div class="meta"><h3>${t}</h3><small>অ্যাটমিক হ্যাবিটস · ${bn(n)}/১০</small></div></div>`:
-`<button class="card" data-play="${live.findIndex(s=>s[0]===n)}" aria-label="${t.replace('\n',' ')} দেখুন"><div class="thumb"><img src="img/short-${pad(n)}.jpg" alt="" loading="lazy"><span class="num">পর্ব ${bn(n)}</span><span class="pl">▶</span></div><div class="meta"><h3>${t}</h3><small>অ্যাটমিক হ্যাবিটস · ${bn(n)}/১০</small></div></button>`).join('');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid'),count=document.getElementById('count'),upd=document.getElementById('upd');
 const dlg=document.getElementById('dlg'),vid=document.getElementById('vid');
-let cur=0;
-const load=i=>{cur=(i+live.length)%live.length;const n=pad(live[cur][0]);vid.src=`v/short-${n}.mp4`;vid.poster=`img/short-${n}.jpg`;vid.play().catch(()=>{})};
+let all=[],live=[],sig='',cur=0;
+async function getData(){
+  if(C.SUPABASE_URL){
+    const r=await fetch(C.SUPABASE_URL+'/rest/v1/videos?select=*&order=episode.asc',{headers:{apikey:C.SUPABASE_KEY,Authorization:'Bearer '+C.SUPABASE_KEY},cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);return r.json();
+  }
+  const r=await fetch('videos.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);return r.json();
+}
+function render(){
+  live=all.filter(v=>v.status==='live'&&v.video_url);
+  count.textContent=bn(live.length)+'টি ভিডিও';
+  grid.innerHTML=all.map(v=>{
+    const n=bn(v.episode),t=esc(v.title),s=esc(v.series||'');
+    if(v.status!=='live'||!v.video_url)return `<div class="card soon"><div class="thumb"><span class="num">পর্ব ${n}</span>শীঘ্রই আসছে</div><div class="meta"><h3>${t}</h3><small>${s} · ${n}/${bn(all.length)}</small></div></div>`;
+    const i=live.indexOf(v);
+    return `<button class="card" data-play="${i}" aria-label="${t} দেখুন"><div class="thumb">${v.thumb_url?`<img src="${esc(v.thumb_url)}" alt="" loading="lazy">`:''}<span class="num">পর্ব ${n}</span><span class="pl">▶</span></div><div class="meta"><h3>${t}</h3><small>${s} · ${n}/${bn(all.length)}</small></div></button>`}).join('');
+}
+async function refresh(){
+  try{
+    const d=await getData();const s=JSON.stringify(d);
+    if(s!==sig){sig=s;all=d;if(!dlg.open)render();}
+    const t=new Date();upd.textContent='সর্বশেষ আপডেট: '+bn(t.toLocaleTimeString('en-GB'));
+  }catch(e){upd.textContent='আপডেট পাওয়া যায়নি, আবার চেষ্টা হচ্ছে…'}
+}
+const load=i=>{if(!live.length)return;cur=(i+live.length)%live.length;const v=live[cur];vid.src=v.video_url;vid.poster=v.thumb_url||'';vid.play().catch(()=>{})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;dlg.showModal();load(+b.dataset.play)});
 const close=()=>{vid.pause();dlg.close()};
 document.getElementById('x').onclick=close;
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
-dlg.addEventListener('close',()=>vid.pause());
+dlg.addEventListener('close',()=>{vid.pause();render()});
 document.getElementById('pv').onclick=()=>load(cur-1);
 document.getElementById('nx').onclick=()=>load(cur+1);
 vid.addEventListener('ended',()=>load(cur+1));
 document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')load(cur+1);if(e.key==='ArrowLeft')load(cur-1)});
+refresh();setInterval(refresh,(C.REFRESH_SECONDS||20)*1000);
 }
 </script>
 </body>
