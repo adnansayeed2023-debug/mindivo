@@ -161,9 +161,9 @@ const dlg=document.getElementById('dlg'),vid=document.getElementById('vid');
 let all=[],live=[],sig='',cur=0;
 async function fromFile(){const r=await fetch('videos.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 async function getData(){
-  if(C.SUPABASE_URL){
+  if(C.API){
     try{
-      const r=await fetch(C.SUPABASE_URL+'/rest/v1/'+(C.TABLE||'mindivo_videos')+'?select=episode,series,title,status,video_url,thumb_url&order=episode.asc',{headers:{apikey:C.SUPABASE_KEY},cache:'no-store'});
+      const r=await fetch(C.API,{cache:'no-store'});
       if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length)return d}
     }catch(e){}
   }

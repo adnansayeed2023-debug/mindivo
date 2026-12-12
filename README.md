@@ -9,7 +9,8 @@ Current series: *Atomic Habits — 10 lessons* (YouTube Shorts, 9:16).
 
 ## Dynamic video list
 
-The page reads its video list from data and re-checks it every 20 seconds (no full reload, so a playing video is never interrupted).
+The page asks `/api/videos` for the video list every 20 seconds (no full reload, so a playing video is never interrupted).
 
-- Default: `videos.json` in this repo. Edit it and push; open pages update within 20 s.
-- Database: create the `videos` table with `supabase/schema.sql`, then put the project URL and publishable key in `config.js`.
+- `/api/videos` (Vercel function, `api/videos.js`) reads the `mindivo_videos` table in the Neon Postgres database linked in Vercel → Storage. On first run it creates the table and fills it from `videos.json`.
+- To add or change a video, edit the `mindivo_videos` table in Neon (Vercel → Storage → mindivo-db → Open in Neon → Tables). Open pages update within ~20 s.
+- If the API can't be reached, the page falls back to `videos.json`.
