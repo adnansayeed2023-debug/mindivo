@@ -1,5 +1,5 @@
 // GET /api/videos — MINDIVO video list from the Neon Postgres database.
-// On first run it creates the table and fills it from videos.json.
+// On each cold start it creates the table if needed and syncs new or newly-live episodes from videos.json.
 const { neon } = require('@neondatabase/serverless');
 const seed = require('../videos.json');
 
@@ -16,13 +16,14 @@ async function setup(sql) {
     created_at  timestamptz not null default now(),
     unique (series, episode)
   )`;
-  const [{ n }] = await sql`select count(*)::int as n from mindivo_videos`;
-  if (n === 0) {
-    for (const v of seed) {
-      await sql`insert into mindivo_videos (episode, series, title, status, video_url, thumb_url)
-                values (${v.episode}, ${v.series}, ${v.title}, ${v.status}, ${v.video_url}, ${v.thumb_url})
-                on conflict (series, episode) do nothing`;
-    }
+  // Add new episodes from videos.json, and turn "soon" rows live once videos.json has the video.
+  // Rows you have edited in the database are otherwise left alone.
+  for (const v of seed) {
+    await sql`insert into mindivo_videos (episode, series, title, status, video_url, thumb_url)
+              values (${v.episode}, ${v.series}, ${v.title}, ${v.status}, ${v.video_url}, ${v.thumb_url})
+              on conflict (series, episode) do update
+                set status = excluded.status, video_url = excluded.video_url, thumb_url = excluded.thumb_url
+                where mindivo_videos.status = 'soon' and excluded.status = 'live'`;
   }
 }
 
