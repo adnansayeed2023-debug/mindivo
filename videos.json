@@ -5,7 +5,9 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-01.mp4",
-  "thumb_url": "img/short-01.jpg"
+  "thumb_url": "img/short-01.jpg",
+  "title_en": "Willpower,\nor the path?",
+  "series_en": "Atomic Habits"
  },
  {
   "episode": 2,
@@ -13,7 +15,9 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-02.mp4",
-  "thumb_url": "img/short-02.jpg"
+  "thumb_url": "img/short-02.jpg",
+  "title_en": "Atomic Habits:\nwhat's it about?",
+  "series_en": "Atomic Habits"
  },
  {
   "episode": 3,
@@ -21,7 +25,9 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-03.mp4",
-  "thumb_url": "img/short-03.jpg"
+  "thumb_url": "img/short-03.jpg",
+  "title_en": "1% a day,\n37× in a year",
+  "series_en": "Atomic Habits"
  },
  {
   "episode": 4,
@@ -29,7 +35,9 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-04.mp4",
-  "thumb_url": "img/short-04.jpg"
+  "thumb_url": "img/short-04.jpg",
+  "title_en": "Not goals,\nsystems",
+  "series_en": "Atomic Habits"
  },
  {
   "episode": 5,
@@ -37,7 +45,9 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-05.mp4",
-  "thumb_url": "img/short-05.jpg"
+  "thumb_url": "img/short-05.jpg",
+  "title_en": "The 4 steps\nof every habit",
+  "series_en": "Atomic Habits"
  },
  {
   "episode": 6,
@@ -45,7 +55,9 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-06.mp4",
-  "thumb_url": "img/short-06.jpg"
+  "thumb_url": "img/short-06.jpg",
+  "title_en": "Make habits\nattractive",
+  "series_en": "Atomic Habits"
  },
  {
   "episode": 7,
@@ -53,7 +65,9 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-07.mp4",
-  "thumb_url": "img/short-07.jpg"
+  "thumb_url": "img/short-07.jpg",
+  "title_en": "The two-minute\nrule",
+  "series_en": "Atomic Habits"
  },
  {
   "episode": 8,
@@ -61,7 +75,9 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-08.mp4",
-  "thumb_url": "img/short-08.jpg"
+  "thumb_url": "img/short-08.jpg",
+  "title_en": "Never miss\ntwice",
+  "series_en": "Atomic Habits"
  },
  {
   "episode": 9,
@@ -69,7 +85,9 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-09.mp4",
-  "thumb_url": "img/short-09.jpg"
+  "thumb_url": "img/short-09.jpg",
+  "title_en": "Where the book\nfalls short",
+  "series_en": "Atomic Habits"
  },
  {
   "episode": 10,
@@ -77,6 +95,8 @@
   "series": "অ্যাটমিক হ্যাবিটস",
   "status": "live",
   "video_url": "v/short-10.mp4",
-  "thumb_url": "img/short-10.jpg"
+  "thumb_url": "img/short-10.jpg",
+  "title_en": "Is this book\nfor you?",
+  "series_en": "Atomic Habits"
  }
 ]
