@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mindivo-seven.vercel.app/sitemap.xml
