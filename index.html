@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINDIVO</title>
+<meta name="claude:search" content="Website for MINDIVO, a Bangla YouTube channel of cinematic animated book summaries. Visitors watch a series of ten vertical short videos on the book Atomic Habits, played in a pop-up player. Navy, cream and muted gold editorial look with a monogram logo, like a book channel's home page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Tiro+Bangla&family=Bodoni+Moda:opsz,wght@6..96,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0E1A2B;--cream:#F2EBDC;--gold:#B8975A;--grey:#8B9099;
+--bg:light-dark(#F2EBDC,#0B1522);--ink:light-dark(#0E1A2B,#F2EBDC);--soft:light-dark(#5b6270,#a9adb5);--card:light-dark(#fbf7ee,#13223a);--line:light-dark(#e2d8c3,#24344d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Anek Bangla",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Tiro Bangla",serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 17px "Anek Bangla",sans-serif;text-decoration:none;border:1.5px solid var(--gold);cursor:pointer}
+.btn.fill{background:var(--gold);color:var(--navy)}.btn.line{background:transparent;color:var(--cream)}
+.btn:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--navy);color:var(--cream);position:sticky;top:0;z-index:5;border-bottom:1px solid #22324a}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand b{font:600 22px "Bodoni Moda",serif;letter-spacing:.06em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:#d9d2c3;font-weight:500}nav ul a:hover{color:var(--gold)}
+@media(max-width:640px){nav ul{display:none}}
+</style>
+<nav><div class="wrap">
+<a class="brand" href="#top"><img src="img/logo.png" alt=""><b>MINDIVO</b></a>
+<ul><li><a href="#shorts">ভিডিও</a></li><li><a href="#about">আমাদের কথা</a></li><li><a href="#subscribe">সাবস্ক্রাইব</a></li></ul>
+</div></nav>
+
+<style>
+.hero{background:var(--navy);color:var(--cream);padding:56px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 40%,rgba(184,151,90,.22),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.kick{color:var(--gold);font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(36px,5.2vw,58px)}
+.hero h1 span{display:block;color:var(--gold)}
+.hero p{color:#cfc8b8;max-width:34em;margin:22px 0 30px;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.phone{justify-self:center;width:min(320px,80vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:6px solid #1f2f47;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px var(--gold);background:#000}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding:40px 0 56px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+<div>
+<div class="kick">বাংলায় সিনেমাটিক বুক রিভিউ</div>
+<h1>পড়ুন। ভাবুন।<span>বিকশিত হোন।</span></h1>
+<p>বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।</p>
+<div class="acts">
+<button class="btn fill" data-play="0">▶ প্রথম ভিডিও দেখুন</button>
+<a class="btn line" href="#shorts">সব ভিডিও</a>
+</div>
+</div>
+<div class="phone"><video src="v/short-01.mp4" poster="img/short-01.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+</div></header>
+
+<style>
+.series{padding:72px 0 40px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.head h2{font-size:clamp(30px,4vw,44px)}
+.head p{color:var(--soft);margin:8px 0 0;max-width:36em}
+.count{font:600 15px "Anek Bangla";color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:6px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:22px}
+.card{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,26,43,.18)}
+.thumb{position:relative;aspect-ratio:9/16;background:var(--navy)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .num{position:absolute;top:12px;left:12px;background:var(--navy);color:var(--gold);font:600 14px "Anek Bangla";padding:4px 12px;border-radius:999px;border:1px solid var(--gold)}
+.thumb .pl{position:absolute;inset:auto 12px 12px auto;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:18px}
+.meta{padding:14px 16px 18px}
+.meta h3{font-size:20px;white-space:pre-line}
+.meta small{color:var(--soft);font-size:14px}
+.card.soon{cursor:default;opacity:.7}.card.soon:hover{transform:none;box-shadow:none}
+.soon .thumb{display:grid;place-items:center;color:var(--gold);font-family:"Tiro Bangla";font-size:22px}
+</style>
+<section class="series" id="shorts"><div class="wrap">
+<div class="head">
+<div><h2>অ্যাটমিক হ্যাবিটস: ১০টি শিক্ষা</h2>
+<p>জেমস ক্লিয়ারের বিখ্যাত বই থেকে ছোট অভ্যাস, বড় পরিবর্তনের ১০টি শিক্ষা, প্রতিটি এক মিনিটের মতো।</p></div>
+<span class="count" id="count"></span>
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.about{padding:56px 0 72px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.about img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.about h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:16px}
+.about ul{padding:0;list-style:none;margin:20px 0 0;display:grid;gap:12px}
+.about li{padding-left:22px;position:relative}.about li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="about"><div class="wrap">
+<img src="img/banner.jpg" alt="MINDIVO ব্যানার">
+<div>
+<h2>MINDIVO কী?</h2>
+<p>MINDIVO শিক্ষার্থী ও তরুণ পাঠকদের জন্য একটি বাংলা চ্যানেল। আমরা বইয়ের গভীর ভাবনাগুলোকে ছবি, গতি আর গল্পে সাজাই, যাতে শেখাটা সহজ হয় আর মনে থাকে।</p>
+<ul>
+<li>বুক রিভিউ ও বইয়ের সারসংক্ষেপ</li>
+<li>অভ্যাস, মনোযোগ ও চিন্তাশক্তি</li>
+<li>পড়াশোনা ও ক্যারিয়ারে উন্নতির কৌশল</li>
+<li>প্রতিদিন এক মিনিটে একটি নতুন ভাবনা</li>
+</ul>
+</div>
+</div></section>
+
+<style>
+.cta{background:var(--navy);color:var(--cream);padding:64px 0;text-align:center}
+.cta h2{font-size:clamp(30px,4.4vw,48px)}
+.cta p{color:#cfc8b8;margin:14px auto 28px;max-width:32em}
+footer{background:#08111d;color:#8b9099;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:var(--cream);font:600 16px "Bodoni Moda",serif;letter-spacing:.06em}
+</style>
+<section class="cta" id="subscribe"><div class="wrap">
+<h2>ভালো লাগলে সাথে থাকুন</h2>
+<p>নতুন ভিডিও পেতে ইউটিউবে MINDIVO সাবস্ক্রাইব করুন, লাইক দিন, আর কমেন্টে আপনার ভাবনা লিখুন।</p>
+<a class="btn fill" href="https://www.youtube.com/channel/UCoLCwM7lCeWnmlbIL-k5_Xg?sub_confirmation=1">ইউটিউবে সাবস্ক্রাইব করুন</a>
+</div></section>
+<footer><div class="wrap"><span><b>MINDIVO</b> · Read. Think. Evolve.</span><span>© ২০২৬ MINDIVO</span></div></footer>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(5,10,18,.88)}
+.player{position:relative;width:min(420px,92vw,calc(88vh*9/16));aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--gold)}
+.player video{width:100%;height:100%;display:block}
+.x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--navy);color:var(--cream);font-size:22px;cursor:pointer}
+.pn{position:fixed;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--navy);color:var(--gold);font-size:20px;cursor:pointer;transform:translateY(-50%)}
+.pv{left:16px}.nx{right:16px}
+@media(max-width:600px){.pn{top:auto;bottom:16px;transform:none}}
+</style>
+<dialog id="dlg">
+<button class="x" id="x" aria-label="বন্ধ করুন">×</button>
+<button class="pn pv" id="pv" aria-label="আগের ভিডিও">‹</button>
+<div class="player"><video id="vid" controls playsinline></video></div>
+<button class="pn nx" id="nx" aria-label="পরের ভিডিও">›</button>
+</dialog>
+
+<script>
+{
+const S=[
+[1,'ইচ্ছাশক্তি\nনাকি পথ?'],[2,'অ্যাটমিক হ্যাবিটস\nবইটা কী নিয়ে?'],[3,'প্রতিদিন ১%\nএক বছরে ৩৭ গুণ'],
+[4,'লক্ষ্য নয়,\nসিস্টেম'],[5,'প্রতিটি অভ্যাসের\n৪টি ধাপ',1],[6,'অভ্যাসকে\nআকর্ষণীয় করুন'],
+[7,'দুই মিনিটের\nনিয়ম'],[8,'পরপর দুবার\nনয়'],[9,'বইটির\nদুর্বলতা কোথায়?'],[10,'বইটা কি\nআপনার জন্য?']];
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const pad=n=>String(n).padStart(2,'0');
+const live=S.filter(s=>!s[2]);
+document.getElementById('count').textContent=bn(live.length)+'টি ভিডিও';
+document.getElementById('grid').innerHTML=S.map(([n,t,soon])=>soon?
+`<div class="card soon"><div class="thumb"><span class="num">পর্ব ${bn(n)}</span>শীঘ্রই আসছে</div><div class="meta"><h3>${t}</h3><small>অ্যাটমিক হ্যাবিটস · ${bn(n)}/১০</small></div></div>`:
+`<button class="card" data-play="${live.findIndex(s=>s[0]===n)}" aria-label="${t.replace('\n',' ')} দেখুন"><div class="thumb"><img src="img/short-${pad(n)}.jpg" alt="" loading="lazy"><span class="num">পর্ব ${bn(n)}</span><span class="pl">▶</span></div><div class="meta"><h3>${t}</h3><small>অ্যাটমিক হ্যাবিটস · ${bn(n)}/১০</small></div></button>`).join('');
+const dlg=document.getElementById('dlg'),vid=document.getElementById('vid');
+let cur=0;
+const load=i=>{cur=(i+live.length)%live.length;const n=pad(live[cur][0]);vid.src=`v/short-${n}.mp4`;vid.poster=`img/short-${n}.jpg`;vid.play().catch(()=>{})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;dlg.showModal();load(+b.dataset.play)});
+const close=()=>{vid.pause();dlg.close()};
+document.getElementById('x').onclick=close;
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+dlg.addEventListener('close',()=>vid.pause());
+document.getElementById('pv').onclick=()=>load(cur-1);
+document.getElementById('nx').onclick=()=>load(cur+1);
+vid.addEventListener('ended',()=>load(cur+1));
+document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')load(cur+1);if(e.key==='ArrowLeft')load(cur-1)});
+}
+</script>
+</body>
+</html>
