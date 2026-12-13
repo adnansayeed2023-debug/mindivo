@@ -61,7 +61,7 @@ async function certInfo(id) {
   const r = (await sql`select id, slug, name, score, total, revoked, to_char(created_at at time zone 'Asia/Dhaka','YYYY-MM-DD') as date from mindivo_certificates where id = ${id}`)[0];
   if (!r) return null;
   const m = await bookMeta(r.slug);
-  return { ...r, title: m.title || r.slug, title_en: m.title_en || r.slug, author: m.author || '', author_en: m.author_en || '' };
+  return { ...r, kind: m.kind || 'full', title: m.title || r.slug, title_en: m.title_en || r.slug, author: m.author || '', author_en: m.author_en || '' };
 }
 
 module.exports = async (req, res) => {

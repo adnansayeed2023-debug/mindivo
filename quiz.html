@@ -75,7 +75,7 @@ const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bnd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const U={bn:{sw:'English',kick:'সার্টিফিকেট কুইজ',intro:'পুরো বইটি পড়ে থাকলে এই কুইজ দিন। প্রশ্নগুলো ইচ্ছে করেই কঠিন: শুধু চোখ বুলিয়ে গেলে পাস করা কঠিন।',
+const U={bn:{sw:'English',kick:'সার্টিফিকেট কুইজ',intro:'সব অধ্যায় পড়ে থাকলে এই কুইজ দিন। প্রশ্নগুলো ইচ্ছে করেই কঠিন: শুধু চোখ বুলিয়ে গেলে পাস করা কঠিন।',
 q:'প্রশ্ন',min:'মিনিট সময়',need:'সঠিক লাগবে (৮০%)',tries:'বার চেষ্টা, প্রতি ২৪ ঘণ্টায়',
 readst:'পড়ার অগ্রগতি',readall:'সব অধ্যায় পড়া হয়েছে। আপনি কুইজ দিতে পারবেন।',readmore:'কুইজ দিতে আগে সব অধ্যায় পড়ুন। এখনো {n}টি অধ্যায় বাকি।',goread:'পড়া চালিয়ে যান →',
 name:'সার্টিফিকেটে যে নাম থাকবে',namehint:'বানান ঠিক করে লিখুন; পরে বদলানো যাবে না। বাংলা বা ইংরেজি, যেকোনো একটিতে।',start:'কুইজ শুরু করুন',
@@ -87,7 +87,7 @@ mycert:'আমার সার্টিফিকেট দেখুন →',errn
 errnet:'সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',noquiz:'এই বইয়ের কোনো কুইজ নেই।',lib:'লাইব্রেরিতে যান',
 honest:'সার্টিফিকেটটি MINDIVO-র নিজের পাঠ-সনদ; এটি কোনো সরকারি বা একাডেমিক সনদ নয়। প্রতিটি সার্টিফিকেট তার ID দিয়ে যাচাই করা যায়।',
 leave:'কুইজ চলছে। পেজ ছাড়লে এই চেষ্টাটি নষ্ট হবে।',ch:'অধ্যায়',qq:'প্রশ্ন'},
-en:{sw:'বাংলা',kick:'Certificate quiz',intro:'Take this quiz once you have read the whole book. The questions are hard on purpose: skimming will not be enough to pass.',
+en:{sw:'বাংলা',kick:'Certificate quiz',intro:'Take this quiz once you have read every chapter. The questions are hard on purpose: skimming will not be enough to pass.',
 q:'questions',min:'minutes',need:'correct needed (80%)',tries:'tries every 24 hours',
 readst:'Reading progress',readall:'All chapters read. You can take the quiz.',readmore:'Read every chapter before taking the quiz. {n} chapter(s) left.',goread:'Continue reading →',
 name:'Name to show on the certificate',namehint:'Check the spelling; it cannot be changed later. Bangla or English.',start:'Start the quiz',

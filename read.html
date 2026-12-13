@@ -118,11 +118,11 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const U={bn:{lib:"MINDIVO লাইব্রেরি",libp:"বইয়ের মূল শিক্ষা পড়ুন আমাদের নিজের ভাষায় লেখা সারসংক্ষেপে, আর বিনামূল্যের ক্লাসিক বই পড়ুন পুরোটাই, বাংলা অনুবাদসহ।",
 sum:"MINDIVO সারসংক্ষেপ",full:"পুরো বই · বিনামূল্যে",chs:"{n}টি অধ্যায়",read:"পড়া শুরু করুন",cont:"যেখানে ছিলেন: অধ্যায় {n}",
 pts:"মূল কথা",todo:"আজ করুন",prev:"আগের অধ্যায়",next:"পরের অধ্যায়",finish:"বই শেষ! 🎉 আরও বই দেখুন",lib2:"লাইব্রেরিতে ফিরুন",buy:"বইটি কিনুন",
-size:"অক্ষরের আকার",theme:"রং",light:"সাদা",sepia:"সেপিয়া",dark:"রাত",text:"লেখা",both:"দুটোই",sw:"English",ch:"অধ্যায়",notfound:"বইটি পাওয়া যায়নি।",trn:"বাংলা অনুবাদ: MINDIVO",cert:"🎓 সার্টিফিকেট",qt:"🎓 কুইজ দিন, সার্টিফিকেট নিন",qp:"পুরো বইটি পড়েছেন? এবার কঠিন কুইজে ৮০% পেয়ে MINDIVO সার্টিফিকেট নিন।",qleft:"কুইজ দিতে সব অধ্যায় পড়ুন: {d}/{n} পড়া হয়েছে।"},
+size:"অক্ষরের আকার",theme:"রং",light:"সাদা",sepia:"সেপিয়া",dark:"রাত",text:"লেখা",both:"দুটোই",sw:"English",ch:"অধ্যায়",notfound:"বইটি পাওয়া যায়নি।",trn:"বাংলা অনুবাদ: MINDIVO",cert:"🎓 সার্টিফিকেট",qt:"🎓 কুইজ দিন, সার্টিফিকেট নিন",qp:"সব অধ্যায় পড়েছেন? এবার কঠিন কুইজে ৮০% পেয়ে MINDIVO সার্টিফিকেট নিন।",qleft:"কুইজ দিতে সব অধ্যায় পড়ুন: {d}/{n} পড়া হয়েছে।"},
 en:{lib:"MINDIVO Library",libp:"Read the key ideas of books in our own chapter summaries, and read free classics in full, with a Bangla translation.",
 sum:"MINDIVO summary",full:"Full book · free",chs:"{n} chapters",read:"Start reading",cont:"Continue: chapter {n}",
 pts:"Key points",todo:"Try today",prev:"Previous chapter",next:"Next chapter",finish:"Book finished! 🎉 See more books",lib2:"Back to the library",buy:"Buy the book",
-size:"Text size",theme:"Colour",light:"Light",sepia:"Sepia",dark:"Night",text:"Text",both:"Both",sw:"বাংলা",ch:"Chapter",notfound:"Book not found.",trn:"Bangla translation: MINDIVO",cert:"🎓 Certificate",qt:"🎓 Take the quiz, earn a certificate",qp:"Read the whole book? Score 80% on a hard quiz to earn a MINDIVO certificate.",qleft:"Read every chapter to unlock the quiz: {d}/{n} read."}};
+size:"Text size",theme:"Colour",light:"Light",sepia:"Sepia",dark:"Night",text:"Text",both:"Both",sw:"বাংলা",ch:"Chapter",notfound:"Book not found.",trn:"Bangla translation: MINDIVO",cert:"🎓 Certificate",qt:"🎓 Take the quiz, earn a certificate",qp:"Read every chapter? Score 80% on a hard quiz to earn a MINDIVO certificate.",qleft:"Read every chapter to unlock the quiz: {d}/{n} read."}};
 let L=store.get('mindivo-lang2','bn');if(L!=='en')L='bn';
 const t=(k,v={})=>U[L][k].replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 const num=n=>L==='bn'?bnd(n):String(n);

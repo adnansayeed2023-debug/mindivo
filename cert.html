@@ -55,13 +55,13 @@ const U={bn:{sw:'English',valid:'✓ এটি একটি বৈধ MINDIVO �
 dl:'⬇ ছবি ডাউনলোড (PNG)',pdf:'🖨 প্রিন্ট / PDF',li:'in LinkedIn-এ যোগ করুন',copy:'🔗 যাচাই লিংক কপি',copied:'কপি হয়েছে ✓',share:'শেয়ার',
 name:'নাম',book:'বই',score:'নম্বর',date:'তারিখ',id:'সার্টিফিকেট ID',
 verify:'সার্টিফিকেট যাচাই',verifyp:'সার্টিফিকেটে লেখা ID দিন (যেমন MDV-ABCD-1234)।',check:'যাচাই করুন',
-honest:'এটি MINDIVO-র নিজের পাঠ-সনদ: বইটি পড়ে কঠিন কুইজে ৮০% বা বেশি পাওয়ার স্বীকৃতি। এটি কোনো সরকারি বা একাডেমিক সনদ নয়।',
+honest:'এটি MINDIVO-র নিজের পাঠ-সনদ: বই বা MINDIVO-র সারসংক্ষেপ পড়ে কঠিন কুইজে ৮০% বা বেশি পাওয়ার স্বীকৃতি। এটি কোনো সরকারি বা একাডেমিক সনদ নয়।',
 take:'আপনিও সার্টিফিকেট নিন →',demo:'এটি একটি নমুনা। আসল সার্টিফিকেট পেতে বইটি পড়ে কুইজে ৮০% পান।',err:'সার্ভারে পৌঁছানো যায়নি।'},
 en:{sw:'বাংলা',valid:'✓ This is a valid MINDIVO certificate',revoked:'✕ This certificate has been revoked',notfound:'No certificate was found with this ID.',
 dl:'⬇ Download image (PNG)',pdf:'🖨 Print / PDF',li:'in Add to LinkedIn',copy:'🔗 Copy verify link',copied:'Copied ✓',share:'Share',
 name:'Name',book:'Book',score:'Score',date:'Date',id:'Certificate ID',
 verify:'Verify a certificate',verifyp:'Enter the ID printed on the certificate (e.g. MDV-ABCD-1234).',check:'Verify',
-honest:'This is MINDIVO’s own reading certificate: it recognises reading the book and scoring 80% or more on a hard quiz. It is not a government or academic qualification.',
+honest:'This is MINDIVO’s own reading certificate: it recognises reading a book (or MINDIVO’s summary of it) and scoring 80% or more on a hard quiz. It is not a government or academic qualification.',
 take:'Earn your own certificate →',demo:'This is a sample. Read the book and score 80% on the quiz to earn a real one.',err:'Could not reach the server.'}};
 let L=store.get('mindivo-lang2','bn');if(L!=='en')L='bn';
 const t=k=>U[L][k];const num=n=>L==='bn'?bnd(n):String(n);
@@ -99,8 +99,9 @@ async function draw(){
   let fs=118;x.font=`400 ${fs}px "Tiro Bangla","Bodoni Moda",serif`;while(x.measureText(c.name).width>W-500&&fs>60){fs-=4;x.font=`400 ${fs}px "Tiro Bangla","Bodoni Moda",serif`}
   x.fillStyle=ink;x.fillText(c.name,W/2,985);
   x.strokeStyle=gold;x.lineWidth=3;x.beginPath();x.moveTo(W/2-520,1020);x.lineTo(W/2+520,1020);x.stroke();
-  x.fillStyle=soft;x.font='500 40px "Anek Bangla",sans-serif';x.fillText('বইটি সম্পূর্ণ পড়েছেন এবং বই-ভিত্তিক কুইজে সফলভাবে উত্তীর্ণ হয়েছেন',W/2,1100);
-  x.font='italic 400 34px Spectral,serif';x.fillText('has read in full and passed the comprehension quiz on',W/2,1152);
+  const sum=c.kind==='summary';
+  x.fillStyle=soft;x.font='500 40px "Anek Bangla",sans-serif';x.fillText(sum?'MINDIVO-র অধ্যায়ভিত্তিক সারসংক্ষেপ সম্পূর্ণ পড়েছেন এবং কুইজে সফলভাবে উত্তীর্ণ হয়েছেন':'বইটি সম্পূর্ণ পড়েছেন এবং বই-ভিত্তিক কুইজে সফলভাবে উত্তীর্ণ হয়েছেন',W/2,1100);
+  x.font='italic 400 34px Spectral,serif';x.fillText(sum?'has completed MINDIVO’s chapter-by-chapter summary and passed the quiz on':'has read in full and passed the comprehension quiz on',W/2,1152);
   x.fillStyle=navy;x.font='400 66px "Tiro Bangla",serif';x.fillText(c.title,W/2,1250);
   x.font='600 44px "Bodoni Moda",serif';x.fillText(c.title_en+(c.author_en?'  ·  '+c.author_en:''),W/2,1318);
   // footer columns
@@ -122,17 +123,17 @@ async function draw(){
 function render(){
   document.documentElement.lang=L;$('langb').textContent=t('sw');const m=$('m');
   const form=`<div class="card noprint"><h2 style="margin:0 0 4px;font-size:20px">${t('verify')}</h2><p class="hint" style="margin:0">${t('verifyp')}</p><form id="vf"><input name="id" placeholder="MDV-XXXX-XXXX" aria-label="${t('id')}" value="${esc(id)}"><button class="btn">${t('check')}</button></form></div>`;
-  const hon=`<p class="hint noprint">${t('honest')} <a href="quiz#as-a-man-thinketh">${t('take')}</a></p>`;
+  const hon=`<p class="hint noprint">${t('honest')} <a href="read">${t('take')}</a></p>`;
   if(state==='load'){m.innerHTML='<p>…</p>';return}
   if(state==='none'){m.innerHTML=`<h1>${t('verify')}</h1>${form}${hon}`;bindForm();return}
   if(state==='notfound'||state==='err'){m.innerHTML=`<div class="status bad" role="status">${state==='err'?t('err'):t('notfound')}</div>${form}${hon}`;bindForm();return}
   const pct=Math.round(c.score/c.total*100);
   const url=SITE+'/cert?id='+encodeURIComponent(c.id);
   const [y,mo]=c.date.split('-');
-  const li='https://www.linkedin.com/profile/add?'+new URLSearchParams({startTask:'CERTIFICATION_NAME',name:'Certificate of Reading: '+c.title_en+(c.author_en?' ('+c.author_en+')':''),organizationName:'MINDIVO',issueYear:y,issueMonth:String(+mo),certUrl:url,certId:c.id});
+  const li='https://www.linkedin.com/profile/add?'+new URLSearchParams({startTask:'CERTIFICATION_NAME',name:'Certificate of Reading: '+c.title_en+(c.kind==='summary'?' (MINDIVO summary)':'')+(c.author_en?' ('+c.author_en+')':''),organizationName:'MINDIVO',issueYear:y,issueMonth:String(+mo),certUrl:url,certId:c.id});
   m.innerHTML=`<div class="status ${c.revoked||c.demo?'bad':'ok'}" role="status">${c.demo?t('demo'):c.revoked?t('revoked'):t('valid')}</div>
   <div class="frame">${png?`<img src="${png}" alt="${esc('Certificate: '+c.name+' — '+c.title_en)}">`:'<p style="padding:40px;text-align:center">…</p>'}</div>
-  ${c.revoked||c.demo?(c.demo?`<div class="btns"><a class="btn gold" href="quiz#as-a-man-thinketh">${t('take')}</a></div>`:''):`<div class="btns"><a class="btn gold" id="dl" download="MINDIVO-certificate-${esc(c.id)}.png" href="${png}">${t('dl')}</a><button class="btn" id="pr">${t('pdf')}</button><a class="btn li" href="${esc(li)}" target="_blank" rel="noopener">${t('li')}</a><button class="btn ghost" id="cp">${t('copy')}</button>${navigator.share?`<button class="btn ghost" id="sh">${t('share')}</button>`:''}</div>`}
+  ${c.revoked||c.demo?(c.demo?`<div class="btns"><a class="btn gold" href="read">${t('take')}</a></div>`:''):`<div class="btns"><a class="btn gold" id="dl" download="MINDIVO-certificate-${esc(c.id)}.png" href="${png}">${t('dl')}</a><button class="btn" id="pr">${t('pdf')}</button><a class="btn li" href="${esc(li)}" target="_blank" rel="noopener">${t('li')}</a><button class="btn ghost" id="cp">${t('copy')}</button>${navigator.share?`<button class="btn ghost" id="sh">${t('share')}</button>`:''}</div>`}
   <div class="card"><dl><dt>${t('name')}</dt><dd>${esc(c.name)}</dd><dt>${t('book')}</dt><dd>${esc(L==='en'?c.title_en:c.title)} · ${esc(L==='en'?c.author_en:c.author)}</dd><dt>${t('score')}</dt><dd>${num(c.score)}/${num(c.total)} (${num(pct)}%)</dd><dt>${t('date')}</dt><dd>${num(c.date)}</dd><dt>${t('id')}</dt><dd>${esc(c.id)}</dd></dl></div>
   ${form}${hon}`;
   bindForm();
