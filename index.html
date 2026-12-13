@@ -61,6 +61,12 @@ nav ul a{text-decoration:none;color:#d9d2c3;font-weight:500}nav ul a:hover{color
 .menu{display:none;width:44px;padding:0;font-size:20px}
 @media(max-width:860px){.menu{display:block}nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);border-bottom:1px solid #22324a;padding:8px 20px 16px}nav ul.open{display:flex}nav ul a{display:block;padding:12px 0}}
 </style>
+<style>
+.ann{background:var(--gold);color:var(--navy);font:600 15px "Anek Bangla",sans-serif;position:relative;z-index:21}
+.ann .wrap{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding-right:52px;text-align:center}
+.ann a{color:inherit}.ann button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:var(--navy);font-size:20px;cursor:pointer}
+</style>
+<div class="ann" id="ann" hidden><div class="wrap"><span id="annt"></span><button id="annx" aria-label="Close">×</button></div></div>
 <nav><div class="wrap">
 <a class="brand" href="#top"><img src="img/logo.png" alt=""><b>MINDIVO</b></a>
 <ul id="navl"><li><a href="#shorts" data-i="nav1">ভিডিও</a></li><li><a href="#ideas" data-i="nav4">মূল শিক্ষা</a></li><li><a href="#challenge" data-i="nav5">৭ দিনের চ্যালেঞ্জ</a></li><li><a href="#books" data-i="nav6">বইয়ের তাক</a></li><li><a href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener">YouTube</a></li></ul>
@@ -284,7 +290,7 @@ footer a{color:#cfc8b8}
 dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
 dialog::backdrop{background:rgba(5,10,18,.9)}
 .player{position:relative;width:min(420px,92vw,calc(86vh*9/16));aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--gold)}
-.player video{width:100%;height:100%;display:block}
+.player video,.player iframe{width:100%;height:100%;display:block;border:0}
 .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--navy);color:var(--cream);font-size:22px;cursor:pointer}
 .pn{position:fixed;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--navy);color:var(--gold);font-size:20px;cursor:pointer;transform:translateY(-50%)}
 .pv{left:16px}.nx{right:16px}
@@ -294,7 +300,7 @@ dialog::backdrop{background:rgba(5,10,18,.9)}
 <dialog id="dlg">
 <button class="x" id="x" aria-label="Close">×</button>
 <button class="pn pv" id="pv" aria-label="Previous">‹</button>
-<div class="player"><video id="vid" controls playsinline></video></div>
+<div class="player"><video id="vid" controls playsinline></video><iframe id="yt" hidden title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <button class="pn nx" id="nx" aria-label="Next">›</button>
 <div class="ptitle" id="ptitle"></div>
 </dialog>
@@ -422,6 +428,8 @@ let L=store.get('mindivo-lang2',null)||(()=>{try{const s=localStorage.getItem('m
 const tr=(k,v={})=>(T[L][k]||'').replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 const num=n=>L==='bn'?bn(n):String(n);
 const pick=(v,f)=>L==='en'&&v[f+'_en']?v[f+'_en']:v[f];
+const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/);return m?m[1]:null};
+const thumbOf=v=>v.thumb_url||(ytId(v.video_url)?`https://i.ytimg.com/vi/${ytId(v.video_url)}/hqdefault.jpg`:'img/logo.png');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- videos ---------- */
@@ -438,18 +446,22 @@ function render(){
     const n=num(v.episode),t=esc(pick(v,'title')),s=esc(pick(v,'series')||''),tot=num(all.length),ep=tr('ep',{n});
     if(v.status!=='live'||!v.video_url)return `<div class="card soon"><div class="thumb"><span class="num">${ep}</span>${tr('soon')}</div><div class="meta"><h3>${t}</h3><small>${s} · ${n}/${tot}</small></div></div>`;
     const i=live.indexOf(v),w=watched.has(v.episode);
-    return `<button class="card" data-play="${i}" aria-label="${tr('watch')}: ${t.replace(/\n/g,' ')}"><div class="thumb">${v.thumb_url?`<img src="${esc(v.thumb_url)}" alt="" loading="lazy">`:''}<span class="num">${ep}</span>${w?'<span class="done">✓</span>':''}<span class="pl">▶</span></div><div class="meta"><h3>${t}</h3><small>${s} · ${n}/${tot}</small></div></button>`}).join('');
+    return `<button class="card" data-play="${i}" aria-label="${tr('watch')}: ${t.replace(/\n/g,' ')}"><div class="thumb"><img src="${esc(thumbOf(v))}" alt="" loading="lazy"><span class="num">${ep}</span>${w?'<span class="done">✓</span>':''}<span class="pl">▶</span></div><div class="meta"><h3>${t}</h3><small>${s} · ${n}/${tot}</small></div></button>`}).join('');
   const w=live.filter(v=>watched.has(v.episode)).length;
   $('wbar').style.width=(live.length?w/live.length*100:0)+'%';
   $('wtxt').textContent=tr('watched',{w:num(w),n:num(live.length)});
 }
 async function refresh(){try{const d=await getData();const s=JSON.stringify(d);if(s!==sig){sig=s;all=d;if(!dlg.open)render()}}catch(e){}}
-const load=i=>{if(!live.length)return;cur=(i+live.length)%live.length;const v=live[cur];vid.src=v.video_url;vid.poster=v.thumb_url||'';$('ptitle').textContent=tr('ep',{n:num(v.episode)})+' · '+String(pick(v,'title')).replace(/\n/g,' ');vid.play().catch(()=>{});watched.add(v.episode);store.set('mindivo-watched',[...watched])};
+const ytEl=$('yt');
+const load=i=>{if(!live.length)return;cur=(i+live.length)%live.length;const v=live[cur],id=ytId(v.video_url);
+  if(id){vid.pause();vid.removeAttribute('src');vid.hidden=true;ytEl.hidden=false;ytEl.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
+  else{ytEl.src='about:blank';ytEl.hidden=true;vid.hidden=false;vid.src=v.video_url;vid.poster=thumbOf(v)}
+  $('ptitle').textContent=tr('ep',{n:num(v.episode)})+' · '+String(pick(v,'title')).replace(/\n/g,' ');if(!id)vid.play().catch(()=>{});watched.add(v.episode);store.set('mindivo-watched',[...watched])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;dlg.showModal();load(+b.dataset.play)});
-const close=()=>{vid.pause();dlg.close()};
+const close=()=>{vid.pause();ytEl.src='about:blank';dlg.close()};
 $('x').onclick=close;
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
-dlg.addEventListener('close',()=>{vid.pause();render()});
+dlg.addEventListener('close',()=>{vid.pause();ytEl.src='about:blank';render()});
 $('pv').onclick=()=>load(cur-1);$('nx').onclick=()=>load(cur+1);
 vid.addEventListener('ended',()=>load(cur+1));
 document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')load(cur+1);if(e.key==='ArrowLeft')load(cur-1)});
@@ -490,20 +502,22 @@ $('days7').addEventListener('click',e=>{const el=e.target.closest('[data-day]');
 $('days7').addEventListener('keydown',e=>{const el=e.target.closest('[data-day]');if(el&&(e.key===' '||e.key==='Enter')){e.preventDefault();tog(el)}});
 $('reset').onclick=()=>{done.clear();store.set('mindivo-7day',[]);renderDays()};
 
-/* ---------- bookshelf + votes ---------- */
+/* ---------- bookshelf + votes (books managed in /admin) ---------- */
+let shelf=BOOKS.map(b=>({slug:b.id,status:b.st,bg:b.bg,fg:b.fg,title:b.bn[0],title_en:b.en[0],author:b.bn[1],author_en:b.en[1],topic:b.bn[2],topic_en:b.en[2]}));
 let votes=null,myVote=store.get('mindivo-vote',null),voteMsg='';
+const col=c=>/^#[0-9a-fA-F]{6}$/.test(String(c))?c:'#0E1A2B';
 function renderShelf(){
   const tot=votes?Object.values(votes).reduce((a,b)=>a+b,0):0,mx=votes?Math.max(1,...Object.values(votes)):1;
-  $('shelf').innerHTML=BOOKS.map(b=>{const x=b[L];
-    const act=b.st==='live'?`<a class="btn fill" href="#shorts" style="min-height:44px">${tr('watchs')}</a>`:
-      `<button class="vote" data-vote="${b.id}" aria-pressed="${myVote===b.id}"><span>${myVote===b.id?tr('voted'):tr('vote')}</span>${votes?`<span class="vb"><i style="width:${(votes[b.id]||0)/mx*100}%"></i></span><span>${num(votes[b.id]||0)}</span>`:''}</button>`;
-    return `<div class="book"><div class="cover" style="background:${b.bg};color:${b.fg}"><small>MINDIVO · ${esc(x[2])}</small><div><div class="rule"></div><h3>${esc(x[0])}</h3><div class="au">${esc(x[1])}</div></div></div><span class="st ${b.st}">${b.st==='live'?tr('live'):tr('next')}</span>${act}</div>`}).join('');
+  $('shelf').innerHTML=shelf.map(b=>{
+    const act=b.status==='live'?`<a class="btn fill" href="#shorts" style="min-height:44px">${tr('watchs')}</a>`:
+      `<button class="vote" data-vote="${esc(b.slug)}" aria-pressed="${myVote===b.slug}"><span>${myVote===b.slug?tr('voted'):tr('vote')}</span>${votes?`<span class="vb"><i style="width:${(votes[b.slug]||0)/mx*100}%"></i></span><span>${num(votes[b.slug]||0)}</span>`:''}</button>`;
+    return `<div class="book"><div class="cover" style="background:${col(b.bg)};color:${col(b.fg)}"><small>MINDIVO · ${esc(pick(b,'topic')||'')}</small><div><div class="rule"></div><h3>${esc(pick(b,'title'))}</h3><div class="au">${esc(pick(b,'author')||'')}</div></div></div><span class="st ${b.status==='live'?'live':'next'}">${b.status==='live'?tr('live'):tr('next')}</span>${act}</div>`}).join('');
   $('vmsg').textContent=voteMsg||(votes?tr('vcount',{n:num(tot)}):'');
 }
-async function loadVotes(){try{const r=await fetch('/api/vote',{cache:'no-store'});if(r.ok){votes=(await r.json()).counts;renderShelf()}}catch(e){}}
+async function loadVotes(){try{const r=await fetch('/api/books',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d.books)&&d.books.length)shelf=d.books;votes=d.counts;renderShelf()}}catch(e){}}
 $('shelf').addEventListener('click',async e=>{const b=e.target.closest('[data-vote]');if(!b||myVote)return;
-  try{const r=await fetch('/api/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({book:b.dataset.vote})});
-    if(!r.ok)throw 0;votes=(await r.json()).counts;myVote=b.dataset.vote;store.set('mindivo-vote',myVote);voteMsg=tr('vthanks')}catch(err){voteMsg=tr('voff')}
+  try{const r=await fetch('/api/books',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({book:b.dataset.vote})});
+    if(!r.ok)throw 0;const d=await r.json();votes=d.counts;if(d.books&&d.books.length)shelf=d.books;myVote=b.dataset.vote;store.set('mindivo-vote',myVote);voteMsg=tr('vthanks')}catch(err){voteMsg=tr('voff')}
   renderShelf()});
 
 /* ---------- email ---------- */
@@ -522,7 +536,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>{const v=T[L][e.dataset.i];if(v!=null)e.textContent=v});
   $('lang').textContent=T[L].switch;$('em').placeholder=tr('mph');
   document.title=L==='en'?'MINDIVO: Read. Think. Evolve.':'MINDIVO';
-  renderLaws();renderOne();renderDays();renderShelf();if(all.length)render();if(typeof renderSP==='function'&&spShown)renderSP();
+  renderLaws();renderOne();renderDays();renderShelf();if(all.length)render();if(typeof renderSP==='function'&&spShown)renderSP();if(typeof renderBanner==='function')renderBanner();
 }
 $('lang').onclick=()=>{L=L==='bn'?'en':'bn';store.set('mindivo-lang2',L);applyLang()};
 $('menu').onclick=()=>{const o=$('navl').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
@@ -540,7 +554,7 @@ function renderSP(){
   $('sptext').textContent=SP['text_'+L]||tr('sptext');$('spbtn').textContent=SP['button_'+L]||tr('spbtn');
   if(/^https:\/\/(www\.)?youtube\.com\//.test(SP.url))$('spgo').href=SP.url;
   const [v,again]=spNext(),b=$('spnext');
-  if(v){b.hidden=false;$('spimg').src=v.thumb_url||'img/logo.png';$('spnl').textContent=again?tr('spall'):tr('spnext')+' · '+tr('ep',{n:num(v.episode)});$('spnt').textContent=String(pick(v,'title')).replace(/\n/g,' ');b.dataset.ep=v.episode}else b.hidden=true;
+  if(v){b.hidden=false;$('spimg').src=thumbOf(v);$('spnl').textContent=again?tr('spall'):tr('spnext')+' · '+tr('ep',{n:num(v.episode)});$('spnt').textContent=String(pick(v,'title')).replace(/\n/g,' ');b.dataset.ep=v.episode}else b.hidden=true;
   $('spcdl').textContent=tr('spcd');
 }
 function tick(){
@@ -559,7 +573,11 @@ let spTimer=null;const arm=()=>{clearTimeout(spTimer);spTimer=setTimeout(showSP,
 addEventListener('scroll',()=>{if(scrollY>(document.body.scrollHeight-innerHeight)*((+SP.scroll_percent||45)/100))showSP()},{passive:true});
 let watchedNow=0;vid.addEventListener('ended',()=>{watchedNow++});
 dlg.addEventListener('close',()=>{if(watchedNow||vid.currentTime>15)setTimeout(showSP,700)});
-fetch('/api/popup',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object'){Object.assign(SP,d);arm();if(spShown)renderSP()}}).catch(()=>{});
+function renderBanner(){const on=SP.banner_enabled===true||SP.banner_enabled==='true',t=SP['banner_'+L]||'';const key='mindivo-ann:'+t;
+  if(!on||!t||store.get(key,0)){$('ann').hidden=true;return}
+  const u=/^https:\/\//.test(SP.banner_url||'')?SP.banner_url:'';$('annt').innerHTML=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);$('ann').hidden=false;
+  $('annx').onclick=()=>{store.set(key,1);$('ann').hidden=true}}
+fetch('/api/popup',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object'){Object.assign(SP,d);arm();renderBanner();if(spShown)renderSP()}}).catch(()=>{});
 tick();setInterval(tick,1000);
 applyLang();refresh();loadVotes();setInterval(refresh,(C.REFRESH_SECONDS||20)*1000);
 }

@@ -1,4 +1,4 @@
-// GET  /api/popup                 -> pop-up settings (edit them in the mindivo_popup table in Neon)
+// GET  /api/popup                 -> pop-up and announcement-bar settings (edit them in /admin)
 // POST /api/popup {event}         -> counts 'shown' | 'click' | 'close' for today
 const { neon } = require('@neondatabase/serverless');
 const sql = neon(process.env.DATABASE_URL);
@@ -14,6 +14,10 @@ const DEFAULTS = {
   button_bn: 'সাবস্ক্রাইব করুন',
   button_en: 'Subscribe',
   release_hour: 20,
+  banner_enabled: false,
+  banner_bn: 'নতুন পর্ব প্রতিদিন রাত ৮টায়। চ্যানেলটি সাবস্ক্রাইব করে রাখুন!',
+  banner_en: 'New episode every night at 8 PM. Subscribe to the channel!',
+  banner_url: 'https://www.youtube.com/@mindivo.bangla-r1g?sub_confirmation=1',
 };
 
 let ready = null;
@@ -43,7 +47,7 @@ function typed(k, v) {
   return v;
 }
 
-module.exports = async (req, res) => {
+const handler = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
     await setup();
@@ -66,3 +70,7 @@ module.exports = async (req, res) => {
     return res.status(500).json({ error: 'server' });
   }
 };
+module.exports = handler;
+module.exports.DEFAULTS = DEFAULTS;
+module.exports.setup = setup;
+module.exports.typed = typed;

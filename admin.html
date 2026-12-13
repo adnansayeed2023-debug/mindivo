@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINDIVO admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1A2B;--navy2:#13223a;--line:#24344d;--cream:#F2EBDC;--gold:#B8975A;--soft:#a9adb5;--red:#d9624f;--green:#4fa37a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0B1522;color:var(--cream);font:16px/1.5 "Anek Bangla",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-weight:600;cursor:pointer}
+.btn.fill{background:var(--gold);color:var(--navy)}.btn.red{border-color:var(--red);color:var(--red)}.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0b1522;color:var(--cream);padding:8px 12px;font-size:16px}
+textarea{min-height:76px;resize:vertical}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream)}.brand img{width:36px;height:36px;border-radius:50%}.brand b{font:600 19px "Bodoni Moda",serif;letter-spacing:.05em}.brand span{color:var(--gold);font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--navy2);color:var(--soft);cursor:pointer;font-weight:600}
+.tabs button[aria-selected=true]{border-color:var(--gold);color:var(--navy);background:var(--gold)}
+main{padding:8px 0 60px}
+h1{font:600 26px "Bodoni Moda",serif;margin:8px 0 18px}h2{font-size:20px;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.stat{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:18px}.stat b{display:block;font:600 34px "Bodoni Moda",serif;color:var(--gold)}.stat span{color:var(--soft);font-size:14px}
+.panel{background:var(--navy2);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#0f1d31;border:1px solid var(--line);border-radius:14px;padding:12px}
+.item img{width:44px;height:78px;object-fit:cover;border-radius:8px;background:#000}
+.item .sw{width:44px;height:64px;border-radius:4px 8px 8px 4px}
+.item strong{display:block;white-space:pre-line;line-height:1.3}.item small{color:var(--soft);display:block;overflow-wrap:anywhere}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid}
+.tag.live{color:var(--green);border-color:var(--green)}.tag.soon,.tag.next{color:var(--gold);border-color:var(--gold)}.tag.hidden{color:var(--soft);border-color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid2 .full{grid-column:1/-1}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:auto minmax(0,1fr)}.item .acts{grid-column:1/-1;justify-content:flex-start}}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:22px;min-height:22px;accent-color:var(--gold)}
+.msg{min-height:24px;margin-top:10px;font-size:15px}.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}
+.center{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px}
+.box{width:min(420px,100%);background:var(--navy2);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px}
+.box p{margin:0;color:var(--soft);font-size:15px}
+dialog{border:1px solid var(--gold);border-radius:20px;background:var(--navy2);color:var(--cream);padding:0;width:min(640px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(5,10,18,.8)}
+dialog form{padding:22px;display:grid;gap:12px}
+.bars{display:grid;gap:8px}.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.bars i{display:block;height:12px;border-radius:99px;background:var(--gold)}.bars i.c{background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--soft);font-weight:500}
+.scroll{overflow-x:auto}
+.hint{font-size:13.5px;color:var(--soft);margin:4px 0 0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="img/logo.png" alt=""><b>MINDIVO</b><span>admin</span></a><div id="who" class="row" style="justify-content:flex-end"></div></div></header>
+<div id="app"><div class="center"><p style="color:var(--soft)">Loading…</p></div></div>
+
+<dialog id="dlg"><form id="dform" method="dialog"></form></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ERR={wrong:'Wrong email or password.',too_many:'Too many tries. Wait 15 minutes.',bad_code:'Setup code is not correct.',admin_exists:'An admin already exists. Sign in instead.',short_password:'Password must be at least 10 characters.',bad_email:'Enter a valid email.',missing:'Fill in the required fields.',need_video:'A live video needs a video link.',bad_url:'Links must start with https:// (or v/ and img/ for files on this site).',slug_exists:'That short name (slug) is already used.',signin:'Your session ended. Sign in again.',server:'Server error. Try again.',not_found:'Not found.'};
+async function api(action,data={}){
+  const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data}),credentials:'same-origin'});
+  const j=await r.json().catch(()=>({error:'server'}));
+  if(r.status===401&&action!=='login'){boot();throw new Error(ERR.signin)}
+  if(!r.ok)throw new Error(ERR[j.error]||j.error||'Error');
+  return j;
+}
+const yt=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/);return m?m[1]:null};
+const thumbOf=v=>v.thumb_url||(yt(v.video_url)?`https://i.ytimg.com/vi/${yt(v.video_url)}/hqdefault.jpg`:'img/logo.png');
+function flash(el,text,ok){el.className='msg '+(ok?'ok':'bad');el.textContent=text}
+
+/* ---------- sign in / setup ---------- */
+async function boot(){
+  $('#who').innerHTML='';
+  let me;try{me=await (await fetch('/api/admin?action=me',{credentials:'same-origin',cache:'no-store'})).json()}catch(e){app.innerHTML='<div class="center"><p>Could not reach the server.</p></div>';return}
+  if(me.admin){who(me.admin.email);return show('overview')}
+  const setup=me.needsSetup;
+  app.innerHTML=`<div class="center"><form class="box" id="lf"><h1 style="margin:0">${setup?'Create the admin account':'Admin sign in'}</h1>
+  <p>${setup?'First time only. Enter the setup code you were given, then choose your admin email and a strong password.':'Sign in to manage videos, books, the pop-up and subscribers.'}</p>
+  ${setup?'<div><label for="code">Setup code</label><input id="code" autocomplete="off" required></div>':''}
+  <div><label for="em">Email</label><input id="em" type="email" autocomplete="username" required></div>
+  <div><label for="pw">Password${setup?' (at least 10 characters)':''}</label><input id="pw" type="password" autocomplete="${setup?'new-password':'current-password'}" required></div>
+  <button class="btn fill" type="submit">${setup?'Create and sign in':'Sign in'}</button><div class="msg" id="lm" role="status"></div></form></div>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();const lm=$('#lm');flash(lm,'…',true);
+    try{const r=await api(setup?'setup':'login',{code:setup?$('#code').value.trim():undefined,email:$('#em').value,password:$('#pw').value});who(r.email);show('overview')}catch(err){flash(lm,err.message,false)}};
+}
+function who(email){$('#who').innerHTML=`<span style="color:var(--soft);font-size:14px">${esc(email)}</span><button class="btn sm" id="lo">Sign out</button>`;$('#lo').onclick=async()=>{await api('logout').catch(()=>{});boot()}}
+
+/* ---------- layout ---------- */
+const TABS=[['overview','Overview'],['videos','Videos'],['books','Books'],['popup','Pop-up & banner'],['subs','Subscribers'],['account','Account']];
+let tab='overview';
+function shell(inner){
+  return `<div class="wrap"><nav class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}</button>`).join('')}</nav><main id="main">${inner}</main></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)show(b.dataset.tab)});
+async function show(t){tab=t;app.innerHTML=shell('<p style="color:var(--soft)">Loading…</p>');try{await VIEWS[t]()}catch(err){$('#main').innerHTML=`<p class="msg bad">${esc(err.message)}</p>`}}
+
+/* ---------- dialog form helper ---------- */
+function openForm(title,fields,values,onSave,extra=''){
+  const f=$('#dform');
+  f.innerHTML=`<h2>${esc(title)}</h2><div class="grid2">${fields.map(x=>{
+    const v=values[x.k]??x.d??'',id='f_'+x.k,cls=x.full?' class="full"':'';
+    let inp;
+    if(x.t==='select')inp=`<select id="${id}">${x.o.map(o=>`<option value="${o[0]}"${String(v)===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+    else if(x.t==='area')inp=`<textarea id="${id}">${esc(v)}</textarea>`;
+    else if(x.t==='check')return `<div${cls}><label class="chk"><input type="checkbox" id="${id}"${v===true||v==='true'?' checked':''}> ${esc(x.l)}</label></div>`;
+    else inp=`<input id="${id}" type="${x.t||'text'}" value="${esc(v)}"${x.req?' required':''}>`;
+    return `<div${cls}><label for="${id}">${esc(x.l)}${x.req?' *':''}</label>${inp}${x.h?`<p class="hint">${esc(x.h)}</p>`:''}</div>`}).join('')}</div>${extra}
+  <div class="row"><div class="msg" id="fm" role="status"></div><div class="acts"><button class="btn" type="button" id="fc">Cancel</button><button class="btn fill" type="submit">Save</button></div></div>`;
+  $('#fc').onclick=()=>$('#dlg').close();
+  f.onsubmit=async e=>{e.preventDefault();const out={};fields.forEach(x=>{const el=$('#f_'+x.k);out[x.k]=x.t==='check'?el.checked:el.value});
+    try{await onSave(out);$('#dlg').close()}catch(err){flash($('#fm'),err.message,false)}};
+  $('#dlg').showModal();
+}
+
+const VIEWS={
+/* ---------- overview ---------- */
+async overview(){
+  const o=await api('overview');
+  const days={};o.popup.forEach(r=>{(days[r.day]=days[r.day]||{shown:0,click:0,close:0})[r.event]=r.n});
+  const tot=Object.values(days).reduce((a,d)=>({shown:a.shown+d.shown,click:a.click+d.click}),{shown:0,click:0});
+  const mx=Math.max(1,...Object.values(days).map(d=>d.shown));
+  $('#main').innerHTML=`<h1>Overview</h1><div class="cards">
+  <div class="stat"><b>${o.videos.live}</b><span>live videos${o.videos.soon?` · ${o.videos.soon} coming soon`:''}${o.videos.hidden?` · ${o.videos.hidden} hidden`:''}</span></div>
+  <div class="stat"><b>${o.subscribers.total}</b><span>email subscribers · +${o.subscribers.week} this week</span></div>
+  <div class="stat"><b>${o.votes}</b><span>book votes</span></div>
+  <div class="stat"><b>${tot.shown?Math.round(tot.click/tot.shown*100):0}%</b><span>pop-up click rate (14 days: ${tot.click} clicks / ${tot.shown} shown)</span></div></div>
+  <div class="panel"><h2>Subscribe pop-up, last 14 days</h2>${Object.keys(days).length?`<div class="bars">${Object.entries(days).map(([d,v])=>`<div><span>${d.slice(5)}</span><span><i style="width:${v.shown/mx*100}%"></i><i class="c" style="width:${v.click/mx*100}%;margin-top:3px"></i></span><span>${v.shown} / ${v.click}</span></div>`).join('')}</div><p class="hint">Gold: shown · Green: clicked Subscribe</p>`:'<p class="hint">No data yet. It fills in as visitors see the pop-up.</p>'}</div>
+  <div class="panel row"><span>Quick actions</span><div class="acts"><button class="btn sm" data-tab="videos">+ Add video</button><button class="btn sm" data-tab="books">+ Add book</button><button class="btn sm" data-tab="popup">Edit pop-up</button><a class="btn sm" style="display:inline-flex;align-items:center;text-decoration:none" href="/" target="_blank">Open website ↗</a></div></div>`;
+},
+/* ---------- videos ---------- */
+async videos(){
+  const {rows}=await api('videos.list');
+  const F=[{k:'episode',l:'Episode number',t:'number',req:1},{k:'status',l:'Status',t:'select',o:[['live','Live (playable)'],['soon','Coming soon'],['hidden','Hidden']]},
+    {k:'series',l:'Series (Bangla)',req:1,d:'অ্যাটমিক হ্যাবিটস'},{k:'series_en',l:'Series (English)',d:'Atomic Habits'},
+    {k:'title',l:'Title (Bangla)',t:'area',req:1,h:'Press Enter for a line break on the card.'},{k:'title_en',l:'Title (English)',t:'area'},
+    {k:'video_url',l:'Video link',full:1,h:'Paste a YouTube or YouTube Shorts link, or a file on this site like v/short-01.mp4'},
+    {k:'thumb_url',l:'Thumbnail link (optional)',full:1,h:'Leave empty for YouTube links: the YouTube thumbnail is used automatically.'}];
+  const draw=rows=>{$('#main').innerHTML=`<div class="row"><h1>Videos</h1><button class="btn fill" id="add">+ Add video</button></div>
+  <div class="list">${rows.map(v=>`<div class="item"><img src="${esc(thumbOf(v))}" alt="" loading="lazy"><div><strong>${esc(v.episode)}. ${esc(v.title)}</strong><small><span class="tag ${esc(v.status)}">${esc(v.status)}</span> ${esc(v.series)} · ${esc(v.video_url||'no video')}</small></div>
+  <div class="acts"><button class="btn sm" data-edit="${v.id}">Edit</button><button class="btn sm red" data-del="${v.id}">Delete</button></div></div>`).join('')||'<p class="hint">No videos yet.</p>'}</div>`;
+    $('#add').onclick=()=>openForm('Add video',F,{episode:(Math.max(0,...rows.map(r=>r.episode))+1),status:'live'},async o=>{draw((await api('videos.save',o)).rows)});
+    $('#main').onclick=async e=>{const ed=e.target.closest('[data-edit]'),de=e.target.closest('[data-del]');
+      if(ed){const v=rows.find(r=>r.id==ed.dataset.edit);openForm('Edit video',F,v,async o=>{draw((await api('videos.save',{...o,id:v.id})).rows)})}
+      if(de){const v=rows.find(r=>r.id==de.dataset.del);if(confirm(`Delete episode ${v.episode} “${String(v.title).replace(/\n/g,' ')}”? This can't be undone. (Choose Hidden instead to just hide it.)`))draw((await api('videos.delete',{id:v.id})).rows)}};
+  };draw(rows);
+},
+/* ---------- books ---------- */
+async books(){
+  const {rows}=await api('books.list');
+  const F=[{k:'title',l:'Title (Bangla)',req:1},{k:'title_en',l:'Title (English)'},{k:'author',l:'Author (Bangla)'},{k:'author_en',l:'Author (English)'},
+    {k:'topic',l:'Topic (Bangla)'},{k:'topic_en',l:'Topic (English)'},
+    {k:'status',l:'Status',t:'select',o:[['live','Live series'],['next','Candidate (visitors can vote)'],['hidden','Hidden']]},{k:'sort',l:'Order on shelf',t:'number',d:100},
+    {k:'bg',l:'Cover colour',t:'color',d:'#0E1A2B'},{k:'fg',l:'Text colour',t:'color',d:'#F2EBDC'},
+    {k:'slug',l:'Short name (slug)',req:1,full:1,h:'Lowercase letters and dashes, e.g. deep-work. Votes are linked to it.'}];
+  const draw=rows=>{$('#main').innerHTML=`<div class="row"><h1>Books</h1><div class="acts"><button class="btn red sm" id="reset">Reset all votes</button><button class="btn fill" id="add">+ Add book</button></div></div>
+  <div class="list">${rows.map(b=>`<div class="item"><span class="sw" style="background:${esc(b.bg)}"></span><div><strong>${esc(b.title)}${b.title_en?` · ${esc(b.title_en)}`:''}</strong><small><span class="tag ${esc(b.status)}">${esc(b.status)}</span> ${esc(b.author_en||b.author||'')} · order ${esc(b.sort)}${b.status==='next'?` · <b style="color:var(--gold)">${b.votes} votes</b>`:''}</small></div>
+  <div class="acts"><button class="btn sm" data-edit="${b.id}">Edit</button><button class="btn sm red" data-del="${b.id}">Delete</button></div></div>`).join('')||'<p class="hint">No books yet.</p>'}</div>`;
+    $('#add').onclick=()=>openForm('Add book',F,{status:'next',sort:(Math.max(0,...rows.map(r=>r.sort))+1)},async o=>{draw((await api('books.save',o)).rows)});
+    $('#reset').onclick=async()=>{if(confirm('Reset all book votes to zero?'))draw((await api('votes.reset')).rows)};
+    $('#main').onclick=async e=>{const ed=e.target.closest('[data-edit]'),de=e.target.closest('[data-del]');
+      if(ed){const b=rows.find(r=>r.id==ed.dataset.edit);openForm('Edit book',F,b,async o=>{draw((await api('books.save',{...o,id:b.id})).rows)})}
+      if(de){const b=rows.find(r=>r.id==de.dataset.del);if(confirm(`Delete “${b.title}” and its votes? This can't be undone.`))draw((await api('books.delete',{id:b.id})).rows)}};
+  };draw(rows);
+},
+/* ---------- pop-up and banner ---------- */
+async popup(){
+  const {settings:s}=await api('settings.get');
+  const F=[['enabled','Show the subscribe pop-up','check'],['delay_seconds','Show after (seconds on page)','number'],['scroll_percent','…or after scrolling (% of page)','number'],['hide_days','After closing, hide for (days)','number'],
+    ['text_bn','Pop-up text (Bangla)','area'],['text_en','Pop-up text (English)','area'],['button_bn','Button (Bangla)'],['button_en','Button (English)'],['url','Button link','url'],['release_hour','Countdown to (hour, Dhaka, 0–23)','number'],
+    ['banner_enabled','Show the announcement bar at the top','check'],['banner_bn','Announcement (Bangla)','area'],['banner_en','Announcement (English)','area'],['banner_url','Announcement link (optional)','url']];
+  $('#main').innerHTML=`<h1>Pop-up & banner</h1><form class="panel" id="sf"><div class="grid2">${F.map(([k,l,t])=>t==='check'?`<div class="full"><label class="chk"><input type="checkbox" id="s_${k}"${s[k]?' checked':''}> ${l}</label></div>`:
+    `<div${t==='area'||t==='url'?' class="full"':''}><label for="s_${k}">${l}</label>${t==='area'?`<textarea id="s_${k}">${esc(s[k])}</textarea>`:`<input id="s_${k}" type="${t||'text'}" value="${esc(s[k])}">`}</div>`).join('')}</div>
+    <div class="row" style="margin-top:14px"><div class="msg" id="sm" role="status"></div><button class="btn fill" type="submit">Save changes</button></div></form><p class="hint">Changes show on the website the next time a visitor opens it.</p>`;
+  $('#sf').onsubmit=async e=>{e.preventDefault();const out={};F.forEach(([k,,t])=>{const el=$('#s_'+k);out[k]=t==='check'?String(el.checked):el.value});
+    try{await api('settings.save',{settings:out});flash($('#sm'),'Saved.',true)}catch(err){flash($('#sm'),err.message,false)}};
+},
+/* ---------- subscribers ---------- */
+async subs(){
+  const {rows}=await api('subs.list');
+  const draw=rows=>{$('#main').innerHTML=`<div class="row"><h1>Subscribers (${rows.length})</h1><div class="acts"><button class="btn sm" id="copy">Copy all emails</button><button class="btn sm" id="csv">Download CSV</button></div></div><div class="msg" id="cm" role="status"></div>
+  <div class="panel scroll"><table><thead><tr><th>Email</th><th>Language</th><th>Joined (Dhaka)</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.email)}</td><td>${esc(r.lang||'')}</td><td>${esc(r.at)}</td><td><button class="btn sm red" data-del="${r.id}">Remove</button></td></tr>`).join('')||'<tr><td colspan="4" class="hint">No subscribers yet.</td></tr>'}</tbody></table></div>`;
+    $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(rows.map(r=>r.email).join(', '));flash($('#cm'),'Copied '+rows.length+' emails.',true)}catch(e){flash($('#cm'),'Could not copy.',false)}};
+    $('#csv').onclick=()=>{const csv='email,lang,joined\n'+rows.map(r=>[r.email,r.lang||'',r.at].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='mindivo-subscribers.csv';a.click()};
+    $('#main').onclick=async e=>{const de=e.target.closest('[data-del]');if(de){const r=rows.find(x=>x.id==de.dataset.del);if(confirm(`Remove ${r.email} from the list?`))draw((await api('subs.delete',{id:r.id})).rows)}};
+  };draw(rows);
+},
+/* ---------- account ---------- */
+async account(){
+  $('#main').innerHTML=`<h1>Account</h1><form class="panel" id="pf" style="max-width:460px"><h2>Change password</h2><label for="np">New password (at least 10 characters)</label><input id="np" type="password" autocomplete="new-password" required>
+  <div class="row" style="margin-top:12px"><div class="msg" id="pm" role="status"></div><button class="btn fill" type="submit">Change password</button></div></form>`;
+  $('#pf').onsubmit=async e=>{e.preventDefault();try{await api('password',{password:$('#np').value});$('#np').value='';flash($('#pm'),'Password changed. Other devices were signed out.',true)}catch(err){flash($('#pm'),err.message,false)}};
+}};
+boot();
+}
+</script>
+</body>
+</html>

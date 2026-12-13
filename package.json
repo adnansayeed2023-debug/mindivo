@@ -2,6 +2,7 @@
   "name": "mindivo",
   "private": true,
   "dependencies": {
-    "@neondatabase/serverless": "^1.0.0"
+    "@neondatabase/serverless": "^1.0.0",
+    "bcryptjs": "^3.0.3"
   }
 }
