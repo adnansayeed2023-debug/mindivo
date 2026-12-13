@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MINDIVO</title>
-<meta name="claude:search" content="Bilingual (Bangla and English) website for MINDIVO, a Bangla YouTube channel of cinematic animated book summaries. Visitors watch a series of ten vertical short videos on the book Atomic Habits, played in a pop-up player. Navy, cream and muted gold editorial look with a monogram logo, like a book channel's home page.">
+<meta name="claude:search" content="Bilingual (Bangla and English) website for MINDIVO, a Bangla YouTube channel of cinematic animated book summaries. Visitors watch ten short videos on Atomic Habits in a pop-up player, explore the four laws of habits and a 1% growth slider, tick off a 7-day habit challenge, vote for the next book and join an email list. Navy, cream and muted gold editorial look with a monogram logo, like a book channel's home page.">
 <meta name="google-site-verification" content="sv7Xpfj4L_FCkenDig7QFcFTjwz894_u1hSGs-wAeWo" />
 <meta name="description" content="MINDIVO: বাংলায় সিনেমাটিক অ্যানিমেটেড বুক রিভিউ। Cinematic animated book summaries in Bangla for students and young readers. Read. Think. Evolve.">
 <link rel="canonical" href="https://mindivo-seven.vercel.app/">
@@ -14,105 +14,221 @@
 <meta property="og:url" content="https://mindivo-seven.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1A2B">
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MINDIVO","url":"https://mindivo-seven.vercel.app/","logo":"https://mindivo-seven.vercel.app/img/logo.png","sameAs":["https://www.youtube.com/@mindivo.bangla-r1g"],"description":"Cinematic animated book summaries in Bangla. Read. Think. Evolve."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Tiro+Bangla&family=Bodoni+Moda:opsz,wght@6..96,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#0E1A2B;--cream:#F2EBDC;--gold:#B8975A;--grey:#8B9099;
+:root{color-scheme:light dark;--navy:#0E1A2B;--navy2:#13223a;--cream:#F2EBDC;--gold:#B8975A;--gold2:#d4b47a;--grey:#8B9099;
 --bg:light-dark(#F2EBDC,#0B1522);--ink:light-dark(#0E1A2B,#F2EBDC);--soft:light-dark(#5b6270,#a9adb5);--card:light-dark(#fbf7ee,#13223a);--line:light-dark(#e2d8c3,#24344d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Anek Bangla",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Tiro Bangla",serif;font-weight:400;line-height:1.15;margin:0}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:'Bodoni Moda',serif;font-weight:600}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 17px "Anek Bangla",sans-serif;text-decoration:none;border:1.5px solid var(--gold);cursor:pointer}
-.btn.fill{background:var(--gold);color:var(--navy)}.btn.line{background:transparent;color:var(--cream)}
-.btn:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 17px "Anek Bangla",sans-serif;text-decoration:none;border:1.5px solid var(--gold);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn.fill{background:var(--gold);color:var(--navy)}.btn.fill:hover{background:var(--gold2)}
+.btn.line{background:transparent;color:var(--cream)}.btn.line:hover{background:rgba(184,151,90,.15)}
+.btn:focus-visible,.card:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sec{padding:80px 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:34px}
+.head h2,.sec>.wrap>h2{font-size:clamp(30px,4vw,46px)}
+.head p,.sub{color:var(--soft);margin:10px 0 0;max-width:38em}
+.dark{background:var(--navy);color:var(--cream)}.dark .sub,.dark .head p{color:#b9b3a6}
+.pill{font:600 15px "Anek Bangla";color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:6px 16px;white-space:nowrap}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-nav{background:var(--navy);color:var(--cream);position:sticky;top:0;z-index:5;border-bottom:1px solid #22324a}
+nav{background:rgba(14,26,43,.94);backdrop-filter:blur(8px);color:var(--cream);position:sticky;top:0;z-index:20;border-bottom:1px solid #22324a}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{width:40px;height:40px;border-radius:50%}
 .brand b{font:600 22px "Bodoni Moda",serif;letter-spacing:.06em}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
 nav ul a{text-decoration:none;color:#d9d2c3;font-weight:500}nav ul a:hover{color:var(--gold)}
-.lang{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:600 15px 'Anek Bangla',sans-serif;cursor:pointer}
+.nr{display:flex;align-items:center;gap:10px}
+.lang,.menu{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:600 15px 'Anek Bangla',sans-serif;cursor:pointer}
 .lang:hover{background:var(--gold);color:var(--navy)}
-.hero h1 span.t1{display:inline;color:inherit}
-html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:'Bodoni Moda',serif;font-weight:600}
-@media(max-width:640px){nav ul{display:none}}
+.menu{display:none;width:44px;padding:0;font-size:20px}
+@media(max-width:860px){.menu{display:block}nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);border-bottom:1px solid #22324a;padding:8px 20px 16px}nav ul.open{display:flex}nav ul a{display:block;padding:12px 0}}
 </style>
 <nav><div class="wrap">
 <a class="brand" href="#top"><img src="img/logo.png" alt=""><b>MINDIVO</b></a>
-<ul><li><a href="#shorts" data-i="nav1">ভিডিও</a></li><li><a href="#about" data-i="nav2">আমাদের কথা</a></li><li><a href="#subscribe" data-i="nav3">সাবস্ক্রাইব</a></li><li><a href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener">YouTube</a></li></ul>
-<button class="lang" id="lang" aria-label="Switch language">English</button>
+<ul id="navl"><li><a href="#shorts" data-i="nav1">ভিডিও</a></li><li><a href="#ideas" data-i="nav4">মূল শিক্ষা</a></li><li><a href="#challenge" data-i="nav5">৭ দিনের চ্যালেঞ্জ</a></li><li><a href="#books" data-i="nav6">বইয়ের তাক</a></li><li><a href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener">YouTube</a></li></ul>
+<div class="nr"><button class="lang" id="lang" aria-label="Switch language">English</button><button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button></div>
 </div></nav>
 
 <style>
-.hero{background:var(--navy);color:var(--cream);padding:56px 0 72px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 40%,rgba(184,151,90,.22),transparent 70%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
-.kick{color:var(--gold);font-weight:600;margin-bottom:14px}
-.hero h1{font-size:clamp(36px,5.2vw,58px)}
-.hero h1 span{display:block;color:var(--gold)}
-.hero p{color:#cfc8b8;max-width:34em;margin:22px 0 30px;font-size:18px}
+.hero{background:var(--navy);color:var(--cream);padding:64px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 76% 40%,rgba(184,151,90,.24),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(47,93,98,.25),transparent 70%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#8b909966 50%,transparent 51%),radial-gradient(1.5px 1.5px at 32% 12%,#8b909955 50%,transparent 51%),radial-gradient(1px 1px at 52% 30%,#8b909977 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 14%,#8b909966 50%,transparent 51%),radial-gradient(1px 1px at 66% 8%,#8b909988 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 60%,#8b909944 50%,transparent 51%),radial-gradient(1px 1px at 94% 70%,#8b909966 50%,transparent 51%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:600;margin-bottom:18px}
+.kick i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(184,151,90,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(184,151,90,0)}100%{box-shadow:0 0 0 0 rgba(184,151,90,0)}}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.05}
+.hero h1 span{display:block;color:var(--gold)}.hero h1 span.t1{color:inherit}
+.hero p.lead{color:#cfc8b8;max-width:33em;margin:22px 0 30px;font-size:18px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.phone{justify-self:center;width:min(320px,80vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:6px solid #1f2f47;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px var(--gold);background:#000}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid #2a3b55;max-width:520px}
+.stats div{padding:16px 0}.stats b{display:block;font:400 30px "Tiro Bangla",serif;color:var(--gold)}.stats span{font-size:14px;color:#b9b3a6}
+html[lang=en] .stats b{font-family:'Bodoni Moda',serif}
+.phone{justify-self:center;position:relative;width:min(310px,78vw);aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:7px solid #1f2f47;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px var(--gold);background:#000;margin-bottom:-40px;cursor:pointer}
 .phone video{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding:40px 0 56px}}
+.phone em{position:absolute;left:12px;top:12px;font:600 13px "Anek Bangla";font-style:normal;background:var(--gold);color:var(--navy);padding:4px 12px;border-radius:999px}
+.hero-end{height:70px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:44px}.phone{margin:10px auto -40px}}
 </style>
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><div class="stars"></div><div class="wrap">
 <div>
-<div class="kick" data-i="kick">বাংলায় সিনেমাটিক বুক রিভিউ</div>
+<div class="kick"><i></i><span data-i="kick">বাংলায় সিনেমাটিক বুক রিভিউ</span></div>
 <h1><span class="t1" data-i="h1a">পড়ুন। ভাবুন।</span><span data-i="h1b">বিকশিত হোন।</span></h1>
-<p data-i="lead">বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।</p>
+<p class="lead" data-i="lead">বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।</p>
 <div class="acts">
-<a class="btn fill" href="#shorts" data-i="cta1">▶ ভিডিও দেখুন</a>
-<a class="btn line" href="#shorts" data-i="cta2">সব ভিডিও</a>
+<button class="btn fill" data-play="0" data-i="cta1">▶ প্রথম পর্ব দেখুন</button>
+<a class="btn line" href="#challenge" data-i="cta2">৭ দিনের চ্যালেঞ্জ</a>
 </div>
+<div class="stats"><div><b id="st1">১০</b><span data-i="st1">পর্ব</span></div><div><b data-i="st2v">১</b><span data-i="st2">বই শেষ</span></div><div><b data-i="st3v">৮টা</b><span data-i="st3">রোজ রাতে নতুন</span></div></div>
 </div>
-<div class="phone"><video src="v/short-01.mp4" poster="img/short-01.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
-</div></header>
+<div class="phone" data-play="0" role="button" aria-label="Play"><em data-i="new">নতুন সিরিজ</em><video src="v/short-01.mp4" poster="img/short-01.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+</div><div class="hero-end"></div></header>
 
 <style>
-.series{padding:72px 0 40px}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
-.head h2{font-size:clamp(30px,4vw,44px)}
-.head p{color:var(--soft);margin:8px 0 0;max-width:36em}
-.count{font:600 15px "Anek Bangla";color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:6px 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:22px}
-.card{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,26,43,.18)}
-.thumb{position:relative;aspect-ratio:9/16;background:var(--navy)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:22px}
+.card{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(14,26,43,.2)}
+.thumb{position:relative;aspect-ratio:9/16;background:var(--navy);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.card:hover .thumb img{transform:scale(1.04)}
 .thumb .num{position:absolute;top:12px;left:12px;background:var(--navy);color:var(--gold);font:600 14px "Anek Bangla";padding:4px 12px;border-radius:999px;border:1px solid var(--gold)}
 .thumb .pl{position:absolute;inset:auto 12px 12px auto;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:18px}
-.meta{padding:14px 16px 18px}
-.meta h3{font-size:20px;white-space:pre-line}
-.meta small{color:var(--soft);font-size:14px}
+.thumb .done{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#2f5d62;color:#fff;display:grid;place-items:center;font-size:15px}
+.meta{padding:14px 16px 18px}.meta h3{font-size:20px;white-space:pre-line}.meta small{color:var(--soft);font-size:14px}
 .card.soon{cursor:default;opacity:.7}.card.soon:hover{transform:none;box-shadow:none}
-.upd{display:none}
 .soon .thumb{display:grid;place-items:center;color:var(--gold);font-family:"Tiro Bangla";font-size:22px}
+.prog{display:flex;align-items:center;gap:14px;margin:-12px 0 28px;color:var(--soft);font-size:15px}
+.prog .bar{flex:1;max-width:320px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}
 </style>
-<section class="series" id="shorts"><div class="wrap">
-<div class="head">
+<section class="sec" id="shorts"><div class="wrap">
+<div class="head rv">
 <div><h2 data-i="sh">অ্যাটমিক হ্যাবিটস: ১০টি শিক্ষা</h2>
 <p data-i="sp">জেমস ক্লিয়ারের বিখ্যাত বই থেকে ছোট অভ্যাস, বড় পরিবর্তনের ১০টি শিক্ষা, প্রতিটি এক মিনিটের মতো।</p></div>
-<span class="count" id="count"></span>
+<span class="pill" id="count"></span>
 </div>
+<div class="prog rv"><div class="bar"><i id="wbar"></i></div><span id="wtxt"></span></div>
 <div class="grid" id="grid"></div>
-<p class="upd" id="upd"></p>
 </div></section>
 
 <style>
-.about{padding:56px 0 72px}
+.ideas{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.loop{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:auto}
+.loop svg{width:100%;height:100%;display:block}
+.laws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.law{all:unset;cursor:pointer;display:block;padding:22px;border-radius:18px;border:1px solid #2a3b55;background:var(--navy2);transition:border-color .2s,transform .2s}
+.law:hover{transform:translateY(-3px)}.law[aria-pressed=true]{border-color:var(--gold);background:#192c47}
+.law small{color:var(--gold);font-weight:600}.law h3{font-size:24px;margin:6px 0 8px;color:var(--cream)}
+.law p{margin:0;color:#b9b3a6;font-size:15.5px}.law .bad{margin-top:12px;padding-top:12px;border-top:1px dashed #33476a;display:none;color:#d9d2c3;font-size:15px}
+.law[aria-pressed=true] .bad{display:block}.law .bad b{color:var(--gold)}
+.tip{margin-top:18px;color:#8b9099;font-size:14px}
+@media(max-width:900px){.ideas{grid-template-columns:minmax(0,1fr)}.laws{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec dark" id="ideas"><div class="wrap">
+<div class="head rv"><div><h2 data-i="ih">অভ্যাস গড়ার ৪টি সূত্র</h2><p data-i="ip">প্রতিটি অভ্যাস চলে চারটি ধাপে। প্রতিটি ধাপ থেকে আসে একটি সূত্র। কার্ডে চাপ দিলে দেখবেন, খারাপ অভ্যাস ভাঙতে সূত্রটা কীভাবে উল্টে দিতে হয়।</p></div></div>
+<div class="ideas">
+<div class="loop rv"><svg viewBox="0 0 400 400" aria-hidden="true">
+<circle cx="200" cy="200" r="140" fill="none" stroke="#33476a" stroke-width="3"/>
+<circle id="arc" cx="200" cy="200" r="140" fill="none" stroke="#B8975A" stroke-width="4" stroke-linecap="round" stroke-dasharray="220 660" transform="rotate(-135 200 200)" style="transition:stroke-dashoffset .6s"/>
+<g id="nodes"></g>
+<text x="200" y="192" text-anchor="middle" fill="#F2EBDC" font-size="22" font-family="Tiro Bangla, serif" id="loopc1">অভ্যাসের</text>
+<text x="200" y="222" text-anchor="middle" fill="#B8975A" font-size="22" font-family="Tiro Bangla, serif" id="loopc2">চক্র</text>
+</svg></div>
+<div><div class="laws" id="laws"></div><p class="tip" data-i="itip">কার্ডে চাপ দিন: খারাপ অভ্যাসের উল্টো সূত্র দেখুন।</p></div>
+</div>
+</div></section>
+
+<style>
+.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.one .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.rangel{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+.bars{display:grid;gap:14px;margin-top:18px}
+.bars div{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
+.bars .t{height:16px;border-radius:99px;background:var(--line);overflow:hidden}.bars .t i{display:block;height:100%;border-radius:99px}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.big{font:400 clamp(44px,7vw,84px)/1 "Tiro Bangla",serif;color:var(--gold)}
+html[lang=en] .big{font-family:'Bodoni Moda',serif}
+@media(max-width:860px){.one{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="one"><div class="wrap one">
+<div class="rv"><h2 style="font-size:clamp(30px,4vw,46px)" data-i="oh">প্রতিদিন মাত্র ১%</h2>
+<p class="sub" data-i="op">ছোট উন্নতি প্রথমে চোখে পড়ে না, কিন্তু সময়ের সাথে জমতে থাকে। স্লাইডার টেনে দেখুন, প্রতিদিন ১% ভালো বা ১% খারাপ হলে কী হয়।</p>
+<div style="margin-top:26px"><div class="big" id="bigv">৩৭.৮×</div><div class="sub" id="bigt"></div></div></div>
+<div class="box rv">
+<label for="days" style="font-weight:600" id="dlab"></label>
+<input type="range" id="days" min="1" max="365" value="365">
+<div class="rangel"><span data-i="r1">১ দিন</span><span data-i="r2">১ বছর</span></div>
+<div class="bars"><div><span data-i="b1">১% ভালো</span><span class="t"><i id="up" style="background:var(--gold)"></i></span><b id="upv"></b></div>
+<div><span data-i="b0">কোনো বদল নেই</span><span class="t"><i id="eq" style="background:var(--grey)"></i></span><b id="eqv"></b></div>
+<div><span data-i="b2">১% খারাপ</span><span class="t"><i id="dn" style="background:#a44a3f"></i></span><b id="dnv"></b></div></div>
+</div>
+</div></section>
+
+<style>
+.chal{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:start}
+.ring{width:190px;height:190px;position:relative;margin-top:26px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font:400 44px "Tiro Bangla",serif;color:var(--gold);display:block;line-height:1}.ring span{font-size:14px;color:#b9b3a6}
+html[lang=en] .ring b{font-family:'Bodoni Moda',serif}
+.days{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.day{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:16px;align-items:center;padding:16px 18px;border-radius:16px;border:1px solid #2a3b55;background:var(--navy2);cursor:pointer;transition:border-color .2s}
+.day:hover{border-color:#4a5f80}.day.ok{border-color:var(--gold)}
+.day .d{font:600 14px "Anek Bangla";color:var(--gold);text-align:center;line-height:1.2}.day .d b{display:block;font:400 26px "Tiro Bangla",serif}
+html[lang=en] .day .d b{font-family:'Bodoni Moda',serif}
+.day p{margin:0;color:#d9d2c3;font-size:15.5px}.day p strong{color:var(--cream);display:block;font-size:17px}
+.day .ck{width:36px;height:36px;border-radius:50%;border:2px solid #4a5f80;display:grid;place-items:center;color:var(--navy);font-size:18px}
+.day.ok .ck{background:var(--gold);border-color:var(--gold)}
+.reset{margin-top:16px;background:none;border:0;color:#8b9099;text-decoration:underline;cursor:pointer;font:15px "Anek Bangla";min-height:44px}
+@media(max-width:900px){.chal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec dark" id="challenge"><div class="wrap chal">
+<div class="rv"><h2 style="font-size:clamp(30px,4vw,46px)" data-i="chh">৭ দিনের অভ্যাস চ্যালেঞ্জ</h2>
+<p class="sub" data-i="chp">বইয়ের শিক্ষাগুলো দিয়ে সাত দিনের একটা সহজ পরিকল্পনা। প্রতিদিনের কাজ শেষে টিক দিন। আপনার অগ্রগতি এই ব্রাউজারে মনে থাকবে।</p>
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2a3b55" stroke-width="10"/><circle id="rc" cx="60" cy="60" r="52" fill="none" stroke="#B8975A" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .6s"/></svg><div><div><b id="rcv">০/৭</b><span data-i="rcl">দিন সম্পন্ন</span></div></div></div>
+<p class="sub" id="rcm" style="margin-top:18px"></p></div>
+<div class="rv"><ul class="days" id="days7"></ul><button class="reset" id="reset" data-i="reset">আবার শুরু করুন</button></div>
+</div></section>
+
+<style>
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:24px}
+.book{display:flex;flex-direction:column;gap:12px}
+.cover{aspect-ratio:2/3;border-radius:6px 14px 14px 6px;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:inset 8px 0 0 rgba(0,0,0,.18),0 16px 34px rgba(14,26,43,.25);color:#F2EBDC;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 40%)}
+.cover small{font:600 12.5px "Anek Bangla";letter-spacing:.02em;opacity:.85}
+.cover h3{font-size:26px;line-height:1.15}
+.cover .au{font-size:13px;opacity:.85}
+.cover .rule{width:40px;height:3px;background:currentColor;opacity:.6;margin:10px 0}
+.book .st{font:600 14px "Anek Bangla"}.book .st.live{color:#2f8a5f}.book .st.next{color:var(--gold)}.book .st.plan{color:var(--soft)}
+.vote{min-height:44px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--ink);font:600 15px "Anek Bangla";cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:8px}
+.vote:hover{background:rgba(184,151,90,.12)}.vote[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.vote .vb{height:6px;flex:1;max-width:70px;border-radius:99px;background:var(--line);overflow:hidden}.vote .vb i{display:block;height:100%;background:currentColor}
+.vmsg{color:var(--soft);font-size:15px;margin-top:22px}
+</style>
+<section class="sec" id="books"><div class="wrap">
+<div class="head rv"><div><h2 data-i="bh">বইয়ের তাক</h2><p data-i="bp">কোন বই এসেছে, কোনটা আসছে। পরের সিরিজ কোন বই নিয়ে হবে, আপনি ভোট দিয়ে ঠিক করুন।</p></div></div>
+<div class="shelf rv" id="shelf"></div>
+<p class="vmsg" id="vmsg"></p>
+</div></section>
+
+<style>
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .about img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
 .about h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:16px}
@@ -120,9 +236,9 @@ html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:'Bodoni Moda',ser
 .about li{padding-left:22px;position:relative}.about li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
 @media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="about" id="about"><div class="wrap">
-<img src="img/banner.jpg" alt="MINDIVO banner">
-<div>
+<section class="sec about" id="about" style="padding-top:20px"><div class="wrap">
+<img src="img/banner.jpg" alt="MINDIVO banner" class="rv" loading="lazy">
+<div class="rv">
 <h2 data-i="ah">MINDIVO কী?</h2>
 <p data-i="ap">MINDIVO শিক্ষার্থী ও তরুণ পাঠকদের জন্য একটি বাংলা চ্যানেল। আমরা বইয়ের গভীর ভাবনাগুলোকে ছবি, গতি আর গল্পে সাজাই, যাতে শেখাটা সহজ হয় আর মনে থাকে।</p>
 <ul>
@@ -135,35 +251,52 @@ html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:'Bodoni Moda',ser
 </div></section>
 
 <style>
-.cta{background:var(--navy);color:var(--cream);padding:64px 0;text-align:center}
-.cta h2{font-size:clamp(30px,4.4vw,48px)}
-.cta p{color:#cfc8b8;margin:14px auto 28px;max-width:32em}
-footer{background:#08111d;color:#8b9099;padding:28px 0;font-size:14px}
+.cta{background:var(--navy);color:var(--cream);padding:76px 0;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 50% 0%,rgba(184,151,90,.22),transparent 70%)}
+.cta .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.cta h2{font-size:clamp(30px,4.2vw,46px)}
+.cta p{color:#cfc8b8;margin:14px 0 26px;max-width:32em}
+form.mail{display:flex;gap:10px;flex-wrap:wrap}
+form.mail input{flex:1 1 220px;min-height:50px;border-radius:999px;border:1.5px solid #33476a;background:#0b1522;color:var(--cream);padding:0 20px;font:16px "Anek Bangla"}
+form.mail input::placeholder{color:#7c8494}
+.fm{min-height:24px;margin-top:12px;font-size:15px;color:#cfc8b8}.fm.ok{color:var(--gold2)}.fm.bad{color:#e08a7d}
+.small{font-size:13px;color:#8b9099;margin-top:6px}
+.ytbox{border:1px solid #2a3b55;border-radius:22px;padding:28px;background:rgba(19,34,58,.7)}
+@media(max-width:860px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:#08111d;color:#8b9099;padding:30px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer b{color:var(--cream);font:600 16px "Bodoni Moda",serif;letter-spacing:.06em}
+footer a{color:#cfc8b8}
 </style>
 <section class="cta" id="subscribe"><div class="wrap">
-<h2 data-i="ch">ভালো লাগলে সাথে থাকুন</h2>
+<div class="rv"><h2 data-i="mh">নতুন পর্বের খবর ইমেইলে</h2>
+<p data-i="mp">নতুন সিরিজ শুরু হলে আমরা একটা ছোট ইমেইল পাঠাব। স্প্যাম নয়, শুধু নতুন বই আর ভিডিওর খবর।</p>
+<form class="mail" id="mail" novalidate><input type="email" id="em" autocomplete="email" required aria-label="Email" placeholder="আপনার ইমেইল"><button class="btn fill" type="submit" data-i="mb">যোগ দিন</button></form>
+<div class="fm" id="fm" role="status"></div>
+<p class="small" data-i="mn">যোগ দিলে আপনার ইমেইল শুধু MINDIVO-র আপডেট পাঠাতে ব্যবহার হবে।</p></div>
+<div class="ytbox rv"><h2 data-i="ch" style="font-size:clamp(26px,3vw,34px)">ভালো লাগলে সাথে থাকুন</h2>
 <p data-i="cp">নতুন ভিডিও পেতে ইউটিউবে MINDIVO সাবস্ক্রাইব করুন, লাইক দিন, আর কমেন্টে আপনার ভাবনা লিখুন।</p>
-<a class="btn fill" href="https://www.youtube.com/@mindivo.bangla-r1g?sub_confirmation=1" data-i="cb">ইউটিউবে সাবস্ক্রাইব করুন</a>
+<a class="btn fill" href="https://www.youtube.com/@mindivo.bangla-r1g?sub_confirmation=1" target="_blank" rel="noopener" data-i="cb">ইউটিউবে সাবস্ক্রাইব করুন</a></div>
 </div></section>
 <footer><div class="wrap"><span><b>MINDIVO</b> · Read. Think. Evolve. · <a href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener">youtube.com/@mindivo.bangla-r1g</a></span><span data-i="copy">© ২০২৬ MINDIVO</span></div></footer>
 
 <style>
 dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
-dialog::backdrop{background:rgba(5,10,18,.88)}
-.player{position:relative;width:min(420px,92vw,calc(88vh*9/16));aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--gold)}
+dialog::backdrop{background:rgba(5,10,18,.9)}
+.player{position:relative;width:min(420px,92vw,calc(86vh*9/16));aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--gold)}
 .player video{width:100%;height:100%;display:block}
 .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--navy);color:var(--cream);font-size:22px;cursor:pointer}
 .pn{position:fixed;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--navy);color:var(--gold);font-size:20px;cursor:pointer;transform:translateY(-50%)}
 .pv{left:16px}.nx{right:16px}
-@media(max-width:600px){.pn{top:auto;bottom:16px;transform:none}}
+.ptitle{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);color:var(--cream);font:600 15px "Anek Bangla";background:rgba(14,26,43,.85);padding:6px 16px;border-radius:999px;max-width:70vw;text-align:center}
+@media(max-width:600px){.pn{top:auto;bottom:16px;transform:none}.ptitle{bottom:76px}}
 </style>
 <dialog id="dlg">
 <button class="x" id="x" aria-label="Close">×</button>
 <button class="pn pv" id="pv" aria-label="Previous">‹</button>
 <div class="player"><video id="vid" controls playsinline></video></div>
 <button class="pn nx" id="nx" aria-label="Next">›</button>
+<div class="ptitle" id="ptitle"></div>
 </dialog>
 
 <script src="config.js"></script>
@@ -171,60 +304,180 @@ dialog::backdrop{background:rgba(5,10,18,.88)}
 {
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const C=window.MINDIVO_CONFIG||{REFRESH_SECONDS:20};
-const T={"bn": {"nav1": "ভিডিও", "nav2": "আমাদের কথা", "nav3": "সাবস্ক্রাইব", "kick": "বাংলায় সিনেমাটিক বুক রিভিউ", "h1a": "পড়ুন। ভাবুন।", "h1b": "বিকশিত হোন।", "lead": "বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।", "cta1": "▶ ভিডিও দেখুন", "cta2": "সব ভিডিও", "sh": "অ্যাটমিক হ্যাবিটস: ১০টি শিক্ষা", "sp": "জেমস ক্লিয়ারের বিখ্যাত বই থেকে ছোট অভ্যাস, বড় পরিবর্তনের ১০টি শিক্ষা, প্রতিটি এক মিনিটের মতো।", "ah": "MINDIVO কী?", "ap": "MINDIVO শিক্ষার্থী ও তরুণ পাঠকদের জন্য একটি বাংলা চ্যানেল। আমরা বইয়ের গভীর ভাবনাগুলোকে ছবি, গতি আর গল্পে সাজাই, যাতে শেখাটা সহজ হয় আর মনে থাকে।", "l1": "বুক রিভিউ ও বইয়ের সারসংক্ষেপ", "l2": "অভ্যাস, মনোযোগ ও চিন্তাশক্তি", "l3": "পড়াশোনা ও ক্যারিয়ারে উন্নতির কৌশল", "l4": "প্রতিদিন এক মিনিটে একটি নতুন ভাবনা", "ch": "ভালো লাগলে সাথে থাকুন", "cp": "নতুন ভিডিও পেতে ইউটিউবে MINDIVO সাবস্ক্রাইব করুন, লাইক দিন, আর কমেন্টে আপনার ভাবনা লিখুন।", "cb": "ইউটিউবে সাবস্ক্রাইব করুন", "copy": "© ২০২৬ MINDIVO", "switch": "English", "videos": "{n}টি ভিডিও", "ep": "পর্ব {n}", "soon": "শীঘ্রই আসছে", "watch": "দেখুন", "upd": "সর্বশেষ আপডেট: {t}", "err": "আপডেট পাওয়া যায়নি, আবার চেষ্টা হচ্ছে…", "series": "অ্যাটমিক হ্যাবিটস"}, "en": {"nav1": "Videos", "nav2": "About", "nav3": "Subscribe", "kick": "Cinematic book reviews in Bangla", "h1a": "Read. Think.", "h1b": "Evolve.", "lead": "No time to read? MINDIVO turns the big ideas of famous books into short, animated videos in simple Bangla. Get the heart of a book in minutes, and put it to work in your own life.", "cta1": "▶ Watch now", "cta2": "All videos", "sh": "Atomic Habits: 10 lessons", "sp": "Ten lessons on small habits and big change from James Clear's bestseller, each about a minute long.", "ah": "What is MINDIVO?", "ap": "MINDIVO is a Bangla channel for students and young readers. We turn the deep ideas in books into pictures, motion and story, so learning is easier and stays with you.", "l1": "Book reviews and summaries", "l2": "Habits, focus and clear thinking", "l3": "Ideas for study and career growth", "l4": "One new idea a day, in a minute", "ch": "Enjoying it? Stay with us", "cp": "Subscribe to MINDIVO on YouTube for new videos, hit like, and share your thoughts in the comments.", "cb": "Subscribe on YouTube", "copy": "© 2026 MINDIVO", "switch": "বাংলা", "videos": "{n} videos", "ep": "Ep {n}", "soon": "Coming soon", "watch": "Watch", "upd": "Last updated: {t}", "err": "Couldn't update, trying again…", "series": "Atomic Habits"}};
-let L='bn';try{const s=localStorage.getItem('mindivo-lang');if(s==='en'||s==='bn')L=s}catch(e){}
-const tr=(k,v={})=>T[L][k].replace(/\{(\w+)\}/g,(_,x)=>v[x]);
+const T={
+bn:{nav1:"ভিডিও",nav4:"মূল শিক্ষা",nav5:"৭ দিনের চ্যালেঞ্জ",nav6:"বইয়ের তাক",kick:"বাংলায় সিনেমাটিক বুক রিভিউ",h1a:"পড়ুন। ভাবুন।",h1b:"বিকশিত হোন।",
+lead:"বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।",
+cta1:"▶ প্রথম পর্ব দেখুন",cta2:"৭ দিনের চ্যালেঞ্জ",st1:"পর্ব",st2v:"১",st2:"বই শেষ",st3v:"৮টা",st3:"রোজ রাতে নতুন",new:"নতুন সিরিজ",
+sh:"অ্যাটমিক হ্যাবিটস: ১০টি শিক্ষা",sp:"জেমস ক্লিয়ারের বিখ্যাত বই থেকে ছোট অভ্যাস, বড় পরিবর্তনের ১০টি শিক্ষা, প্রতিটি এক মিনিটের মতো।",
+watched:"{w}/{n} পর্ব দেখেছেন",
+ih:"অভ্যাস গড়ার ৪টি সূত্র",ip:"প্রতিটি অভ্যাস চলে চারটি ধাপে। প্রতিটি ধাপ থেকে আসে একটি সূত্র। কার্ডে চাপ দিলে দেখবেন, খারাপ অভ্যাস ভাঙতে সূত্রটা কীভাবে উল্টে দিতে হয়।",itip:"কার্ডে চাপ দিন: খারাপ অভ্যাসের উল্টো সূত্র দেখুন।",
+loop1:"অভ্যাসের",loop2:"চক্র",law:"সূত্র {n}",badl:"খারাপ অভ্যাস ভাঙতে:",
+oh:"প্রতিদিন মাত্র ১%",op:"ছোট উন্নতি প্রথমে চোখে পড়ে না, কিন্তু সময়ের সাথে জমতে থাকে। স্লাইডার টেনে দেখুন, প্রতিদিন ১% ভালো বা ১% খারাপ হলে কী হয়।",
+dlab:"{d} দিন পর",r1:"১ দিন",r2:"১ বছর",b1:"১% ভালো",b0:"কোনো বদল নেই",b2:"১% খারাপ",bigt:"{d} দিন প্রতিদিন ১% ভালো হলে আপনি হবেন শুরুর চেয়ে {x} গুণ।",
+chh:"৭ দিনের অভ্যাস চ্যালেঞ্জ",chp:"বইয়ের শিক্ষাগুলো দিয়ে সাত দিনের একটা সহজ পরিকল্পনা। প্রতিদিনের কাজ শেষে টিক দিন। আপনার অগ্রগতি এই ব্রাউজারে মনে থাকবে।",
+rcl:"দিন সম্পন্ন",reset:"আবার শুরু করুন",dayl:"দিন",
+rm0:"আজই দিন ১ দিয়ে শুরু করুন। ছোট শুরুই সবচেয়ে জরুরি।",rm1:"দারুণ শুরু! কাল আবার ফিরে আসুন।",rm4:"অর্ধেক পথ পেরিয়েছেন। পরপর দুবার বাদ দেবেন না।",rm7:"অভিনন্দন! সাত দিন শেষ। এবার অভ্যাসটা একটু বড় করুন।",
+bh:"বইয়ের তাক",bp:"কোন বই এসেছে, কোনটা আসছে। পরের সিরিজ কোন বই নিয়ে হবে, আপনি ভোট দিয়ে ঠিক করুন।",
+live:"● এখন চলছে",next:"পরের সিরিজের প্রার্থী",vote:"ভোট দিন",voted:"✓ ভোট দিয়েছেন",watchs:"সিরিজ দেখুন",vthanks:"ধন্যবাদ! আপনার ভোট গোনা হয়েছে।",vcount:"মোট {n}টি ভোট",voff:"ভোট দেওয়া যাবে লাইভ ওয়েবসাইটে: mindivo-seven.vercel.app",
+ah:"MINDIVO কী?",ap:"MINDIVO শিক্ষার্থী ও তরুণ পাঠকদের জন্য একটি বাংলা চ্যানেল। আমরা বইয়ের গভীর ভাবনাগুলোকে ছবি, গতি আর গল্পে সাজাই, যাতে শেখাটা সহজ হয় আর মনে থাকে।",
+l1:"বুক রিভিউ ও বইয়ের সারসংক্ষেপ",l2:"অভ্যাস, মনোযোগ ও চিন্তাশক্তি",l3:"পড়াশোনা ও ক্যারিয়ারে উন্নতির কৌশল",l4:"প্রতিদিন এক মিনিটে একটি নতুন ভাবনা",
+mh:"নতুন পর্বের খবর ইমেইলে",mp:"নতুন সিরিজ শুরু হলে আমরা একটা ছোট ইমেইল পাঠাব। স্প্যাম নয়, শুধু নতুন বই আর ভিডিওর খবর।",mb:"যোগ দিন",mph:"আপনার ইমেইল",
+mn:"যোগ দিলে আপনার ইমেইল শুধু MINDIVO-র আপডেট পাঠাতে ব্যবহার হবে।",mok:"ধন্যবাদ! আপনি তালিকায় যোগ হয়েছেন।",mal:"এই ইমেইল আগেই তালিকায় আছে।",mbad:"সঠিক ইমেইল লিখুন।",moff:"এখানে যোগ দেওয়া যাচ্ছে না। লাইভ ওয়েবসাইটে চেষ্টা করুন: mindivo-seven.vercel.app",msend:"পাঠানো হচ্ছে…",
+ch:"ভালো লাগলে সাথে থাকুন",cp:"নতুন ভিডিও পেতে ইউটিউবে MINDIVO সাবস্ক্রাইব করুন, লাইক দিন, আর কমেন্টে আপনার ভাবনা লিখুন।",cb:"ইউটিউবে সাবস্ক্রাইব করুন",copy:"© ২০২৬ MINDIVO",
+switch:"English",videos:"{n}টি ভিডিও",ep:"পর্ব {n}",soon:"শীঘ্রই আসছে",watch:"দেখুন"},
+en:{nav1:"Videos",nav4:"Key ideas",nav5:"7-day challenge",nav6:"Bookshelf",kick:"Cinematic book reviews in Bangla",h1a:"Read. Think.",h1b:"Evolve.",
+lead:"No time to read? MINDIVO turns the big ideas of famous books into short, animated videos in simple Bangla. Get the heart of a book in minutes, and put it to work in your own life.",
+cta1:"▶ Watch episode 1",cta2:"7-day challenge",st1:"episodes",st2v:"1",st2:"book done",st3v:"8 PM",st3:"new every night",new:"New series",
+sh:"Atomic Habits: 10 lessons",sp:"Ten lessons on small habits and big change from James Clear's bestseller, each about a minute long.",
+watched:"You've watched {w}/{n}",
+ih:"The 4 laws of building habits",ip:"Every habit runs in four steps, and each step gives one law. Tap a card to see how to flip the law to break a bad habit.",itip:"Tap a card to see the reverse law for bad habits.",
+loop1:"The habit",loop2:"loop",law:"Law {n}",badl:"To break a bad habit:",
+oh:"Just 1% a day",op:"Small improvements are invisible at first, but they add up. Drag the slider to see what happens if you get 1% better, or 1% worse, every day.",
+dlab:"After {d} days",r1:"1 day",r2:"1 year",b1:"1% better",b0:"No change",b2:"1% worse",bigt:"Getting 1% better every day for {d} days makes you {x} times better than when you started.",
+chh:"7-day habit challenge",chp:"A simple seven-day plan built from the book's lessons. Tick each day when you finish it. Your progress is remembered in this browser.",
+rcl:"days done",reset:"Start again",dayl:"Day",
+rm0:"Start with day 1 today. A small start is what matters most.",rm1:"Great start! Come back tomorrow.",rm4:"Halfway there. Never miss twice.",rm7:"Congratulations! Seven days done. Now make the habit a little bigger.",
+bh:"Bookshelf",bp:"What's out and what's coming. Vote for the book you want in the next series.",
+live:"● Streaming now",next:"Candidate for next series",vote:"Vote",voted:"✓ You voted",watchs:"Watch the series",vthanks:"Thanks! Your vote was counted.",vcount:"{n} votes in total",voff:"Voting works on the live website: mindivo-seven.vercel.app",
+ah:"What is MINDIVO?",ap:"MINDIVO is a Bangla channel for students and young readers. We turn the deep ideas in books into pictures, motion and story, so learning is easier and stays with you.",
+l1:"Book reviews and summaries",l2:"Habits, focus and clear thinking",l3:"Ideas for study and career growth",l4:"One new idea a day, in a minute",
+mh:"New episodes in your inbox",mp:"When a new series starts, we'll send one short email. No spam, just new books and videos.",mb:"Join",mph:"Your email",
+mn:"If you join, your email is used only to send MINDIVO updates.",mok:"Thanks! You're on the list.",mal:"This email is already on the list.",mbad:"Please enter a valid email.",moff:"Joining doesn't work here. Try the live website: mindivo-seven.vercel.app",msend:"Sending…",
+ch:"Enjoying it? Stay with us",cp:"Subscribe to MINDIVO on YouTube for new videos, hit like, and share your thoughts in the comments.",cb:"Subscribe on YouTube",copy:"© 2026 MINDIVO",
+switch:"বাংলা",videos:"{n} videos",ep:"Ep {n}",soon:"Coming soon",watch:"Watch"}};
+const LAWS=[
+{bn:["সংকেত","স্পষ্ট করুন","কখন, কোথায়, কী করবেন, লিখে ফেলুন। “রাত ৯টায় টেবিলে বসে ২০ মিনিট পড়ব।”","অদৃশ্য করুন","ফোন চোখের আড়ালে রাখুন।"],
+ en:["Cue","Make it obvious","Write down when, where and what. “I'll read for 20 minutes at my desk at 9 PM.”","Make it invisible","Keep the phone out of sight."]},
+{bn:["আকাঙ্ক্ষা","আকর্ষণীয় করুন","দরকারি কাজকে প্রিয় কাজের সাথে জুড়ে দিন। হাঁটার সময় প্রিয় পডকাস্ট।","অনাকর্ষণীয় করুন","ভাবুন, বছরে কত সময় স্ক্রলে হারায়।"],
+ en:["Craving","Make it attractive","Pair what you need to do with something you enjoy, like a favourite podcast on a walk.","Make it unattractive","Count how much time scrolling costs you in a year."]},
+{bn:["প্রতিক্রিয়া","সহজ করুন","দুই মিনিটের নিয়ম: এক ঘণ্টা নয়, শুধু এক পাতা দিয়ে শুরু।","কঠিন করুন","অ্যাপ থেকে লগ আউট করে রাখুন।"],
+ en:["Response","Make it easy","The two-minute rule: not an hour, just one page to start.","Make it difficult","Log out of the app so getting in takes effort."]},
+{bn:["পুরস্কার","তৃপ্তিদায়ক করুন","ক্যালেন্ডারে প্রতিদিন একটা দাগ। একবার বাদ পড়লে চলে, পরপর দুবার নয়।","অতৃপ্তিকর করুন","একজন বন্ধুকে বলুন আপনাকে মনে করিয়ে দিতে।"],
+ en:["Reward","Make it satisfying","Mark each day on a calendar. Missing once is fine; never miss twice.","Make it unsatisfying","Ask a friend to hold you to it."]}];
+const DAYS={bn:[["একটা অভ্যাস বেছে নিন","শুধু একটা। লিখুন কখন আর কোথায় করবেন।"],["দুই মিনিটে নামিয়ে আনুন","এক পাতা পড়া, দশটা শব্দ, পাঁচ মিনিট হাঁটা।"],["পরিবেশ সাজান","বই টেবিলে খোলা, ফোন অন্য ঘরে।"],["পুরোনো অভ্যাসে জুড়ে দিন","যেমন: সকালের চায়ের পর।"],["ক্যালেন্ডারে দাগ দিন","প্রতিদিন কাজ শেষে একটা দাগ।"],["একজন বন্ধুকে জানান","একে অন্যকে মনে করিয়ে দিন।"],["পেছনে ফিরে দেখুন","কী কাজ করল? এবার অভ্যাসটা একটু বড় করুন।"]],
+en:[["Pick one habit","Just one. Write when and where you'll do it."],["Shrink it to two minutes","One page, ten words, a five-minute walk."],["Set up your space","Book open on the desk, phone in another room."],["Stack it on an old habit","For example: right after morning tea."],["Mark a calendar","One mark every day you do it."],["Tell a friend","Remind each other."],["Look back","What worked? Now make the habit a little bigger."]]};
+const BOOKS=[
+{id:"atomic-habits",st:"live",bg:"#0E1A2B",fg:"#B8975A",bn:["অ্যাটমিক হ্যাবিটস","জেমস ক্লিয়ার","অভ্যাস"],en:["Atomic Habits","James Clear","Habits"]},
+{id:"deep-work",st:"next",bg:"#1f4a4f",fg:"#e8dcc2",bn:["ডিপ ওয়ার্ক","ক্যাল নিউপোর্ট","মনোযোগ"],en:["Deep Work","Cal Newport","Focus"]},
+{id:"psychology-of-money",st:"next",bg:"#6b5426",fg:"#f2ebdc",bn:["দ্য সাইকোলজি অব মানি","মরগান হাউজেল","টাকা ও সিদ্ধান্ত"],en:["The Psychology of Money","Morgan Housel","Money"]},
+{id:"ikigai",st:"next",bg:"#7a3b34",fg:"#f2ebdc",bn:["ইকিগাই","হেক্তর গার্সিয়া ও ফ্রান্সেস্ক মিরালেস","জীবনের উদ্দেশ্য"],en:["Ikigai","Héctor García & Francesc Miralles","Purpose"]},
+{id:"mindset",st:"next",bg:"#3e4a5f",fg:"#e8dcc2",bn:["মাইন্ডসেট","ক্যারল ডুয়েক","শেখার মানসিকতা"],en:["Mindset","Carol S. Dweck","Growth"]}];
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let L=store.get('mindivo-lang2',null)||(()=>{try{const s=localStorage.getItem('mindivo-lang');return s==='en'?'en':'bn'}catch(e){return 'bn'}})();
+const tr=(k,v={})=>(T[L][k]||'').replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 const num=n=>L==='bn'?bn(n):String(n);
 const pick=(v,f)=>L==='en'&&v[f+'_en']?v[f+'_en']:v[f];
-function applyLang(){
-  document.documentElement.lang=L;
-  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);
-  document.getElementById('lang').textContent=T[L].switch;
-  document.title=L==='en'?'MINDIVO: Read. Think. Evolve.':'MINDIVO';
-}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grid=document.getElementById('grid'),count=document.getElementById('count'),upd=document.getElementById('upd');
-const dlg=document.getElementById('dlg'),vid=document.getElementById('vid');
-let all=[],live=[],sig='',cur=0,last=null;
-const showUpd=()=>{if(last)upd.textContent=tr('upd',{t:num(last.toLocaleTimeString('en-GB'))})};
+
+/* ---------- videos ---------- */
+const grid=$('grid'),count=$('count'),dlg=$('dlg'),vid=$('vid');
+let all=[],live=[],sig='',cur=0;
+let watched=new Set(store.get('mindivo-watched',[]));
 async function fromFile(){const r=await fetch('videos.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
-async function getData(){
-  if(C.API){
-    try{
-      const r=await fetch(C.API,{cache:'no-store'});
-      if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length)return d}
-    }catch(e){}
-  }
-  return fromFile();
-}
+async function getData(){if(C.API){try{const r=await fetch(C.API,{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length)return d}}catch(e){}}return fromFile()}
 function render(){
   live=all.filter(v=>v.status==='live'&&v.video_url);
   count.textContent=tr('videos',{n:num(live.length)});
+  $('st1').textContent=num(all.length||10);
   grid.innerHTML=all.map(v=>{
     const n=num(v.episode),t=esc(pick(v,'title')),s=esc(pick(v,'series')||''),tot=num(all.length),ep=tr('ep',{n});
     if(v.status!=='live'||!v.video_url)return `<div class="card soon"><div class="thumb"><span class="num">${ep}</span>${tr('soon')}</div><div class="meta"><h3>${t}</h3><small>${s} · ${n}/${tot}</small></div></div>`;
-    const i=live.indexOf(v);
-    return `<button class="card" data-play="${i}" aria-label="${tr('watch')}: ${t.replace(/\n/g,' ')}"><div class="thumb">${v.thumb_url?`<img src="${esc(v.thumb_url)}" alt="" loading="lazy">`:''}<span class="num">${ep}</span><span class="pl">▶</span></div><div class="meta"><h3>${t}</h3><small>${s} · ${n}/${tot}</small></div></button>`}).join('');
+    const i=live.indexOf(v),w=watched.has(v.episode);
+    return `<button class="card" data-play="${i}" aria-label="${tr('watch')}: ${t.replace(/\n/g,' ')}"><div class="thumb">${v.thumb_url?`<img src="${esc(v.thumb_url)}" alt="" loading="lazy">`:''}<span class="num">${ep}</span>${w?'<span class="done">✓</span>':''}<span class="pl">▶</span></div><div class="meta"><h3>${t}</h3><small>${s} · ${n}/${tot}</small></div></button>`}).join('');
+  const w=live.filter(v=>watched.has(v.episode)).length;
+  $('wbar').style.width=(live.length?w/live.length*100:0)+'%';
+  $('wtxt').textContent=tr('watched',{w:num(w),n:num(live.length)});
 }
-async function refresh(){
-  try{
-    const d=await getData();const s=JSON.stringify(d);
-    if(s!==sig){sig=s;all=d;if(!dlg.open)render();}
-    const t=new Date();last=t;showUpd();
-  }catch(e){upd.textContent=tr('err')}
-}
-const load=i=>{if(!live.length)return;cur=(i+live.length)%live.length;const v=live[cur];vid.src=v.video_url;vid.poster=v.thumb_url||'';vid.play().catch(()=>{})};
+async function refresh(){try{const d=await getData();const s=JSON.stringify(d);if(s!==sig){sig=s;all=d;if(!dlg.open)render()}}catch(e){}}
+const load=i=>{if(!live.length)return;cur=(i+live.length)%live.length;const v=live[cur];vid.src=v.video_url;vid.poster=v.thumb_url||'';$('ptitle').textContent=tr('ep',{n:num(v.episode)})+' · '+String(pick(v,'title')).replace(/\n/g,' ');vid.play().catch(()=>{});watched.add(v.episode);store.set('mindivo-watched',[...watched])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;dlg.showModal();load(+b.dataset.play)});
 const close=()=>{vid.pause();dlg.close()};
-document.getElementById('x').onclick=close;
+$('x').onclick=close;
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 dlg.addEventListener('close',()=>{vid.pause();render()});
-document.getElementById('pv').onclick=()=>load(cur-1);
-document.getElementById('nx').onclick=()=>load(cur+1);
+$('pv').onclick=()=>load(cur-1);$('nx').onclick=()=>load(cur+1);
 vid.addEventListener('ended',()=>load(cur+1));
 document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')load(cur+1);if(e.key==='ArrowLeft')load(cur-1)});
-document.getElementById('lang').onclick=()=>{L=L==='bn'?'en':'bn';try{localStorage.setItem('mindivo-lang',L)}catch(e){}applyLang();if(all.length)render();showUpd()};
-applyLang();refresh();setInterval(refresh,(C.REFRESH_SECONDS||20)*1000);
+
+/* ---------- 4 laws + loop ---------- */
+let law=0,flipped=new Set();
+function renderLaws(){
+  $('laws').innerHTML=LAWS.map((l,i)=>{const x=l[L];return `<button class="law" data-law="${i}" aria-pressed="${flipped.has(i)}"><small>${tr('law',{n:num(i+1)})} · ${esc(x[0])}</small><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p><div class="bad">${tr('badl')} <b>${esc(x[3])}</b> · ${esc(x[4])}</div></button>`}).join('');
+  const P=[[200,60],[340,200],[200,340],[60,200]];
+  $('nodes').innerHTML=LAWS.map((l,i)=>{const [x,y]=P[i],on=i===law,lx=i===1?x-18:i===3?x+18:x,ly=i===0?y-24:i===2?y+38:y+6,an=i===1?'end':i===3?'start':'middle';
+    return `<circle cx="${x}" cy="${y}" r="${on?14:9}" fill="${on?'#B8975A':'#F2EBDC'}"/><text x="${lx}" y="${ly}" text-anchor="${an}" fill="${on?'#B8975A':'#d9d2c3'}" font-size="20" font-family="Anek Bangla, sans-serif" font-weight="600">${esc(l[L][0])}</text>`}).join('');
+  $('arc').style.strokeDashoffset=String(-law*220);
+  $('loopc1').textContent=tr('loop1');$('loopc2').textContent=tr('loop2');
+}
+$('laws').addEventListener('click',e=>{const b=e.target.closest('[data-law]');if(!b)return;const i=+b.dataset.law;law=i;flipped.has(i)?flipped.delete(i):flipped.add(i);renderLaws()});
+setInterval(()=>{if(!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!flipped.size){law=(law+1)%4;renderLaws()}},2600);
+
+/* ---------- 1% slider ---------- */
+const fmt=x=>{const s=x>=100?Math.round(x).toLocaleString('en-US'):x>=10?x.toFixed(1):x.toFixed(2);return num(s)};
+function renderOne(){
+  const d=+$('days').value,up=1.01**d,dn=.99**d,mx=Math.max(up,1);
+  $('dlab').textContent=tr('dlab',{d:num(d)});
+  $('up').style.width=(up/mx*100)+'%';$('eq').style.width=(1/mx*100)+'%';$('dn').style.width=(dn/mx*100)+'%';
+  $('upv').textContent=fmt(up)+'×';$('eqv').textContent=num('1.00')+'×';$('dnv').textContent=fmt(dn)+'×';
+  $('bigv').textContent=fmt(up)+'×';$('bigt').textContent=tr('bigt',{d:num(d),x:fmt(up)});
+}
+$('days').addEventListener('input',renderOne);
+
+/* ---------- 7-day challenge ---------- */
+let done=new Set(store.get('mindivo-7day',[]));
+function renderDays(){
+  $('days7').innerHTML=DAYS[L].map((x,i)=>`<li class="day${done.has(i)?' ok':''}" role="checkbox" aria-checked="${done.has(i)}" tabindex="0" data-day="${i}"><div class="d">${tr('dayl')}<b>${num(i+1)}</b></div><p><strong>${esc(x[0])}</strong>${esc(x[1])}</p><span class="ck">${done.has(i)?'✓':''}</span></li>`).join('');
+  const n=done.size;$('rcv').textContent=num(n)+'/'+num(7);$('rc').style.strokeDashoffset=String(326.7*(1-n/7));
+  $('rcm').textContent=tr(n>=7?'rm7':n>=4?'rm4':n>=1?'rm1':'rm0');
+}
+const tog=el=>{const i=+el.dataset.day;done.has(i)?done.delete(i):done.add(i);store.set('mindivo-7day',[...done]);renderDays()};
+$('days7').addEventListener('click',e=>{const el=e.target.closest('[data-day]');if(el)tog(el)});
+$('days7').addEventListener('keydown',e=>{const el=e.target.closest('[data-day]');if(el&&(e.key===' '||e.key==='Enter')){e.preventDefault();tog(el)}});
+$('reset').onclick=()=>{done.clear();store.set('mindivo-7day',[]);renderDays()};
+
+/* ---------- bookshelf + votes ---------- */
+let votes=null,myVote=store.get('mindivo-vote',null),voteMsg='';
+function renderShelf(){
+  const tot=votes?Object.values(votes).reduce((a,b)=>a+b,0):0,mx=votes?Math.max(1,...Object.values(votes)):1;
+  $('shelf').innerHTML=BOOKS.map(b=>{const x=b[L];
+    const act=b.st==='live'?`<a class="btn fill" href="#shorts" style="min-height:44px">${tr('watchs')}</a>`:
+      `<button class="vote" data-vote="${b.id}" aria-pressed="${myVote===b.id}"><span>${myVote===b.id?tr('voted'):tr('vote')}</span>${votes?`<span class="vb"><i style="width:${(votes[b.id]||0)/mx*100}%"></i></span><span>${num(votes[b.id]||0)}</span>`:''}</button>`;
+    return `<div class="book"><div class="cover" style="background:${b.bg};color:${b.fg}"><small>MINDIVO · ${esc(x[2])}</small><div><div class="rule"></div><h3>${esc(x[0])}</h3><div class="au">${esc(x[1])}</div></div></div><span class="st ${b.st}">${b.st==='live'?tr('live'):tr('next')}</span>${act}</div>`}).join('');
+  $('vmsg').textContent=voteMsg||(votes?tr('vcount',{n:num(tot)}):'');
+}
+async function loadVotes(){try{const r=await fetch('/api/vote',{cache:'no-store'});if(r.ok){votes=(await r.json()).counts;renderShelf()}}catch(e){}}
+$('shelf').addEventListener('click',async e=>{const b=e.target.closest('[data-vote]');if(!b||myVote)return;
+  try{const r=await fetch('/api/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({book:b.dataset.vote})});
+    if(!r.ok)throw 0;votes=(await r.json()).counts;myVote=b.dataset.vote;store.set('mindivo-vote',myVote);voteMsg=tr('vthanks')}catch(err){voteMsg=tr('voff')}
+  renderShelf()});
+
+/* ---------- email ---------- */
+$('mail').addEventListener('submit',async e=>{e.preventDefault();const fm=$('fm'),v=$('em').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){fm.className='fm bad';fm.textContent=tr('mbad');return}
+  fm.className='fm';fm.textContent=tr('msend');
+  try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,lang:L})});
+    const d=await r.json().catch(()=>({}));
+    if(r.status===400){fm.className='fm bad';fm.textContent=tr('mbad');return}
+    if(!r.ok)throw 0;fm.className='fm ok';fm.textContent=d.already?tr('mal'):tr('mok');$('em').value=''}
+  catch(err){fm.className='fm bad';fm.textContent=tr('moff')}});
+
+/* ---------- language, menu, reveal ---------- */
+function applyLang(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=T[L][e.dataset.i];if(v!=null)e.textContent=v});
+  $('lang').textContent=T[L].switch;$('em').placeholder=tr('mph');
+  document.title=L==='en'?'MINDIVO: Read. Think. Evolve.':'MINDIVO';
+  renderLaws();renderOne();renderDays();renderShelf();if(all.length)render();
+}
+$('lang').onclick=()=>{L=L==='bn'?'en':'bn';store.set('mindivo-lang2',L);applyLang()};
+$('menu').onclick=()=>{const o=$('navl').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
+$('navl').addEventListener('click',e=>{if(e.target.closest('a')){$('navl').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+applyLang();refresh();loadVotes();setInterval(refresh,(C.REFRESH_SECONDS||20)*1000);
 }
 </script>
 </body>
