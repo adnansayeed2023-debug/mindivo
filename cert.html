@@ -110,11 +110,11 @@ async function draw(){
   col(520,bnd(d[2])+'.'+bnd(d[1])+'.'+bnd(d[0])+'  ·  '+c.date,'তারিখ · Date');
   col(W-520,c.id,'সার্টিফিকেট ID · Certificate ID');
   // seal
-  const sx=W/2,sy=1475;x.fillStyle=gold;x.beginPath();for(let i=0;i<48;i++){const a=i/48*Math.PI*2,r=i%2?118:132;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();x.fill();
-  x.fillStyle=navy;x.beginPath();x.arc(sx,sy,104,0,Math.PI*2);x.fill();x.strokeStyle=gold;x.lineWidth=3;x.beginPath();x.arc(sx,sy,92,0,Math.PI*2);x.stroke();
-  x.fillStyle='#F2EBDC';x.font='400 54px "Tiro Bangla",serif';x.fillText(bnd(pct)+'%',sx,sy+4);
-  x.fillStyle=gold;x.font='600 20px "Bodoni Moda",serif';x.letterSpacing='4px';x.fillText('SCORE '+c.score+'/'+c.total,sx+2,sy+46);x.letterSpacing='0px';
-  x.fillStyle=soft;x.font='400 26px Spectral,serif';x.fillText('Verify: '+SITE.replace('https://','')+'/cert?id='+c.id+'   ·   পড়ুন। ভাবুন। বিকশিত হোন। · Read. Think. Evolve.',W/2,H-112);
+  const sx=W/2,sy=1440;x.fillStyle=gold;x.beginPath();for(let i=0;i<48;i++){const a=i/48*Math.PI*2,r=i%2?106:118;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();x.fill();
+  x.fillStyle=navy;x.beginPath();x.arc(sx,sy,92,0,Math.PI*2);x.fill();x.strokeStyle=gold;x.lineWidth=3;x.beginPath();x.arc(sx,sy,81,0,Math.PI*2);x.stroke();
+  x.fillStyle='#F2EBDC';x.font='400 48px "Tiro Bangla",serif';x.fillText(bnd(pct)+'%',sx,sy+6);
+  x.fillStyle=gold;x.font='600 20px "Bodoni Moda",serif';x.letterSpacing='4px';x.fillText('SCORE '+c.score+'/'+c.total,sx+2,sy+42);x.letterSpacing='0px';
+  x.fillStyle=soft;x.font='400 26px Spectral,serif';x.fillText('Verify: '+SITE.replace('https://','')+'/cert?id='+c.id+'   ·   পড়ুন। ভাবুন। বিকশিত হোন। · Read. Think. Evolve.',W/2,H-104);
   if(c.demo){x.save();x.translate(W/2,H/2);x.rotate(-0.35);x.globalAlpha=.16;x.fillStyle='#a33a2a';x.font='600 260px "Bodoni Moda",serif';x.fillText('SAMPLE',0,60);x.font='400 150px "Tiro Bangla",serif';x.fillText('নমুনা',0,260);x.restore()}
   return cv.toDataURL('image/png');
 }
