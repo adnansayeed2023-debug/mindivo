@@ -171,6 +171,7 @@ const atomic = [
 ];
 
 module.exports = {
+  ...require('./_quiz2'),
   'as-a-man-thinketh': { count: 20, pass: 0.8, minutes: 30, questions: thinketh },
   'atomic-habits':     { count: 20, pass: 0.8, minutes: 30, questions: atomic },
 };

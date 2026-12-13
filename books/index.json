@@ -24,5 +24,70 @@
   "blurb": "চিন্তাই মানুষের চরিত্র, পরিস্থিতি আর ভাগ্য গড়ে: জেমস অ্যালেনের ক্লাসিক বইটি পুরোটা, বাংলা অনুবাদসহ।",
   "blurb_en": "Thought shapes character, circumstance and destiny: James Allen's classic in full, with a Bangla translation.",
   "chapters": 8
+ },
+ {
+  "slug": "psychology-of-money",
+  "kind": "summary",
+  "title": "দ্য সাইকোলজি অব মানি",
+  "title_en": "The Psychology of Money",
+  "author": "মরগান হাউজেল",
+  "author_en": "Morgan Housel",
+  "bg": "#6b5426",
+  "fg": "#f2ebdc",
+  "blurb": "টাকা সামলানো অঙ্কের চেয়ে বেশি আচরণের ব্যাপার: ২০টি ছোট অধ্যায়ের মূল শিক্ষা, প্রতিটার শেষে একটা কাজ।",
+  "blurb_en": "Doing well with money is more about behaviour than maths: the key lessons of all 20 short chapters, each with one action.",
+  "chapters": 21
+ },
+ {
+  "slug": "48-laws-of-power",
+  "kind": "summary",
+  "title": "দ্য ৪৮ লজ অব পাওয়ার",
+  "title_en": "The 48 Laws of Power",
+  "author": "রবার্ট গ্রিন",
+  "author_en": "Robert Greene",
+  "bg": "#2b1d1d",
+  "fg": "#d9b36a",
+  "blurb": "ক্ষমতার খেলার ৪৮টি নিয়ম, প্রতিটার পাশে MINDIVO-র সৎ দৃষ্টিভঙ্গি: কৌশল চিনুন, ফাঁদে পড়বেন না, নৈতিকভাবে কাজে লাগান।",
+  "blurb_en": "The 48 laws of the power game, each with MINDIVO's honest take: recognise the tactics, avoid the traps, use them ethically.",
+  "chapters": 50
+ },
+ {
+  "slug": "deep-work",
+  "kind": "summary",
+  "title": "ডিপ ওয়ার্ক",
+  "title_en": "Deep Work",
+  "author": "ক্যাল নিউপোর্ট",
+  "author_en": "Cal Newport",
+  "bg": "#1f4a4f",
+  "fg": "#e8dcc2",
+  "blurb": "বিক্ষিপ্ত পৃথিবীতে গভীর মনোযোগে কাজ করার দক্ষতা: কেন এটা দামি, আর চারটি নিয়মে কীভাবে গড়বেন।",
+  "blurb_en": "Focused work in a distracted world: why it is valuable, and four rules to build it.",
+  "chapters": 10
+ },
+ {
+  "slug": "ikigai",
+  "kind": "summary",
+  "title": "ইকিগাই",
+  "title_en": "Ikigai",
+  "author": "হেক্তর গার্সিয়া ও ফ্রান্সেস্ক মিরালেস",
+  "author_en": "Héctor García & Francesc Miralles",
+  "bg": "#7a3b34",
+  "fg": "#f2ebdc",
+  "blurb": "জাপানের দীর্ঘজীবী মানুষদের রহস্য: জীবনের উদ্দেশ্য, ফ্লো, সহজ খাবার, হালকা ব্যায়াম আর সহনশীলতা।",
+  "blurb_en": "The secrets of Japan's long-lived: purpose, flow, simple food, gentle movement and resilience.",
+  "chapters": 11
+ },
+ {
+  "slug": "mindset",
+  "kind": "summary",
+  "title": "মাইন্ডসেট",
+  "title_en": "Mindset",
+  "author": "ক্যারল ডুয়েক",
+  "author_en": "Carol S. Dweck",
+  "bg": "#3e4a5f",
+  "fg": "#e8dcc2",
+  "blurb": "ফিক্সড বনাম গ্রোথ মাইন্ডসেট: সামর্থ্য নিয়ে আমাদের বিশ্বাস কীভাবে পড়াশোনা, কাজ, খেলা আর সম্পর্ক বদলে দেয়।",
+  "blurb_en": "Fixed versus growth mindset: how our beliefs about ability shape learning, work, sport and relationships.",
+  "chapters": 8
  }
 ]
