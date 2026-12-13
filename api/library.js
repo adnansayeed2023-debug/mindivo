@@ -1,6 +1,6 @@
 // GET /api/library          -> list of readable books (for the library page)
 // GET /api/library?b=slug   -> one book with all chapters
-// Books are managed in /admin (Library tab). books/*.json only fills the table the first time.
+// Books are managed in /admin (Library tab). Each books/*.json listed in index.json is added once.
 const fs = require('fs');
 const path = require('path');
 const { sql } = require('./_db');
@@ -16,21 +16,25 @@ function setup() {
       parts      jsonb not null default '[]',
       updated_at timestamptz not null default now()
     )`;
-    const [{ n }] = await sql`select count(*)::int as n from mindivo_library`;
-    if (n === 0) {
-      const dir = path.join(__dirname, '..', 'books');
-      let index = [];
-      try { index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')); } catch {}
-      let sort = 1;
-      for (const it of index) {
-        try {
-          const b = JSON.parse(fs.readFileSync(path.join(dir, it.slug + '.json'), 'utf8'));
-          const { parts, ...rest } = b;
-          const meta = { ...rest, blurb: it.blurb, blurb_en: it.blurb_en };
-          await sql`insert into mindivo_library (slug, sort, meta, parts) values (${it.slug}, ${sort++}, ${JSON.stringify(meta)}::jsonb, ${JSON.stringify(parts || [])}::jsonb)
-                    on conflict (slug) do nothing`;
-        } catch (e) { console.error('seed', it.slug, e.message); }
-      }
+    // Each book in books/index.json is added once. A book the admin deleted later is not added back.
+    await sql`create table if not exists mindivo_library_seeded (slug text primary key)`;
+    await sql`insert into mindivo_library_seeded (slug) select slug from mindivo_library on conflict do nothing`;
+    const done = new Set((await sql`select slug from mindivo_library_seeded`).map(r => r.slug));
+    const dir = path.join(__dirname, '..', 'books');
+    let index = [];
+    try { index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')); } catch {}
+    let sort = 1;
+    for (const it of index) {
+      sort++;
+      if (done.has(it.slug)) continue;
+      try {
+        const b = JSON.parse(fs.readFileSync(path.join(dir, it.slug + '.json'), 'utf8'));
+        const { parts, ...rest } = b;
+        const meta = { ...rest, blurb: it.blurb, blurb_en: it.blurb_en };
+        await sql`insert into mindivo_library (slug, sort, meta, parts) values (${it.slug}, ${sort}, ${JSON.stringify(meta)}::jsonb, ${JSON.stringify(parts || [])}::jsonb)
+                  on conflict (slug) do nothing`;
+        await sql`insert into mindivo_library_seeded (slug) values (${it.slug}) on conflict do nothing`;
+      } catch (e) { console.error('seed', it.slug, e.message); }
     }
   })().catch(e => { ready = null; throw e; });
   return ready;

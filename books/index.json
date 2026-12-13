@@ -11,5 +11,18 @@
   "blurb": "ছোট অভ্যাস কীভাবে বড় পরিবর্তন আনে: ২০টি অধ্যায়ের মূল শিক্ষা, প্রতিটার শেষে একটা ছোট কাজ।",
   "blurb_en": "How tiny habits lead to big change: the key lessons of all 20 chapters, each with one small action.",
   "chapters": 22
+ },
+ {
+  "slug": "as-a-man-thinketh",
+  "kind": "full",
+  "title": "যেমন ভাবনা, তেমন মানুষ",
+  "title_en": "As a Man Thinketh",
+  "author": "জেমস অ্যালেন",
+  "author_en": "James Allen",
+  "bg": "#1F2A1E",
+  "fg": "#D9C38A",
+  "blurb": "চিন্তাই মানুষের চরিত্র, পরিস্থিতি আর ভাগ্য গড়ে: জেমস অ্যালেনের ক্লাসিক বইটি পুরোটা, বাংলা অনুবাদসহ।",
+  "blurb_en": "Thought shapes character, circumstance and destiny: James Allen's classic in full, with a Bangla translation.",
+  "chapters": 8
  }
 ]
