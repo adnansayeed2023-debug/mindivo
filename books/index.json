@@ -1,0 +1,15 @@
+[
+ {
+  "slug": "atomic-habits",
+  "kind": "summary",
+  "title": "অ্যাটমিক হ্যাবিটস",
+  "title_en": "Atomic Habits",
+  "author": "জেমস ক্লিয়ার",
+  "author_en": "James Clear",
+  "bg": "#0E1A2B",
+  "fg": "#B8975A",
+  "blurb": "ছোট অভ্যাস কীভাবে বড় পরিবর্তন আনে: ২০টি অধ্যায়ের মূল শিক্ষা, প্রতিটার শেষে একটা ছোট কাজ।",
+  "blurb_en": "How tiny habits lead to big change: the key lessons of all 20 chapters, each with one small action.",
+  "chapters": 22
+ }
+]

@@ -69,7 +69,7 @@ nav ul a{text-decoration:none;color:#d9d2c3;font-weight:500}nav ul a:hover{color
 <div class="ann" id="ann" hidden><div class="wrap"><span id="annt"></span><button id="annx" aria-label="Close">×</button></div></div>
 <nav><div class="wrap">
 <a class="brand" href="#top"><img src="img/logo.png" alt=""><b>MINDIVO</b></a>
-<ul id="navl"><li><a href="#shorts" data-i="nav1">ভিডিও</a></li><li><a href="#ideas" data-i="nav4">মূল শিক্ষা</a></li><li><a href="#challenge" data-i="nav5">৭ দিনের চ্যালেঞ্জ</a></li><li><a href="#books" data-i="nav6">বইয়ের তাক</a></li><li><a href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener">YouTube</a></li></ul>
+<ul id="navl"><li><a href="#shorts" data-i="nav1">ভিডিও</a></li><li><a href="#ideas" data-i="nav4">মূল শিক্ষা</a></li><li><a href="#challenge" data-i="nav5">৭ দিনের চ্যালেঞ্জ</a></li><li><a href="#books" data-i="nav6">বইয়ের তাক</a></li><li><a href="read" data-i="nav7">লাইব্রেরি</a></li><li><a href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener">YouTube</a></li></ul>
 <div class="nr"><button class="lang" id="lang" aria-label="Switch language">English</button><button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button></div>
 </div></nav>
 
@@ -227,11 +227,15 @@ html[lang=en] .day .d b{font-family:'Bodoni Moda',serif}
 .vote:hover{background:rgba(184,151,90,.12)}.vote[aria-pressed=true]{background:var(--gold);color:var(--navy)}
 .vote .vb{height:6px;flex:1;max-width:70px;border-radius:99px;background:var(--line);overflow:hidden}.vote .vb i{display:block;height:100%;background:currentColor}
 .vmsg{color:var(--soft);font-size:15px;margin-top:22px}
+.libcta{margin-top:34px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:20px;background:var(--navy);color:var(--cream)}
+.libcta b{display:block;font:400 24px "Tiro Bangla",serif;color:var(--gold)}html[lang=en] .libcta b{font-family:"Bodoni Moda",serif;font-weight:600}.libcta span{color:#cfc8b8;font-size:15.5px}
+.rdl{font:600 14.5px "Anek Bangla";color:var(--gold);text-decoration:none;text-align:center;padding:4px 0}.rdl:hover{text-decoration:underline}
 </style>
 <section class="sec" id="books"><div class="wrap">
 <div class="head rv"><div><h2 data-i="bh">বইয়ের তাক</h2><p data-i="bp">কোন বই এসেছে, কোনটা আসছে। পরের সিরিজ কোন বই নিয়ে হবে, আপনি ভোট দিয়ে ঠিক করুন।</p></div></div>
 <div class="shelf rv" id="shelf"></div>
 <p class="vmsg" id="vmsg"></p>
+<div class="libcta rv"><div><b data-i="lch">📖 MINDIVO লাইব্রেরি</b><span data-i="lcp">বইয়ের অধ্যায়ভিত্তিক সারসংক্ষেপ আর বিনামূল্যের ক্লাসিক বই পড়ুন, এখানেই।</span></div><a class="btn fill" href="read" data-i="lcb">লাইব্রেরি খুলুন</a></div>
 </div></section>
 
 <style>
@@ -362,7 +366,7 @@ dialog::backdrop{background:rgba(5,10,18,.9)}
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const C=window.MINDIVO_CONFIG||{REFRESH_SECONDS:20};
 const T={
-bn:{nav1:"ভিডিও",nav4:"মূল শিক্ষা",nav5:"৭ দিনের চ্যালেঞ্জ",nav6:"বইয়ের তাক",kick:"বাংলায় সিনেমাটিক বুক রিভিউ",h1a:"পড়ুন। ভাবুন।",h1b:"বিকশিত হোন।",
+bn:{nav1:"ভিডিও",nav4:"মূল শিক্ষা",nav5:"৭ দিনের চ্যালেঞ্জ",nav6:"বইয়ের তাক",nav7:"লাইব্রেরি",lch:"📖 MINDIVO লাইব্রেরি",lcp:"বইয়ের অধ্যায়ভিত্তিক সারসংক্ষেপ আর বিনামূল্যের ক্লাসিক বই পড়ুন, এখানেই।",lcb:"লাইব্রেরি খুলুন",rdsum:"📖 সারসংক্ষেপ পড়ুন",kick:"বাংলায় সিনেমাটিক বুক রিভিউ",h1a:"পড়ুন। ভাবুন।",h1b:"বিকশিত হোন।",
 lead:"বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।",
 cta1:"▶ প্রথম পর্ব দেখুন",cta2:"৭ দিনের চ্যালেঞ্জ",st1:"পর্ব",st2v:"১",st2:"বই শেষ",st3v:"৮টা",st3:"রোজ রাতে নতুন",new:"নতুন সিরিজ",
 sh:"অ্যাটমিক হ্যাবিটস: ১০টি শিক্ষা",sp:"জেমস ক্লিয়ারের বিখ্যাত বই থেকে ছোট অভ্যাস, বড় পরিবর্তনের ১০টি শিক্ষা, প্রতিটি এক মিনিটের মতো।",
@@ -383,7 +387,7 @@ mn:"যোগ দিলে আপনার ইমেইল শুধু MINDIVO-
 ch:"ভালো লাগলে সাথে থাকুন",cp:"নতুন ভিডিও পেতে ইউটিউবে MINDIVO সাবস্ক্রাইব করুন, লাইক দিন, আর কমেন্টে আপনার ভাবনা লিখুন।",cb:"ইউটিউবে সাবস্ক্রাইব করুন",copy:"© ২০২৬ MINDIVO",
 spsub:"বাংলায় সিনেমাটিক বুক রিভিউ",sptext:"ভিডিও ভালো লাগলে চ্যানেলটি সাবস্ক্রাইব করুন। প্রতিদিন রাত ৮টায় নতুন পর্ব আসছে।",spbtn:"সাবস্ক্রাইব করুন",spnext:"আপনার পরের পর্ব",spall:"সব পর্ব দেখেছেন! আবার দেখুন",spcd:"পরের নতুন পর্ব আসছে",sps1:"১. সাবস্ক্রাইব",sps2:"২. 🔔 সব নোটিফিকেশন",sps3:"৩. রাত ৮টায় দেখুন",
 switch:"English",videos:"{n}টি ভিডিও",ep:"পর্ব {n}",soon:"শীঘ্রই আসছে",watch:"দেখুন"},
-en:{nav1:"Videos",nav4:"Key ideas",nav5:"7-day challenge",nav6:"Bookshelf",kick:"Cinematic book reviews in Bangla",h1a:"Read. Think.",h1b:"Evolve.",
+en:{nav1:"Videos",nav4:"Key ideas",nav5:"7-day challenge",nav6:"Bookshelf",nav7:"Library",lch:"📖 MINDIVO Library",lcp:"Read chapter-by-chapter book summaries and free classic books, right here.",lcb:"Open the library",rdsum:"📖 Read the summary",kick:"Cinematic book reviews in Bangla",h1a:"Read. Think.",h1b:"Evolve.",
 lead:"No time to read? MINDIVO turns the big ideas of famous books into short, animated videos in simple Bangla. Get the heart of a book in minutes, and put it to work in your own life.",
 cta1:"▶ Watch episode 1",cta2:"7-day challenge",st1:"episodes",st2v:"1",st2:"book done",st3v:"8 PM",st3:"new every night",new:"New series",
 sh:"Atomic Habits: 10 lessons",sp:"Ten lessons on small habits and big change from James Clear's bestseller, each about a minute long.",
@@ -504,14 +508,15 @@ $('reset').onclick=()=>{done.clear();store.set('mindivo-7day',[]);renderDays()};
 
 /* ---------- bookshelf + votes (books managed in /admin) ---------- */
 let shelf=BOOKS.map(b=>({slug:b.id,status:b.st,bg:b.bg,fg:b.fg,title:b.bn[0],title_en:b.en[0],author:b.bn[1],author_en:b.en[1],topic:b.bn[2],topic_en:b.en[2]}));
-let votes=null,myVote=store.get('mindivo-vote',null),voteMsg='';
+let votes=null,myVote=store.get('mindivo-vote',null),voteMsg='',libSet=new Set();
+fetch('books/index.json').then(r=>r.json()).then(d=>{libSet=new Set(d.map(x=>x.slug));renderShelf()}).catch(()=>{});
 const col=c=>/^#[0-9a-fA-F]{6}$/.test(String(c))?c:'#0E1A2B';
 function renderShelf(){
   const tot=votes?Object.values(votes).reduce((a,b)=>a+b,0):0,mx=votes?Math.max(1,...Object.values(votes)):1;
   $('shelf').innerHTML=shelf.map(b=>{
     const act=b.status==='live'?`<a class="btn fill" href="#shorts" style="min-height:44px">${tr('watchs')}</a>`:
       `<button class="vote" data-vote="${esc(b.slug)}" aria-pressed="${myVote===b.slug}"><span>${myVote===b.slug?tr('voted'):tr('vote')}</span>${votes?`<span class="vb"><i style="width:${(votes[b.slug]||0)/mx*100}%"></i></span><span>${num(votes[b.slug]||0)}</span>`:''}</button>`;
-    return `<div class="book"><div class="cover" style="background:${col(b.bg)};color:${col(b.fg)}"><small>MINDIVO · ${esc(pick(b,'topic')||'')}</small><div><div class="rule"></div><h3>${esc(pick(b,'title'))}</h3><div class="au">${esc(pick(b,'author')||'')}</div></div></div><span class="st ${b.status==='live'?'live':'next'}">${b.status==='live'?tr('live'):tr('next')}</span>${act}</div>`}).join('');
+    return `<div class="book"><div class="cover" style="background:${col(b.bg)};color:${col(b.fg)}"><small>MINDIVO · ${esc(pick(b,'topic')||'')}</small><div><div class="rule"></div><h3>${esc(pick(b,'title'))}</h3><div class="au">${esc(pick(b,'author')||'')}</div></div></div><span class="st ${b.status==='live'?'live':'next'}">${b.status==='live'?tr('live'):tr('next')}</span>${act}${libSet.has(b.slug)?`<a class="rdl" href="read#${esc(b.slug)}">${tr('rdsum')}</a>`:''}</div>`}).join('');
   $('vmsg').textContent=voteMsg||(votes?tr('vcount',{n:num(tot)}):'');
 }
 async function loadVotes(){try{const r=await fetch('/api/books',{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d.books)&&d.books.length)shelf=d.books;votes=d.counts;renderShelf()}}catch(e){}}
