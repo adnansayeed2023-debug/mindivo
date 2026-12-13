@@ -408,7 +408,7 @@ mn:"If you join, your email is used only to send MINDIVO updates.",mok:"Thanks! 
 ch:"Enjoying it? Stay with us",cp:"Subscribe to MINDIVO on YouTube for new videos, hit like, and share your thoughts in the comments.",cb:"Subscribe on YouTube",copy:"© 2026 MINDIVO",
 spsub:"Cinematic book reviews in Bangla",sptext:"Enjoying the videos? Subscribe to the channel. A new episode drops every night at 8 PM.",spbtn:"Subscribe",spnext:"Your next episode",spall:"You've watched them all! Watch again",spcd:"Next new episode in",sps1:"1. Subscribe",sps2:"2. 🔔 All notifications",sps3:"3. Watch at 8 PM",
 switch:"বাংলা",videos:"{n} videos",ep:"Ep {n}",soon:"Coming soon",watch:"Watch"}};
-const LAWS=[
+let LAWS=[
 {bn:["সংকেত","স্পষ্ট করুন","কখন, কোথায়, কী করবেন, লিখে ফেলুন। “রাত ৯টায় টেবিলে বসে ২০ মিনিট পড়ব।”","অদৃশ্য করুন","ফোন চোখের আড়ালে রাখুন।"],
  en:["Cue","Make it obvious","Write down when, where and what. “I'll read for 20 minutes at my desk at 9 PM.”","Make it invisible","Keep the phone out of sight."]},
 {bn:["আকাঙ্ক্ষা","আকর্ষণীয় করুন","দরকারি কাজকে প্রিয় কাজের সাথে জুড়ে দিন। হাঁটার সময় প্রিয় পডকাস্ট।","অনাকর্ষণীয় করুন","ভাবুন, বছরে কত সময় স্ক্রলে হারায়।"],
@@ -417,7 +417,7 @@ const LAWS=[
  en:["Response","Make it easy","The two-minute rule: not an hour, just one page to start.","Make it difficult","Log out of the app so getting in takes effort."]},
 {bn:["পুরস্কার","তৃপ্তিদায়ক করুন","ক্যালেন্ডারে প্রতিদিন একটা দাগ। একবার বাদ পড়লে চলে, পরপর দুবার নয়।","অতৃপ্তিকর করুন","একজন বন্ধুকে বলুন আপনাকে মনে করিয়ে দিতে।"],
  en:["Reward","Make it satisfying","Mark each day on a calendar. Missing once is fine; never miss twice.","Make it unsatisfying","Ask a friend to hold you to it."]}];
-const DAYS={bn:[["একটা অভ্যাস বেছে নিন","শুধু একটা। লিখুন কখন আর কোথায় করবেন।"],["দুই মিনিটে নামিয়ে আনুন","এক পাতা পড়া, দশটা শব্দ, পাঁচ মিনিট হাঁটা।"],["পরিবেশ সাজান","বই টেবিলে খোলা, ফোন অন্য ঘরে।"],["পুরোনো অভ্যাসে জুড়ে দিন","যেমন: সকালের চায়ের পর।"],["ক্যালেন্ডারে দাগ দিন","প্রতিদিন কাজ শেষে একটা দাগ।"],["একজন বন্ধুকে জানান","একে অন্যকে মনে করিয়ে দিন।"],["পেছনে ফিরে দেখুন","কী কাজ করল? এবার অভ্যাসটা একটু বড় করুন।"]],
+let DAYS={bn:[["একটা অভ্যাস বেছে নিন","শুধু একটা। লিখুন কখন আর কোথায় করবেন।"],["দুই মিনিটে নামিয়ে আনুন","এক পাতা পড়া, দশটা শব্দ, পাঁচ মিনিট হাঁটা।"],["পরিবেশ সাজান","বই টেবিলে খোলা, ফোন অন্য ঘরে।"],["পুরোনো অভ্যাসে জুড়ে দিন","যেমন: সকালের চায়ের পর।"],["ক্যালেন্ডারে দাগ দিন","প্রতিদিন কাজ শেষে একটা দাগ।"],["একজন বন্ধুকে জানান","একে অন্যকে মনে করিয়ে দিন।"],["পেছনে ফিরে দেখুন","কী কাজ করল? এবার অভ্যাসটা একটু বড় করুন।"]],
 en:[["Pick one habit","Just one. Write when and where you'll do it."],["Shrink it to two minutes","One page, ten words, a five-minute walk."],["Set up your space","Book open on the desk, phone in another room."],["Stack it on an old habit","For example: right after morning tea."],["Mark a calendar","One mark every day you do it."],["Tell a friend","Remind each other."],["Look back","What worked? Now make the habit a little bigger."]]};
 const BOOKS=[
 {id:"atomic-habits",st:"live",bg:"#0E1A2B",fg:"#B8975A",bn:["অ্যাটমিক হ্যাবিটস","জেমস ক্লিয়ার","অভ্যাস"],en:["Atomic Habits","James Clear","Habits"]},
@@ -509,7 +509,7 @@ $('reset').onclick=()=>{done.clear();store.set('mindivo-7day',[]);renderDays()};
 /* ---------- bookshelf + votes (books managed in /admin) ---------- */
 let shelf=BOOKS.map(b=>({slug:b.id,status:b.st,bg:b.bg,fg:b.fg,title:b.bn[0],title_en:b.en[0],author:b.bn[1],author_en:b.en[1],topic:b.bn[2],topic_en:b.en[2]}));
 let votes=null,myVote=store.get('mindivo-vote',null),voteMsg='',libSet=new Set();
-fetch('books/index.json').then(r=>r.json()).then(d=>{libSet=new Set(d.map(x=>x.slug));renderShelf()}).catch(()=>{});
+fetch('/api/library').then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('books/index.json').then(r=>r.json())).then(d=>{libSet=new Set(d.map(x=>x.slug));renderShelf()}).catch(()=>{});
 const col=c=>/^#[0-9a-fA-F]{6}$/.test(String(c))?c:'#0E1A2B';
 function renderShelf(){
   const tot=votes?Object.values(votes).reduce((a,b)=>a+b,0):0,mx=votes?Math.max(1,...Object.values(votes)):1;
@@ -584,6 +584,16 @@ function renderBanner(){const on=SP.banner_enabled===true||SP.banner_enabled==='
   $('annx').onclick=()=>{store.set(key,1);$('ann').hidden=true}}
 fetch('/api/popup',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object'){Object.assign(SP,d);arm();renderBanner();if(spShown)renderSP()}}).catch(()=>{});
 tick();setInterval(tick,1000);
+
+/* ---------- page text from /admin ---------- */
+fetch('/api/site',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{if(!o||typeof o!=='object')return;
+  for(const [k,v] of Object.entries(o)){
+    if(k==='days'){try{const b=JSON.parse(v.bn||'null'),e=JSON.parse(v.en||'null');if(Array.isArray(b)&&b.length===7)DAYS.bn=b;if(Array.isArray(e)&&e.length===7)DAYS.en=e}catch(err){}continue}
+    if(k==='laws'){try{const w=JSON.parse(v.bn||'null');if(Array.isArray(w)&&w.length===4)LAWS=w}catch(err){}continue}
+    if(k==='yt_url'){const u=String(v.bn||'');if(/^https:\/\/(www\.)?youtube\.com\//.test(u))document.querySelectorAll('a[href*="youtube.com/@"]').forEach(a=>{const sub=a.href.includes('sub_confirmation');a.href=u.replace(/[?#].*$/,'')+(sub?'?sub_confirmation=1':'');if(a.textContent.includes('youtube.com/'))a.textContent=a.href.replace(/^https:\/\/(www\.)?/,'').replace(/\?.*$/,'')});continue}
+    if(T.bn[k]!==undefined){if(v.bn)T.bn[k]=v.bn;if(v.en)T.en[k]=v.en}
+  }
+  applyLang()}).catch(()=>{});
 applyLang();refresh();loadVotes();setInterval(refresh,(C.REFRESH_SECONDS||20)*1000);
 }
 </script>

@@ -48,7 +48,8 @@ h1{font:600 26px "Bodoni Moda",serif;margin:8px 0 18px}h2{font-size:20px;margin:
 .center{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px}
 .box{width:min(420px,100%);background:var(--navy2);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px}
 .box p{margin:0;color:var(--soft);font-size:15px}
-dialog{border:1px solid var(--gold);border-radius:20px;background:var(--navy2);color:var(--cream);padding:0;width:min(640px,94vw);max-height:90vh}
+dialog{border:1px solid var(--gold);border-radius:20px;background:var(--navy2);color:var(--cream);padding:0;width:min(820px,96vw);max-height:92vh}
+dialog textarea{min-height:110px}
 dialog::backdrop{background:rgba(5,10,18,.8)}
 dialog form{padding:22px;display:grid;gap:12px}
 .bars{display:grid;gap:8px}.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
@@ -99,7 +100,8 @@ async function boot(){
 function who(email){$('#who').innerHTML=`<span style="color:var(--soft);font-size:14px">${esc(email)}</span><button class="btn sm" id="lo">Sign out</button>`;$('#lo').onclick=async()=>{await api('logout').catch(()=>{});boot()}}
 
 /* ---------- layout ---------- */
-const TABS=[['overview','Overview'],['videos','Videos'],['books','Books'],['popup','Pop-up & banner'],['subs','Subscribers'],['account','Account']];
+const TABS=[['overview','Overview'],['videos','Videos'],['library','Library'],['books','Bookshelf'],['page','Page text'],['popup','Pop-up & banner'],['subs','Subscribers'],['account','Account']];
+const PAGE_DEFAULTS={"keys":[{"k":"kick","l":"Hero: small line","bn":"বাংলায় সিনেমাটিক বুক রিভিউ","en":"Cinematic book reviews in Bangla"},{"k":"h1a","l":"Hero: headline line 1","bn":"পড়ুন। ভাবুন।","en":"Read. Think."},{"k":"h1b","l":"Hero: headline line 2 (gold)","bn":"বিকশিত হোন।","en":"Evolve."},{"k":"lead","l":"Hero: intro paragraph","bn":"বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।","en":"No time to read? MINDIVO turns the big ideas of famous books into short, animated videos in simple Bangla. Get the heart of a book in minutes, and put it to work in your own life."},{"k":"cta1","l":"Hero: main button","bn":"▶ প্রথম পর্ব দেখুন","en":"▶ Watch episode 1"},{"k":"cta2","l":"Hero: second button","bn":"৭ দিনের চ্যালেঞ্জ","en":"7-day challenge"},{"k":"st2v","l":"Stat 2 number","bn":"১","en":"1"},{"k":"st2","l":"Stat 2 label","bn":"বই শেষ","en":"book done"},{"k":"st3v","l":"Stat 3 number","bn":"৮টা","en":"8 PM"},{"k":"st3","l":"Stat 3 label","bn":"রোজ রাতে নতুন","en":"new every night"},{"k":"new","l":"Badge on phone","bn":"নতুন সিরিজ","en":"New series"},{"k":"sh","l":"Videos: heading","bn":"অ্যাটমিক হ্যাবিটস: ১০টি শিক্ষা","en":"Atomic Habits: 10 lessons"},{"k":"sp","l":"Videos: intro","bn":"জেমস ক্লিয়ারের বিখ্যাত বই থেকে ছোট অভ্যাস, বড় পরিবর্তনের ১০টি শিক্ষা, প্রতিটি এক মিনিটের মতো।","en":"Ten lessons on small habits and big change from James Clear's bestseller, each about a minute long."},{"k":"ih","l":"4 rules: heading","bn":"অভ্যাস গড়ার ৪টি সূত্র","en":"The 4 laws of building habits"},{"k":"ip","l":"4 rules: intro","bn":"প্রতিটি অভ্যাস চলে চারটি ধাপে। প্রতিটি ধাপ থেকে আসে একটি সূত্র। কার্ডে চাপ দিলে দেখবেন, খারাপ অভ্যাস ভাঙতে সূত্রটা কীভাবে উল্টে দিতে হয়।","en":"Every habit runs in four steps, and each step gives one law. Tap a card to see how to flip the law to break a bad habit."},{"k":"oh","l":"1% section: heading","bn":"প্রতিদিন মাত্র ১%","en":"Just 1% a day"},{"k":"op","l":"1% section: intro","bn":"ছোট উন্নতি প্রথমে চোখে পড়ে না, কিন্তু সময়ের সাথে জমতে থাকে। স্লাইডার টেনে দেখুন, প্রতিদিন ১% ভালো বা ১% খারাপ হলে কী হয়।","en":"Small improvements are invisible at first, but they add up. Drag the slider to see what happens if you get 1% better, or 1% worse, every day."},{"k":"chh","l":"Challenge: heading","bn":"৭ দিনের অভ্যাস চ্যালেঞ্জ","en":"7-day habit challenge"},{"k":"chp","l":"Challenge: intro","bn":"বইয়ের শিক্ষাগুলো দিয়ে সাত দিনের একটা সহজ পরিকল্পনা। প্রতিদিনের কাজ শেষে টিক দিন। আপনার অগ্রগতি এই ব্রাউজারে মনে থাকবে।","en":"A simple seven-day plan built from the book's lessons. Tick each day when you finish it. Your progress is remembered in this browser."},{"k":"bh","l":"Bookshelf: heading","bn":"বইয়ের তাক","en":"Bookshelf"},{"k":"bp","l":"Bookshelf: intro","bn":"কোন বই এসেছে, কোনটা আসছে। পরের সিরিজ কোন বই নিয়ে হবে, আপনি ভোট দিয়ে ঠিক করুন।","en":"What's out and what's coming. Vote for the book you want in the next series."},{"k":"lch","l":"Library banner: heading","bn":"📖 MINDIVO লাইব্রেরি","en":"📖 MINDIVO Library"},{"k":"lcp","l":"Library banner: text","bn":"বইয়ের অধ্যায়ভিত্তিক সারসংক্ষেপ আর বিনামূল্যের ক্লাসিক বই পড়ুন, এখানেই।","en":"Read chapter-by-chapter book summaries and free classic books, right here."},{"k":"ah","l":"About: heading","bn":"MINDIVO কী?","en":"What is MINDIVO?"},{"k":"ap","l":"About: paragraph","bn":"MINDIVO শিক্ষার্থী ও তরুণ পাঠকদের জন্য একটি বাংলা চ্যানেল। আমরা বইয়ের গভীর ভাবনাগুলোকে ছবি, গতি আর গল্পে সাজাই, যাতে শেখাটা সহজ হয় আর মনে থাকে।","en":"MINDIVO is a Bangla channel for students and young readers. We turn the deep ideas in books into pictures, motion and story, so learning is easier and stays with you."},{"k":"l1","l":"About: point 1","bn":"বুক রিভিউ ও বইয়ের সারসংক্ষেপ","en":"Book reviews and summaries"},{"k":"l2","l":"About: point 2","bn":"অভ্যাস, মনোযোগ ও চিন্তাশক্তি","en":"Habits, focus and clear thinking"},{"k":"l3","l":"About: point 3","bn":"পড়াশোনা ও ক্যারিয়ারে উন্নতির কৌশল","en":"Ideas for study and career growth"},{"k":"l4","l":"About: point 4","bn":"প্রতিদিন এক মিনিটে একটি নতুন ভাবনা","en":"One new idea a day, in a minute"},{"k":"mh","l":"Email box: heading","bn":"নতুন পর্বের খবর ইমেইলে","en":"New episodes in your inbox"},{"k":"mp","l":"Email box: text","bn":"নতুন সিরিজ শুরু হলে আমরা একটা ছোট ইমেইল পাঠাব। স্প্যাম নয়, শুধু নতুন বই আর ভিডিওর খবর।","en":"When a new series starts, we'll send one short email. No spam, just new books and videos."},{"k":"ch","l":"YouTube box: heading","bn":"ভালো লাগলে সাথে থাকুন","en":"Enjoying it? Stay with us"},{"k":"cp","l":"YouTube box: text","bn":"নতুন ভিডিও পেতে ইউটিউবে MINDIVO সাবস্ক্রাইব করুন, লাইক দিন, আর কমেন্টে আপনার ভাবনা লিখুন।","en":"Subscribe to MINDIVO on YouTube for new videos, hit like, and share your thoughts in the comments."},{"k":"cb","l":"YouTube box: button","bn":"ইউটিউবে সাবস্ক্রাইব করুন","en":"Subscribe on YouTube"},{"k":"copy","l":"Footer copyright","bn":"© ২০২৬ MINDIVO","en":"© 2026 MINDIVO"}],"days":{"bn":[["একটা অভ্যাস বেছে নিন","শুধু একটা। লিখুন কখন আর কোথায় করবেন।"],["দুই মিনিটে নামিয়ে আনুন","এক পাতা পড়া, দশটা শব্দ, পাঁচ মিনিট হাঁটা।"],["পরিবেশ সাজান","বই টেবিলে খোলা, ফোন অন্য ঘরে।"],["পুরোনো অভ্যাসে জুড়ে দিন","যেমন: সকালের চায়ের পর।"],["ক্যালেন্ডারে দাগ দিন","প্রতিদিন কাজ শেষে একটা দাগ।"],["একজন বন্ধুকে জানান","একে অন্যকে মনে করিয়ে দিন।"],["পেছনে ফিরে দেখুন","কী কাজ করল? এবার অভ্যাসটা একটু বড় করুন।"]],"en":[["Pick one habit","Just one. Write when and where you'll do it."],["Shrink it to two minutes","One page, ten words, a five-minute walk."],["Set up your space","Book open on the desk, phone in another room."],["Stack it on an old habit","For example: right after morning tea."],["Mark a calendar","One mark every day you do it."],["Tell a friend","Remind each other."],["Look back","What worked? Now make the habit a little bigger."]]},"laws":[{"bn":["সংকেত","স্পষ্ট করুন","কখন, কোথায়, কী করবেন, লিখে ফেলুন। “রাত ৯টায় টেবিলে বসে ২০ মিনিট পড়ব।”","অদৃশ্য করুন","ফোন চোখের আড়ালে রাখুন।"],"en":["Cue","Make it obvious","Write down when, where and what. “I'll read for 20 minutes at my desk at 9 PM.”","Make it invisible","Keep the phone out of sight."]},{"bn":["আকাঙ্ক্ষা","আকর্ষণীয় করুন","দরকারি কাজকে প্রিয় কাজের সাথে জুড়ে দিন। হাঁটার সময় প্রিয় পডকাস্ট।","অনাকর্ষণীয় করুন","ভাবুন, বছরে কত সময় স্ক্রলে হারায়।"],"en":["Craving","Make it attractive","Pair what you need to do with something you enjoy, like a favourite podcast on a walk.","Make it unattractive","Count how much time scrolling costs you in a year."]},{"bn":["প্রতিক্রিয়া","সহজ করুন","দুই মিনিটের নিয়ম: এক ঘণ্টা নয়, শুধু এক পাতা দিয়ে শুরু।","কঠিন করুন","অ্যাপ থেকে লগ আউট করে রাখুন।"],"en":["Response","Make it easy","The two-minute rule: not an hour, just one page to start.","Make it difficult","Log out of the app so getting in takes effort."]},{"bn":["পুরস্কার","তৃপ্তিদায়ক করুন","ক্যালেন্ডারে প্রতিদিন একটা দাগ। একবার বাদ পড়লে চলে, পরপর দুবার নয়।","অতৃপ্তিকর করুন","একজন বন্ধুকে বলুন আপনাকে মনে করিয়ে দিতে।"],"en":["Reward","Make it satisfying","Mark each day on a calendar. Missing once is fine; never miss twice.","Make it unsatisfying","Ask a friend to hold you to it."]}]};
 let tab='overview';
 function shell(inner){
   return `<div class="wrap"><nav class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}</button>`).join('')}</nav><main id="main">${inner}</main></div>`;
@@ -157,6 +159,46 @@ async videos(){
       if(de){const v=rows.find(r=>r.id==de.dataset.del);if(confirm(`Delete episode ${v.episode} “${String(v.title).replace(/\n/g,' ')}”? This can't be undone. (Choose Hidden instead to just hide it.)`))draw((await api('videos.delete',{id:v.id})).rows)}};
   };draw(rows);
 },
+
+/* ---------- library ---------- */
+async library(){
+  const {rows}=await api('library.list');
+  $('#main').innerHTML=`<div class="row"><h1>Library</h1><button class="btn fill" id="addb">+ Add book</button></div>
+  <p class="hint" style="margin-top:-8px;margin-bottom:14px">Books readers can open at mindivo-seven.vercel.app/read. Only add your own summaries, or full books that are free to publish (public domain).</p>
+  <div class="list">${rows.map(r=>`<div class="item"><span class="sw" style="background:${esc(r.meta.bg)}"></span><div><strong>${esc(r.meta.title)}${r.meta.title_en?' · '+esc(r.meta.title_en):''}</strong><small><span class="tag ${r.status==='live'?'live':'hidden'}">${esc(r.status)}</span> ${r.meta.kind==='full'?'Full book':'Summary'} · ${r.chapters} chapters · updated ${esc(r.updated)}</small></div>
+  <div class="acts"><a class="btn sm" style="display:inline-flex;align-items:center;text-decoration:none" href="/read#${esc(r.slug)}" target="_blank">View ↗</a><button class="btn sm" data-ed="${esc(r.slug)}">Edit</button><button class="btn sm red" data-dl="${esc(r.slug)}">Delete</button></div></div>`).join('')||'<p class="hint">No books yet.</p>'}</div>`;
+  $('#addb').onclick=()=>bookEditor(null);
+  $('#main').onclick=async e=>{const ed=e.target.closest('[data-ed]'),dl=e.target.closest('[data-dl]');
+    if(ed){const {book}=await api('library.get',{slug:ed.dataset.ed});bookEditor(book)}
+    if(dl&&confirm(`Delete the book “${dl.dataset.dl}” and all its chapters? This can't be undone.`)){await api('library.delete',{slug:dl.dataset.dl});VIEWS.library()}};
+},
+/* ---------- page text ---------- */
+async page(){
+  const {text}=await api('site.get');
+  const P=PAGE_DEFAULTS,val=(k,l,d)=>text[k]&&text[k][l]!=null?text[k][l]:d;
+  const days=text.days?{bn:JSON.parse(text.days.bn||'null')||P.days.bn,en:JSON.parse(text.days.en||'null')||P.days.en}:P.days;
+  const laws=text.laws&&text.laws.bn?JSON.parse(text.laws.bn):P.laws;
+  const yt=val('yt_url','bn','https://www.youtube.com/@mindivo.bangla-r1g');
+  $('#main').innerHTML=`<h1>Page text</h1><p class="hint" style="margin-top:-8px">Edit the words on the home page. Empty a box and save to go back to the original text.</p>
+  <form id="pg">
+  <div class="panel"><h2>Links</h2><label for="yt">YouTube channel link</label><input id="yt" value="${esc(yt)}"></div>
+  <div class="panel"><h2>Sections</h2><div class="list">${P.keys.map(x=>`<div class="grid2" style="border-bottom:1px solid var(--line);padding-bottom:12px"><div class="full"><b style="font-size:14px;color:var(--gold)">${esc(x.l)}</b></div>
+    <div><label for="t_${x.k}_bn">বাংলা</label><textarea id="t_${x.k}_bn" rows="2">${esc(val(x.k,'bn',x.bn))}</textarea></div><div><label for="t_${x.k}_en">English</label><textarea id="t_${x.k}_en" rows="2">${esc(val(x.k,'en',x.en))}</textarea></div></div>`).join('')}</div></div>
+  <div class="panel"><h2>7-day challenge</h2><div class="list">${days.bn.map((r,i)=>`<div class="grid2" style="border-bottom:1px solid var(--line);padding-bottom:12px"><div class="full"><b style="font-size:14px;color:var(--gold)">Day ${i+1}</b></div>
+    <div><label>বাংলা: title</label><input id="d${i}_bn0" value="${esc(r[0])}"><label style="margin-top:6px">বাংলা: text</label><input id="d${i}_bn1" value="${esc(r[1])}"></div>
+    <div><label>English: title</label><input id="d${i}_en0" value="${esc((days.en[i]||[])[0])}"><label style="margin-top:6px">English: text</label><input id="d${i}_en1" value="${esc((days.en[i]||[])[1])}"></div></div>`).join('')}</div></div>
+  <div class="panel"><h2>The 4 rules cards</h2><div class="list">${laws.map((w,i)=>`<div style="border-bottom:1px solid var(--line);padding-bottom:12px"><b style="font-size:14px;color:var(--gold)">Rule ${i+1}</b><div class="grid2" style="margin-top:8px">
+    ${['Step name','Rule','How to do it','Reverse rule (bad habits)','Reverse: how'].map((lab,j)=>`<div><label>বাংলা: ${lab}</label><input id="w${i}_bn${j}" value="${esc(w.bn[j])}"></div><div><label>English: ${lab}</label><input id="w${i}_en${j}" value="${esc(w.en[j])}"></div>`).join('')}</div></div>`).join('')}</div></div>
+  <div class="panel row" style="position:sticky;bottom:10px"><div class="msg" id="pgm" role="status"></div><button class="btn fill" type="submit">Save all page text</button></div></form>`;
+  $('#pg').onsubmit=async e=>{e.preventDefault();const out={};
+    out.yt_url={bn:$('#yt').value.trim()===yt&&!text.yt_url?'':$('#yt').value.trim(),en:null};
+    P.keys.forEach(x=>{const bn=$('#t_'+x.k+'_bn').value.trim(),en=$('#t_'+x.k+'_en').value.trim();out[x.k]={bn:bn===x.bn||!bn?null:bn,en:en===x.en||!en?null:en}});
+    const db=days.bn.map((_,i)=>[$('#d'+i+'_bn0').value.trim(),$('#d'+i+'_bn1').value.trim()]),de=days.bn.map((_,i)=>[$('#d'+i+'_en0').value.trim(),$('#d'+i+'_en1').value.trim()]);
+    out.days=JSON.stringify(db)===JSON.stringify(P.days.bn)&&JSON.stringify(de)===JSON.stringify(P.days.en)?{bn:null,en:null}:{bn:JSON.stringify(db),en:JSON.stringify(de)};
+    const lw=laws.map((_,i)=>({bn:[0,1,2,3,4].map(j=>$('#w'+i+'_bn'+j).value.trim()),en:[0,1,2,3,4].map(j=>$('#w'+i+'_en'+j).value.trim())}));
+    out.laws=JSON.stringify(lw)===JSON.stringify(P.laws)?{bn:null,en:null}:{bn:JSON.stringify(lw),en:null};
+    try{await api('site.save',{text:out});flash($('#pgm'),'Saved. The website shows the new text on the next visit.',true)}catch(err){flash($('#pgm'),err.message,false)}};
+},
 /* ---------- books ---------- */
 async books(){
   const {rows}=await api('books.list');
@@ -204,6 +246,51 @@ async account(){
   <div class="row" style="margin-top:12px"><div class="msg" id="pm" role="status"></div><button class="btn fill" type="submit">Change password</button></div></form>`;
   $('#pf').onsubmit=async e=>{e.preventDefault();try{await api('password',{password:$('#np').value});$('#np').value='';flash($('#pm'),'Password changed. Other devices were signed out.',true)}catch(err){flash($('#pm'),err.message,false)}};
 }};
+
+/* ---------- library book editor (full screen) ---------- */
+function bookEditor(book){
+  const isNew=!book;let b=book?JSON.parse(JSON.stringify(book)):{slug:'',sort:100,status:'live',meta:{kind:'summary',bg:'#0E1A2B',fg:'#B8975A'},parts:[]};
+  const M=b.meta;
+  const draw=()=>{const full=M.kind==='full';
+  $('#main').innerHTML=`<div class="row"><h1>${isNew?'Add book':'Edit: '+esc(M.title||b.slug)}</h1><button class="btn sm" id="back">← Back to library</button></div>
+  <div class="panel"><h2>Book details</h2><div class="grid2">
+   ${[['title','Title (Bangla) *'],['title_en','Title (English)'],['author','Author (Bangla)'],['author_en','Author (English)'],['blurb','Short description (Bangla)'],['blurb_en','Short description (English)'],['note','Note on the first page (Bangla)'],['note_en','Note on the first page (English)']].map(([k,l])=>`<div><label for="m_${k}">${l}</label><textarea id="m_${k}" rows="2">${esc(M[k]||'')}</textarea></div>`).join('')}
+   <div><label for="m_kind">Type</label><select id="m_kind"><option value="summary"${!full?' selected':''}>MINDIVO summary</option><option value="full"${full?' selected':''}>Full book (public domain) with Bangla + English</option></select></div>
+   <div><label for="m_buy">“Buy the book” link (optional)</label><input id="m_buy" value="${esc(M.buy||'')}"></div>
+   <div><label for="m_slug">Short name (slug) *</label><input id="m_slug" value="${esc(b.slug)}" placeholder="e.g. deep-work"></div>
+   <div><label for="m_status">Status</label><select id="m_status"><option value="live"${b.status==='live'?' selected':''}>Live</option><option value="hidden"${b.status==='hidden'?' selected':''}>Hidden</option></select></div>
+   <div><label for="m_bg">Cover colour</label><input id="m_bg" type="color" value="${esc(M.bg)}"></div><div><label for="m_fg">Cover text colour</label><input id="m_fg" type="color" value="${esc(M.fg)}"></div>
+   <div><label for="m_sort">Order</label><input id="m_sort" type="number" value="${esc(b.sort)}"></div></div></div>
+  <div class="panel"><div class="row"><h2 style="margin:0">Chapters (${b.parts.length})</h2><button class="btn sm" id="addc">+ Add chapter</button></div>
+   <div class="list" style="margin-top:12px">${b.parts.map((p,i)=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><div><strong>${i+1}. ${esc(p.title)}</strong><small>${esc(p.part||'')}</small></div>
+   <div class="acts"><button class="btn sm" data-up="${i}" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="btn sm" data-dn="${i}" ${i<b.parts.length-1?'':'disabled'} aria-label="Move down">↓</button><button class="btn sm" data-ce="${i}">Edit</button><button class="btn sm red" data-cd="${i}">Delete</button></div></div>`).join('')||'<p class="hint">No chapters yet.</p>'}</div></div>
+  <div class="panel row" style="position:sticky;bottom:10px"><div class="msg" id="bm" role="status"></div><button class="btn fill" id="saveb">Save book</button></div>`;
+  const keep=()=>{['title','title_en','author','author_en','blurb','blurb_en','note','note_en'].forEach(k=>M[k]=$('#m_'+k).value);M.kind=$('#m_kind').value;M.buy=$('#m_buy').value.trim();M.bg=$('#m_bg').value;M.fg=$('#m_fg').value;b.slug=$('#m_slug').value.trim();b.status=$('#m_status').value;b.sort=$('#m_sort').value};
+  $('#back').onclick=()=>VIEWS.library();
+  $('#m_kind').onchange=()=>{keep();draw()};
+  $('#addc').onclick=()=>{keep();chapterForm(b,null,draw)};
+  $('#main').onclick=e=>{const u=e.target.closest('[data-up]'),d=e.target.closest('[data-dn]'),ce=e.target.closest('[data-ce]'),cd=e.target.closest('[data-cd]');
+    if(u){keep();const i=+u.dataset.up;[b.parts[i-1],b.parts[i]]=[b.parts[i],b.parts[i-1]];draw()}
+    if(d){keep();const i=+d.dataset.dn;[b.parts[i+1],b.parts[i]]=[b.parts[i],b.parts[i+1]];draw()}
+    if(ce){keep();chapterForm(b,+ce.dataset.ce,draw)}
+    if(cd&&confirm('Delete this chapter?')){keep();b.parts.splice(+cd.dataset.cd,1);draw()}};
+  $('#saveb').onclick=async()=>{keep();try{await api('library.save',{old_slug:book?book.slug:null,slug:b.slug,sort:b.sort,status:b.status,meta:M,parts:b.parts});flash($('#bm'),'Saved.',true);book={...b};}catch(err){flash($('#bm'),err.message,false)}};
+  };draw();
+}
+function chapterForm(b,i,done){
+  const p=i==null?{}:b.parts[i],full=b.meta.kind==='full',J=a=>(a||[]).join('\n\n');
+  const F=[{k:'part',l:'Section (Bangla)'},{k:'part_en',l:'Section (English)'},{k:'title',l:'Chapter title (Bangla)',req:1},{k:'title_en',l:'Chapter title (English)'}].concat(full?
+    [{k:'paras_bn',l:'Bangla text',t:'area',full:1,h:'Leave an empty line between paragraphs. Start a paragraph with ~ for a poem/quote.'},{k:'paras_en',l:'English text',t:'area',full:1}]:
+    [{k:'body',l:'Summary text',t:'area',full:1,h:'Leave an empty line between paragraphs.'},{k:'points',l:'Key points (one per line)',t:'area',full:1},{k:'todo',l:'“Try today” task',t:'area',full:1}]);
+  const vals={...p,body:J(p.body),paras_bn:J(p.paras_bn),paras_en:J(p.paras_en),points:(p.points||[]).join('\n')};
+  openForm(i==null?'Add chapter':'Edit chapter',F,vals,async o=>{
+    const sp=s=>String(s||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+    const np={part:o.part,part_en:o.part_en,title:o.title,title_en:o.title_en,n:i==null?b.parts.length:p.n};
+    if(full){np.paras_bn=sp(o.paras_bn);np.paras_en=sp(o.paras_en)}else{np.body=sp(o.body);np.points=String(o.points||'').split('\n').map(x=>x.trim()).filter(Boolean);np.todo=o.todo}
+    if(!np.title)throw new Error('Chapter title is required.');
+    if(i==null)b.parts.push(np);else b.parts[i]=np;done();
+    flash($('#bm'),'Chapter changed. Press “Save book” to publish.',true)});
+}
 boot();
 }
 </script>

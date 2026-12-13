@@ -18,5 +18,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/library.js": {
+      "includeFiles": "books/**"
+    }
+  }
 }

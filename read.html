@@ -150,7 +150,7 @@ function showLib(){
 
 /* ---------- reader ---------- */
 async function openBook(slug){
-  try{const r=await fetch('books/'+encodeURIComponent(slug)+'.json');if(!r.ok)throw 0;book=await r.json()}catch(e){$('lib').hidden=false;$('rd').hidden=true;$('lib').innerHTML=`<p>${t('notfound')} <a href="#">${t('lib2')}</a></p>`;return}
+  try{let r=await fetch('/api/library?b='+encodeURIComponent(slug)).catch(()=>null);if(!r||!r.ok)r=await fetch('books/'+encodeURIComponent(slug)+'.json');if(!r.ok)throw 0;book=await r.json()}catch(e){$('lib').hidden=false;$('rd').hidden=true;$('lib').innerHTML=`<p>${t('notfound')} <a href="#">${t('lib2')}</a></p>`;return}
   cur=Math.min(store.get('mindivo-pos:'+slug,0)||0,book.parts.length-1);
   $('lib').hidden=true;$('rd').hidden=false;$('tocb').hidden=false;$('textopt').hidden=book.kind!=='full';applyPrefs();show();
 }
@@ -195,7 +195,7 @@ document.addEventListener('keydown',e=>{if(!book||e.target.closest('input,textar
 function route(){const s=(location.hash||'').slice(1)||new URLSearchParams(location.search).get('b')||'';if(s&&index.some(b=>b.slug===s))openBook(s);else showLib()}
 addEventListener('hashchange',route);
 ui();
-fetch('books/index.json').then(r=>r.json()).then(d=>{index=d;route()}).catch(()=>{$('lib').hidden=false;$('lib').textContent='…'});
+fetch('/api/library').then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('books/index.json').then(r=>r.json())).then(d=>{index=d;route()}).catch(()=>{$('lib').hidden=false;$('lib').textContent='…'});
 }
 </script>
 </body>

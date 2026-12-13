@@ -5,6 +5,8 @@ const bcrypt = require('bcryptjs');
 const { sql, setup, startSession, currentAdmin, endSession, body, safeEqual } = require('./_db');
 const videos = require('./videos');
 const popup = require('./popup');
+const library = require('./library');
+const site = require('./site');
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const str = (v, max = 500) => { const s = String(v ?? '').trim().slice(0, max); return s || null; };
@@ -143,6 +145,60 @@ const A = {
     return A.settings_get();
   },
 
+  // ---------- library ----------
+  async library_list() {
+    const rows = await sql`select slug, sort, status, meta, jsonb_array_length(parts)::int as chapters, to_char(updated_at at time zone 'Asia/Dhaka','YYYY-MM-DD HH24:MI') as updated from mindivo_library order by sort, slug`;
+    return [200, { rows }];
+  },
+  async library_get(b) {
+    const r = (await sql`select slug, sort, status, meta, parts from mindivo_library where slug = ${String(b.slug || '')}`)[0];
+    return r ? [200, { book: r }] : [404, { error: 'not_found' }];
+  },
+  async library_save(b) {
+    const old = str(b.old_slug, 80);
+    const slug = (str(b.slug, 80) || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
+    const m = b.meta && typeof b.meta === 'object' ? b.meta : {};
+    const meta = {
+      kind: oneOf(m.kind, ['summary', 'full'], 'summary'),
+      title: str(m.title, 150), title_en: str(m.title_en, 150), author: str(m.author, 150), author_en: str(m.author_en, 150),
+      bg: color(m.bg, '#0E1A2B'), fg: color(m.fg, '#B8975A'),
+      blurb: str(m.blurb, 400), blurb_en: str(m.blurb_en, 400), note: str(m.note, 600), note_en: str(m.note_en, 600),
+      buy: m.buy ? url(m.buy) : null,
+    };
+    if (!slug || !meta.title) return [400, { error: 'missing' }];
+    const lines = (v, max) => (Array.isArray(v) ? v : String(v || '').split(/\n/)).map(x => String(x).trim()).filter(Boolean).slice(0, max);
+    const paras = v => (Array.isArray(v) ? v : String(v || '').split(/\n\s*\n/)).map(x => String(x).replace(/\s+$/, '').replace(/^\s+/, '')).filter(Boolean).slice(0, 400).map(x => x.slice(0, 8000));
+    const parts = (Array.isArray(b.parts) ? b.parts : []).slice(0, 300).map((p, i) => ({
+      part: str(p.part, 150), part_en: str(p.part_en, 150), n: int(p.n, i), title: str(p.title, 200) || '—', title_en: str(p.title_en, 200),
+      body: paras(p.body), points: lines(p.points, 20), todo: str(p.todo, 600),
+      paras_bn: paras(p.paras_bn), paras_en: paras(p.paras_en),
+    }));
+    const status = oneOf(b.status, ['live', 'hidden'], 'live'), sort = int(b.sort, 100);
+    if (old && old !== slug) await sql`delete from mindivo_library where slug = ${old}`;
+    await sql`insert into mindivo_library (slug, sort, status, meta, parts, updated_at) values (${slug}, ${sort}, ${status}, ${JSON.stringify(meta)}::jsonb, ${JSON.stringify(parts)}::jsonb, now())
+              on conflict (slug) do update set sort = excluded.sort, status = excluded.status, meta = excluded.meta, parts = excluded.parts, updated_at = now()`;
+    return A.library_list();
+  },
+  async library_delete(b) { await sql`delete from mindivo_library where slug = ${String(b.slug || '')}`; return A.library_list(); },
+
+  // ---------- page text ----------
+  async site_get() {
+    const rows = await sql`select key, bn, en from mindivo_site_text`;
+    const out = {}; for (const r of rows) out[r.key] = { bn: r.bn, en: r.en };
+    return [200, { text: out }];
+  },
+  async site_save(b) {
+    const t = b.text && typeof b.text === 'object' ? b.text : {};
+    for (const [k, v] of Object.entries(t)) {
+      if (!/^[a-z0-9_]{1,40}$/.test(k)) continue;
+      const bn = v && v.bn != null ? String(v.bn).slice(0, 6000) : null, en = v && v.en != null ? String(v.en).slice(0, 6000) : null;
+      if (k === 'yt_url' && bn && !/^https:\/\/(www\.)?youtube\.com\//.test(bn)) return [400, { error: 'bad_url' }];
+      if (!bn && !en) await sql`delete from mindivo_site_text where key = ${k}`;
+      else await sql`insert into mindivo_site_text (key, bn, en) values (${k}, ${bn}, ${en}) on conflict (key) do update set bn = excluded.bn, en = excluded.en`;
+    }
+    return A.site_get();
+  },
+
   // ---------- subscribers ----------
   async subs_list() {
     return [200, { rows: await sql`select id, email, lang, to_char(created_at at time zone 'Asia/Dhaka','YYYY-MM-DD HH24:MI') as at from mindivo_subscribers order by created_at desc limit 2000` }];
@@ -159,6 +215,8 @@ module.exports = async (req, res) => {
     await setup();
     await videos.setup();
     await popup.setup();
+    await library.setup();
+    await site.setup();
     if (req.method === 'GET') {
       if (String(req.query.action) !== 'me') return res.status(400).json({ error: 'action' });
       const a = await currentAdmin(req);
