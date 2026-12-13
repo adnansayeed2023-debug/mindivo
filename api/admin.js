@@ -7,6 +7,7 @@ const videos = require('./videos');
 const popup = require('./popup');
 const library = require('./library');
 const site = require('./site');
+const cert = require('./cert');
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const str = (v, max = 500) => { const s = String(v ?? '').trim().slice(0, max); return s || null; };
@@ -204,6 +205,17 @@ const A = {
     return [200, { rows: await sql`select id, email, lang, to_char(created_at at time zone 'Asia/Dhaka','YYYY-MM-DD HH24:MI') as at from mindivo_subscribers order by created_at desc limit 2000` }];
   },
   async subs_delete(b) { await sql`delete from mindivo_subscribers where id = ${int(b.id, 0)}`; return A.subs_list(); },
+
+  // ---------- certificates ----------
+  async certs_list() {
+    const rows = await sql`select id, slug, name, score, total, revoked, to_char(created_at at time zone 'Asia/Dhaka','YYYY-MM-DD HH24:MI') as at from mindivo_certificates order by created_at desc limit 2000`;
+    const [st] = await sql`select count(*)::int as tries, count(*) filter (where score is not null)::int as finished from mindivo_quiz_attempts`;
+    return [200, { rows, stats: st }];
+  },
+  async certs_revoke(b) {
+    await sql`update mindivo_certificates set revoked = ${!!b.revoked} where id = ${String(b.id || '')}`;
+    return A.certs_list();
+  },
 };
 
 const OPEN = new Set(['setup', 'login']);
@@ -217,6 +229,7 @@ module.exports = async (req, res) => {
     await popup.setup();
     await library.setup();
     await site.setup();
+    await cert.setup();
     if (req.method === 'GET') {
       if (String(req.query.action) !== 'me') return res.status(400).json({ error: 'action' });
       const a = await currentAdmin(req);

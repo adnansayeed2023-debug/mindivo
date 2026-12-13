@@ -118,17 +118,17 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const U={bn:{lib:"MINDIVO লাইব্রেরি",libp:"বইয়ের মূল শিক্ষা পড়ুন আমাদের নিজের ভাষায় লেখা সারসংক্ষেপে, আর বিনামূল্যের ক্লাসিক বই পড়ুন পুরোটাই, বাংলা অনুবাদসহ।",
 sum:"MINDIVO সারসংক্ষেপ",full:"পুরো বই · বিনামূল্যে",chs:"{n}টি অধ্যায়",read:"পড়া শুরু করুন",cont:"যেখানে ছিলেন: অধ্যায় {n}",
 pts:"মূল কথা",todo:"আজ করুন",prev:"আগের অধ্যায়",next:"পরের অধ্যায়",finish:"বই শেষ! 🎉 আরও বই দেখুন",lib2:"লাইব্রেরিতে ফিরুন",buy:"বইটি কিনুন",
-size:"অক্ষরের আকার",theme:"রং",light:"সাদা",sepia:"সেপিয়া",dark:"রাত",text:"লেখা",both:"দুটোই",sw:"English",ch:"অধ্যায়",notfound:"বইটি পাওয়া যায়নি।",trn:"বাংলা অনুবাদ: MINDIVO"},
+size:"অক্ষরের আকার",theme:"রং",light:"সাদা",sepia:"সেপিয়া",dark:"রাত",text:"লেখা",both:"দুটোই",sw:"English",ch:"অধ্যায়",notfound:"বইটি পাওয়া যায়নি।",trn:"বাংলা অনুবাদ: MINDIVO",cert:"🎓 সার্টিফিকেট",qt:"🎓 কুইজ দিন, সার্টিফিকেট নিন",qp:"পুরো বইটি পড়েছেন? এবার কঠিন কুইজে ৮০% পেয়ে MINDIVO সার্টিফিকেট নিন।",qleft:"কুইজ দিতে সব অধ্যায় পড়ুন: {d}/{n} পড়া হয়েছে।"},
 en:{lib:"MINDIVO Library",libp:"Read the key ideas of books in our own chapter summaries, and read free classics in full, with a Bangla translation.",
 sum:"MINDIVO summary",full:"Full book · free",chs:"{n} chapters",read:"Start reading",cont:"Continue: chapter {n}",
 pts:"Key points",todo:"Try today",prev:"Previous chapter",next:"Next chapter",finish:"Book finished! 🎉 See more books",lib2:"Back to the library",buy:"Buy the book",
-size:"Text size",theme:"Colour",light:"Light",sepia:"Sepia",dark:"Night",text:"Text",both:"Both",sw:"বাংলা",ch:"Chapter",notfound:"Book not found.",trn:"Bangla translation: MINDIVO"}};
+size:"Text size",theme:"Colour",light:"Light",sepia:"Sepia",dark:"Night",text:"Text",both:"Both",sw:"বাংলা",ch:"Chapter",notfound:"Book not found.",trn:"Bangla translation: MINDIVO",cert:"🎓 Certificate",qt:"🎓 Take the quiz, earn a certificate",qp:"Read the whole book? Score 80% on a hard quiz to earn a MINDIVO certificate.",qleft:"Read every chapter to unlock the quiz: {d}/{n} read."}};
 let L=store.get('mindivo-lang2','bn');if(L!=='en')L='bn';
 const t=(k,v={})=>U[L][k].replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 const num=n=>L==='bn'?bnd(n):String(n);
 const pk=(o,f)=>L==='en'&&o[f+'_en']?o[f+'_en']:o[f];
 let fs=store.get('mindivo-fs',20),th=store.get('mindivo-th','light'),tx=store.get('mindivo-tx',null);
-let index=[],book=null,cur=0;
+let index=[],book=null,cur=0,quizzes=new Set();
 
 function applyPrefs(){document.documentElement.style.setProperty('--fs',fs+'px');document.documentElement.dataset.r=th==='light'?'':th;
   $('fsv').textContent=num(fs);['l','s','d'].forEach((k,i)=>$('th_'+k).setAttribute('aria-pressed',th===['light','sepia','dark'][i]));
@@ -143,7 +143,7 @@ function showLib(){
   $('tt').textContent='';document.title=t('lib');
   $('lib').innerHTML=`<h1>${t('lib')}</h1><p>${t('libp')}</p><div class="shelf">${index.map(b=>{const pos=store.get('mindivo-pos:'+b.slug,null);
     return `<a class="bk" href="#${esc(b.slug)}"><div class="cv" style="background:${esc(b.bg)};color:${esc(b.fg)}"><small>MINDIVO</small><b>${esc(pk(b,'title'))}</b><i>${esc(pk(b,'author'))}</i></div>
-    <div><span class="kind ${b.kind==='full'?'full':''}">${b.kind==='full'?t('full'):t('sum')}</span><h2 style="margin-top:8px">${esc(pk(b,'title'))}</h2><div class="au">${esc(pk(b,'author'))}</div><p>${esc(pk(b,'blurb'))}</p>
+    <div><span class="kind ${b.kind==='full'?'full':''}">${b.kind==='full'?t('full'):t('sum')}</span>${quizzes.has(b.slug)?` <span class="kind full">${t('cert')}</span>`:''}<h2 style="margin-top:8px">${esc(pk(b,'title'))}</h2><div class="au">${esc(pk(b,'author'))}</div><p>${esc(pk(b,'blurb'))}</p>
     <div class="cont">${t('chs',{n:num(b.chapters)})}${pos!=null?' · '+t('cont',{n:num(pos+1)}):''}</div></div></a>`}).join('')}</div>`;
   scrollTo(0,0);
 }
@@ -175,7 +175,10 @@ function show(){
   const note=cur===0?`<div class="note">${esc(pk(book,'note'))}${book.buy?` <a href="${esc(book.buy)}" target="_blank" rel="noopener">${t('buy')} ↗</a>`:''}</div>`:'';
   const prev=cur>0?`<button class="nb" data-go="${cur-1}"><small>← ${t('prev')}</small><b>${esc(pk(book.parts[cur-1],'title'))}</b></button>`:'<span></span>';
   const next=cur<n-1?`<button class="nb next" data-go="${cur+1}"><small>${t('next')} →</small><b>${esc(pk(book.parts[cur+1],'title'))}</b></button>`:`<a class="cta" href="#">${t('finish')}</a>`;
-  $('ch').innerHTML=`${note}<div class="pl">${esc(pk(p,'part')||'')}${p.n!=null&&book.kind!=='full'&&p.n>0?` · ${t('ch')} ${num(p.n)}`:''}</div><h1>${esc(pk(p,'title'))}</h1>${body}<div class="nav">${prev}${next}</div>`;
+  let quiz='';
+  if(quizzes.has(book.slug)){const rd=new Set(store.get('mindivo-read:'+book.slug,[]));rd.add(cur);const d=book.parts.filter((_,i)=>rd.has(i)).length;
+    if(cur===n-1||d===n)quiz=`<div class="box" style="margin-top:28px"><h3>${t('qt')}</h3><p style="margin:0 0 12px">${d===n?t('qp'):t('qleft',{d:num(d),n:num(n)})}</p><a class="cta" href="quiz#${esc(book.slug)}" style="display:inline-block">${t('qt')} →</a></div>`}
+  $('ch').innerHTML=`${note}<div class="pl">${esc(pk(p,'part')||'')}${p.n!=null&&book.kind!=='full'&&p.n>0?` · ${t('ch')} ${num(p.n)}`:''}</div><h1>${esc(pk(p,'title'))}</h1>${body}${quiz}<div class="nav">${prev}${next}</div>`;
   store.set('mindivo-pos:'+book.slug,cur);
   const read=new Set(store.get('mindivo-read:'+book.slug,[]));read.add(cur);store.set('mindivo-read:'+book.slug,[...read]);
   toc();$('bar').style.width=((cur+1)/n*100)+'%';scrollTo(0,0);
@@ -195,6 +198,7 @@ document.addEventListener('keydown',e=>{if(!book||e.target.closest('input,textar
 function route(){const s=(location.hash||'').slice(1)||new URLSearchParams(location.search).get('b')||'';if(s&&index.some(b=>b.slug===s))openBook(s);else showLib()}
 addEventListener('hashchange',route);
 ui();
+fetch('/api/cert?action=books').then(r=>r.ok?r.json():[]).then(q=>{quizzes=new Set(q.map(x=>x.slug));if(book)show();else if(index.length)showLib()}).catch(()=>{});
 fetch('/api/library').then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('books/index.json').then(r=>r.json())).then(d=>{index=d;route()}).catch(()=>{$('lib').hidden=false;$('lib').textContent='…'});
 }
 </script>
