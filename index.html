@@ -324,6 +324,13 @@ dialog::backdrop{background:rgba(5,10,18,.9)}
 @keyframes bell{0%,60%,100%{transform:rotate(0)}64%{transform:rotate(18deg)}70%{transform:rotate(-16deg)}76%{transform:rotate(10deg)}82%{transform:rotate(-6deg)}88%{transform:rotate(0)}}
 .hand{position:absolute;right:58px;bottom:6px;width:34px;height:34px;pointer-events:none;animation:tap 2.4s infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 @keyframes tap{0%,50%{transform:translate(26px,22px);opacity:0}62%{transform:translate(0,0);opacity:1}74%{transform:translate(0,0) scale(.86)}84%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(8px,10px);opacity:0}}
+.sp-next{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;margin:0 0 14px;padding:10px;border-radius:14px;background:#13223a;border:1px solid #2a3b55;width:calc(100% - 20px)}
+.sp-next:hover{border-color:var(--gold)}
+.sp-next img{width:44px;height:78px;object-fit:cover;border-radius:8px;flex:none}
+.sp-next small{display:block;color:var(--gold);font-size:12.5px;font-weight:600}
+.sp-next strong{display:block;font-size:15px;line-height:1.3;color:var(--cream)}
+.sp-cd{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#b9b3a6;margin:-4px 0 14px}
+.sp-cd b{font:600 15px "Anek Bangla";color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.03em}
 .sp-steps{display:flex;gap:8px;margin-top:14px;font-size:13px;color:#8b9099;flex-wrap:wrap}
 .sp-steps span{padding:3px 10px;border:1px solid #2a3b55;border-radius:999px}
 .sp-steps span.on{border-color:var(--gold);color:var(--gold)}
@@ -332,9 +339,11 @@ dialog::backdrop{background:rgba(5,10,18,.9)}
 <aside class="subpop" id="subpop" role="dialog" aria-labelledby="sp-t" aria-hidden="true">
 <button class="sx" id="spx" aria-label="Close">×</button>
 <div class="sp-top"><div class="sp-logo"><img src="img/logo.png" alt=""></div><div><b id="sp-t">MINDIVO বাংলা</b><span data-i="spsub">বাংলায় সিনেমাটিক বুক রিভিউ</span></div></div>
-<p data-i="sptext">ভিডিও ভালো লাগলে চ্যানেলটি সাবস্ক্রাইব করুন। প্রতিদিন রাত ৮টায় নতুন পর্ব আসছে।</p>
+<p id="sptext">ভিডিও ভালো লাগলে চ্যানেলটি সাবস্ক্রাইব করুন। প্রতিদিন রাত ৮টায় নতুন পর্ব আসছে।</p>
+<button class="sp-next" id="spnext" hidden><img id="spimg" alt=""><span><small id="spnl"></small><strong id="spnt"></strong></span></button>
+<div class="sp-cd"><span id="spcdl"></span><b id="spcd">--:--:--</b></div>
 <div class="sp-row" style="position:relative">
-<a class="sp-btn" id="spgo" href="https://www.youtube.com/@mindivo.bangla-r1g?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-i="spbtn">সাবস্ক্রাইব করুন</span></a>
+<a class="sp-btn" id="spgo" href="https://www.youtube.com/@mindivo.bangla-r1g?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span id="spbtn">সাবস্ক্রাইব করুন</span></a>
 <span class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
 <svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 30c-3-2-6-6-7-9-.5-1.5 1-2.5 2.2-1.5L10 22V6.5a2 2 0 0 1 4 0V15l1-.2a2 2 0 0 1 3.6.6l.4-.1a2 2 0 0 1 3.4 1l.6-.1a2 2 0 0 1 2.4 2V23c0 3-1.5 5.5-3 7z" fill="#F2EBDC" stroke="#0E1A2B" stroke-width="1.3" stroke-linejoin="round"/></svg>
 </div>
@@ -366,7 +375,7 @@ l1:"বুক রিভিউ ও বইয়ের সারসংক্ষে
 mh:"নতুন পর্বের খবর ইমেইলে",mp:"নতুন সিরিজ শুরু হলে আমরা একটা ছোট ইমেইল পাঠাব। স্প্যাম নয়, শুধু নতুন বই আর ভিডিওর খবর।",mb:"যোগ দিন",mph:"আপনার ইমেইল",
 mn:"যোগ দিলে আপনার ইমেইল শুধু MINDIVO-র আপডেট পাঠাতে ব্যবহার হবে।",mok:"ধন্যবাদ! আপনি তালিকায় যোগ হয়েছেন।",mal:"এই ইমেইল আগেই তালিকায় আছে।",mbad:"সঠিক ইমেইল লিখুন।",moff:"এখানে যোগ দেওয়া যাচ্ছে না। লাইভ ওয়েবসাইটে চেষ্টা করুন: mindivo-seven.vercel.app",msend:"পাঠানো হচ্ছে…",
 ch:"ভালো লাগলে সাথে থাকুন",cp:"নতুন ভিডিও পেতে ইউটিউবে MINDIVO সাবস্ক্রাইব করুন, লাইক দিন, আর কমেন্টে আপনার ভাবনা লিখুন।",cb:"ইউটিউবে সাবস্ক্রাইব করুন",copy:"© ২০২৬ MINDIVO",
-spsub:"বাংলায় সিনেমাটিক বুক রিভিউ",sptext:"ভিডিও ভালো লাগলে চ্যানেলটি সাবস্ক্রাইব করুন। প্রতিদিন রাত ৮টায় নতুন পর্ব আসছে।",spbtn:"সাবস্ক্রাইব করুন",sps1:"১. সাবস্ক্রাইব",sps2:"২. 🔔 সব নোটিফিকেশন",sps3:"৩. রাত ৮টায় দেখুন",
+spsub:"বাংলায় সিনেমাটিক বুক রিভিউ",sptext:"ভিডিও ভালো লাগলে চ্যানেলটি সাবস্ক্রাইব করুন। প্রতিদিন রাত ৮টায় নতুন পর্ব আসছে।",spbtn:"সাবস্ক্রাইব করুন",spnext:"আপনার পরের পর্ব",spall:"সব পর্ব দেখেছেন! আবার দেখুন",spcd:"পরের নতুন পর্ব আসছে",sps1:"১. সাবস্ক্রাইব",sps2:"২. 🔔 সব নোটিফিকেশন",sps3:"৩. রাত ৮টায় দেখুন",
 switch:"English",videos:"{n}টি ভিডিও",ep:"পর্ব {n}",soon:"শীঘ্রই আসছে",watch:"দেখুন"},
 en:{nav1:"Videos",nav4:"Key ideas",nav5:"7-day challenge",nav6:"Bookshelf",kick:"Cinematic book reviews in Bangla",h1a:"Read. Think.",h1b:"Evolve.",
 lead:"No time to read? MINDIVO turns the big ideas of famous books into short, animated videos in simple Bangla. Get the heart of a book in minutes, and put it to work in your own life.",
@@ -387,7 +396,7 @@ l1:"Book reviews and summaries",l2:"Habits, focus and clear thinking",l3:"Ideas 
 mh:"New episodes in your inbox",mp:"When a new series starts, we'll send one short email. No spam, just new books and videos.",mb:"Join",mph:"Your email",
 mn:"If you join, your email is used only to send MINDIVO updates.",mok:"Thanks! You're on the list.",mal:"This email is already on the list.",mbad:"Please enter a valid email.",moff:"Joining doesn't work here. Try the live website: mindivo-seven.vercel.app",msend:"Sending…",
 ch:"Enjoying it? Stay with us",cp:"Subscribe to MINDIVO on YouTube for new videos, hit like, and share your thoughts in the comments.",cb:"Subscribe on YouTube",copy:"© 2026 MINDIVO",
-spsub:"Cinematic book reviews in Bangla",sptext:"Enjoying the videos? Subscribe to the channel. A new episode drops every night at 8 PM.",spbtn:"Subscribe",sps1:"1. Subscribe",sps2:"2. 🔔 All notifications",sps3:"3. Watch at 8 PM",
+spsub:"Cinematic book reviews in Bangla",sptext:"Enjoying the videos? Subscribe to the channel. A new episode drops every night at 8 PM.",spbtn:"Subscribe",spnext:"Your next episode",spall:"You've watched them all! Watch again",spcd:"Next new episode in",sps1:"1. Subscribe",sps2:"2. 🔔 All notifications",sps3:"3. Watch at 8 PM",
 switch:"বাংলা",videos:"{n} videos",ep:"Ep {n}",soon:"Coming soon",watch:"Watch"}};
 const LAWS=[
 {bn:["সংকেত","স্পষ্ট করুন","কখন, কোথায়, কী করবেন, লিখে ফেলুন। “রাত ৯টায় টেবিলে বসে ২০ মিনিট পড়ব।”","অদৃশ্য করুন","ফোন চোখের আড়ালে রাখুন।"],
@@ -513,7 +522,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>{const v=T[L][e.dataset.i];if(v!=null)e.textContent=v});
   $('lang').textContent=T[L].switch;$('em').placeholder=tr('mph');
   document.title=L==='en'?'MINDIVO: Read. Think. Evolve.':'MINDIVO';
-  renderLaws();renderOne();renderDays();renderShelf();if(all.length)render();
+  renderLaws();renderOne();renderDays();renderShelf();if(all.length)render();if(typeof renderSP==='function'&&spShown)renderSP();
 }
 $('lang').onclick=()=>{L=L==='bn'?'en':'bn';store.set('mindivo-lang2',L);applyLang()};
 $('menu').onclick=()=>{const o=$('navl').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
@@ -522,17 +531,36 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 
 
-/* ---------- subscribe pop-up ---------- */
+/* ---------- subscribe pop-up (settings from /api/popup, live next-episode and countdown) ---------- */
 const sp=$('subpop');let spShown=false;
-const spOk=()=>{const s=store.get('mindivo-subpop',{});if(s.done)return false;if(s.until&&Date.now()<s.until)return false;return true};
-const showSP=()=>{if(spShown||!spOk()||dlg.open)return;spShown=true;sp.classList.add('show');sp.setAttribute('aria-hidden','false')};
-const hideSP=days=>{sp.classList.remove('show');sp.setAttribute('aria-hidden','true');store.set('mindivo-subpop',days==='done'?{done:1}:{until:Date.now()+days*864e5})};
-$('spx').onclick=()=>hideSP(2);
-$('spgo').addEventListener('click',()=>hideSP('done'));
-setTimeout(showSP,20000);
-addEventListener('scroll',()=>{if(scrollY>(document.body.scrollHeight-innerHeight)*.45)showSP()},{passive:true});
+let SP={enabled:true,delay_seconds:20,scroll_percent:45,hide_days:2,url:$('spgo').href,text_bn:T.bn.sptext,text_en:T.en.sptext,button_bn:T.bn.spbtn,button_en:T.en.spbtn,release_hour:20};
+const spEvent=ev=>{try{fetch('/api/popup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev}),keepalive:true}).catch(()=>{})}catch(e){}};
+function spNext(){const n=live.find(v=>!watched.has(v.episode));return n?[n,false]:live.length?[live[0],true]:[null,false]}
+function renderSP(){
+  $('sptext').textContent=SP['text_'+L]||tr('sptext');$('spbtn').textContent=SP['button_'+L]||tr('spbtn');
+  if(/^https:\/\/(www\.)?youtube\.com\//.test(SP.url))$('spgo').href=SP.url;
+  const [v,again]=spNext(),b=$('spnext');
+  if(v){b.hidden=false;$('spimg').src=v.thumb_url||'img/logo.png';$('spnl').textContent=again?tr('spall'):tr('spnext')+' · '+tr('ep',{n:num(v.episode)});$('spnt').textContent=String(pick(v,'title')).replace(/\n/g,' ');b.dataset.ep=v.episode}else b.hidden=true;
+  $('spcdl').textContent=tr('spcd');
+}
+function tick(){
+  const now=Date.now(),off=6*36e5,d=new Date(now+off),h=+SP.release_hour||20;
+  let t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h)-off;if(t<=now)t+=864e5;
+  let s=Math.floor((t-now)/1000);const p=x=>String(x).padStart(2,'0');
+  $('spcd').textContent=num(p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60));
+}
+$('spnext').onclick=()=>{const i=live.findIndex(v=>v.episode==$('spnext').dataset.ep);hideSP(null);dlg.showModal();load(i<0?0:i)};
+const spOk=()=>{if(!SP.enabled)return false;const s=store.get('mindivo-subpop',{});if(s.done)return false;if(s.until&&Date.now()<s.until)return false;return true};
+const showSP=()=>{if(spShown||!spOk()||dlg.open)return;spShown=true;renderSP();sp.classList.add('show');sp.setAttribute('aria-hidden','false');spEvent('shown')};
+const hideSP=days=>{sp.classList.remove('show');sp.setAttribute('aria-hidden','true');if(days==='done')store.set('mindivo-subpop',{done:1});else if(days)store.set('mindivo-subpop',{until:Date.now()+days*864e5})};
+$('spx').onclick=()=>{hideSP(+SP.hide_days||2);spEvent('close')};
+$('spgo').addEventListener('click',()=>{hideSP('done');spEvent('click')});
+let spTimer=null;const arm=()=>{clearTimeout(spTimer);spTimer=setTimeout(showSP,(+SP.delay_seconds||20)*1000)};arm();
+addEventListener('scroll',()=>{if(scrollY>(document.body.scrollHeight-innerHeight)*((+SP.scroll_percent||45)/100))showSP()},{passive:true});
 let watchedNow=0;vid.addEventListener('ended',()=>{watchedNow++});
 dlg.addEventListener('close',()=>{if(watchedNow||vid.currentTime>15)setTimeout(showSP,700)});
+fetch('/api/popup',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object'){Object.assign(SP,d);arm();if(spShown)renderSP()}}).catch(()=>{});
+tick();setInterval(tick,1000);
 applyLang();refresh();loadVotes();setInterval(refresh,(C.REFRESH_SECONDS||20)*1000);
 }
 </script>
