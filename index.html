@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MINDIVO</title>
-<meta name="claude:search" content="Bilingual (Bangla and English) website for MINDIVO, a Bangla YouTube channel of cinematic animated book summaries. Visitors watch ten short videos on Atomic Habits in a pop-up player, explore the four laws of habits and a 1% growth slider, tick off a 7-day habit challenge, vote for the next book and join an email list. Navy, cream and muted gold editorial look with a monogram logo, like a book channel's home page.">
+<meta name="claude:search" content="Bilingual (Bangla and English) website for MINDIVO, a Bangla YouTube channel of cinematic animated book summaries. Visitors watch ten short videos on Atomic Habits in a pop-up player, browse a library of seven Bangla book summaries, earn verifiable certificates by passing quizzes, explore the four laws of habits and a 1% growth slider, tick off a 7-day habit challenge, vote for the next book and join an email list. Navy, cream and muted gold editorial look with a monogram logo, like a book channel's home page.">
 <meta name="google-site-verification" content="sv7Xpfj4L_FCkenDig7QFcFTjwz894_u1hSGs-wAeWo" />
 <meta name="description" content="MINDIVO: বাংলায় সিনেমাটিক অ্যানিমেটেড বুক রিভিউ। Cinematic animated book summaries in Bangla for students and young readers. Read. Think. Evolve.">
 <link rel="canonical" href="https://mindivo-seven.vercel.app/">
@@ -59,7 +59,7 @@ nav ul a{text-decoration:none;color:#d9d2c3;font-weight:500}nav ul a:hover{color
 .lang,.menu{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:600 15px 'Anek Bangla',sans-serif;cursor:pointer}
 .lang:hover{background:var(--gold);color:var(--navy)}
 .menu{display:none;width:44px;padding:0;font-size:20px}
-@media(max-width:860px){.menu{display:block}nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);border-bottom:1px solid #22324a;padding:8px 20px 16px}nav ul.open{display:flex}nav ul a{display:block;padding:12px 0}}
+@media(max-width:1100px){.menu{display:block}nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);border-bottom:1px solid #22324a;padding:8px 20px 16px}nav ul.open{display:flex}nav ul a{display:block;padding:12px 0}}
 </style>
 <style>
 .ann{background:var(--gold);color:var(--navy);font:600 15px "Anek Bangla",sans-serif;position:relative;z-index:21}
@@ -69,7 +69,7 @@ nav ul a{text-decoration:none;color:#d9d2c3;font-weight:500}nav ul a:hover{color
 <div class="ann" id="ann" hidden><div class="wrap"><span id="annt"></span><button id="annx" aria-label="Close">×</button></div></div>
 <nav><div class="wrap">
 <a class="brand" href="#top"><img src="img/logo.png" alt=""><b>MINDIVO</b></a>
-<ul id="navl"><li><a href="#shorts" data-i="nav1">ভিডিও</a></li><li><a href="#ideas" data-i="nav4">মূল শিক্ষা</a></li><li><a href="#challenge" data-i="nav5">৭ দিনের চ্যালেঞ্জ</a></li><li><a href="#books" data-i="nav6">বইয়ের তাক</a></li><li><a href="read" data-i="nav7">লাইব্রেরি</a></li><li><a href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener">YouTube</a></li></ul>
+<ul id="navl"><li><a href="#shorts" data-i="nav1">ভিডিও</a></li><li><a href="#lib" data-i="nav7">লাইব্রেরি</a></li><li><a href="#cert" data-i="navC">সার্টিফিকেট</a></li><li><a href="#ideas" data-i="nav4">মূল শিক্ষা</a></li><li><a href="#challenge" data-i="nav5">৭ দিনের চ্যালেঞ্জ</a></li><li><a href="#books" data-i="nav6">বইয়ের তাক</a></li><li><a href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener">YouTube</a></li></ul>
 <div class="nr"><button class="lang" id="lang" aria-label="Switch language">English</button><button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button></div>
 </div></nav>
 
@@ -101,11 +101,17 @@ html[lang=en] .stats b{font-family:'Bodoni Moda',serif}
 <p class="lead" data-i="lead">বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।</p>
 <div class="acts">
 <button class="btn fill" data-play="0" data-i="cta1">▶ প্রথম পর্ব দেখুন</button>
-<a class="btn line" href="#challenge" data-i="cta2">৭ দিনের চ্যালেঞ্জ</a>
+<a class="btn line" href="#lib" data-i="cta3">📖 লাইব্রেরি খুলুন</a>
 </div>
-<div class="stats"><div><b id="st1">১০</b><span data-i="st1">পর্ব</span></div><div><b data-i="st2v">১</b><span data-i="st2">বই শেষ</span></div><div><b data-i="st3v">৮টা</b><span data-i="st3">রোজ রাতে নতুন</span></div></div>
+<div class="stats"><div><b id="st1">১০</b><span data-i="st1">পর্ব</span></div><div><b data-i="stBv">৭</b><span data-i="stB">বই লাইব্রেরিতে</span></div><div><b data-i="stCv">৮০%</b><span data-i="stC">পেলেই সার্টিফিকেট</span></div><div><b data-i="st3v">৮টা</b><span data-i="st3">রোজ রাতে নতুন</span></div></div>
 </div>
+<div class="stage">
+<div class="fc fc1" aria-hidden="true" style="--bg:#123F35;--fg:#C9A24A"><small>MORGAN HOUSEL</small><b>সাইকোলজি<br>অব মানি</b></div>
+<div class="fc fc2" aria-hidden="true" style="--bg:#2A1E3A;--fg:#E3C27A"><small>CAL NEWPORT</small><b>ডিপ<br>ওয়ার্ক</b></div>
+<div class="fc fc3" aria-hidden="true" style="--bg:#5A2A22;--fg:#F2D6A2"><small>IKIGAI</small><b>ইকিগাই</b></div>
 <div class="phone" data-play="0" role="button" aria-label="Play"><em data-i="new">নতুন সিরিজ</em><video src="v/short-01.mp4" poster="img/short-01.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+<a class="chip cchip" href="#cert"><span aria-hidden="true">🎓</span><span data-i="chipC">বই পড়ুন, সার্টিফিকেট নিন</span></a>
+</div>
 </div><div class="hero-end"></div></header>
 
 <style>
@@ -123,6 +129,25 @@ html[lang=en] .stats b{font-family:'Bodoni Moda',serif}
 .prog{display:flex;align-items:center;gap:14px;margin:-12px 0 28px;color:var(--soft);font-size:15px}
 .prog .bar{flex:1;max-width:320px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}
 </style>
+
+<style>
+.soonband{background:linear-gradient(90deg,#0B2E27,#123F35 55%,#0B2E27);color:var(--cream);border-top:1px solid #2F6B55;border-bottom:1px solid #2F6B55}
+.soonband .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px}
+.soonband small{display:inline-block;font:700 13px "Anek Bangla";letter-spacing:.08em;color:#0B2E27;background:#C9A24A;border-radius:999px;padding:3px 12px}
+.soonband h3{font-size:clamp(24px,3vw,34px);margin:10px 0 6px}.soonband h3 span{color:#E7C873}
+.soonband p{margin:0;color:#b9cfc6;max-width:40em}
+.sthumbs{display:flex}.sthumbs img{width:86px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:2px solid #C9A24A;box-shadow:0 10px 24px rgba(0,0,0,.4);transition:transform .3s}
+.sthumbs img+img{margin-left:-22px}.sthumbs img:nth-child(1){transform:rotate(-6deg)}.sthumbs img:nth-child(3){transform:rotate(6deg)}
+.soonband:hover .sthumbs img{transform:none}
+@media(max-width:700px){.soonband .wrap{grid-template-columns:minmax(0,1fr)}.sthumbs{justify-content:center}}
+</style>
+<section class="soonband" aria-labelledby="soonh"><div class="wrap">
+<div><small data-i="soonk">শীঘ্রই আসছে</small>
+<h3 id="soonh"><span data-i="soonh1">নতুন সিরিজ:</span> <span data-i="soonh2" style="color:inherit">দ্য সাইকোলজি অব মানি</span></h3>
+<p data-i="soonp">ঝাড়ুদার কীভাবে রেখে গেলেন ৮০ লাখ ডলার? টাকা আর মনের সম্পর্ক নিয়ে ১০টি অ্যানিমেটেড গল্প, মানুষ আর চরিত্রসহ।</p></div>
+<div class="sthumbs"><img src="img/money-1.jpg" alt="" loading="lazy"><img src="img/money-2.jpg" alt="" loading="lazy"><img src="img/money-3.jpg" alt="" loading="lazy"></div>
+</div></section>
+
 <section class="sec" id="shorts"><div class="wrap">
 <div class="head rv">
 <div><h2 data-i="sh">অ্যাটমিক হ্যাবিটস: ১০টি শিক্ষা</h2>
@@ -132,6 +157,72 @@ html[lang=en] .stats b{font-family:'Bodoni Moda',serif}
 <div class="prog rv"><div class="bar"><i id="wbar"></i></div><span id="wtxt"></span></div>
 <div class="grid" id="grid"></div>
 </div></section>
+
+<style>
+.libsec{background:linear-gradient(180deg,var(--bg),light-dark(#efe6d2,#0d1928))}
+.lrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,250px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 26px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.lb{scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.lb:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(14,26,43,.22);border-color:var(--gold)}
+.lb .cv{position:relative;aspect-ratio:3/4;background:var(--bg2);color:var(--fg2);padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.lb .cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:rgba(0,0,0,.22)}
+.lb .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 45%)}
+.lb .cv small{font:600 12px "Anek Bangla";letter-spacing:.06em;opacity:.85;padding-left:8px}
+.lb .cv h3{font-size:27px;line-height:1.15;padding-left:8px}
+.lb .cv .au{font-size:13.5px;opacity:.9;padding-left:8px}
+.lb .cv .ru{width:44px;height:3px;background:currentColor;opacity:.6;margin:12px 0 10px 8px}
+.lb .tag{position:absolute;right:12px;top:12px;font:700 12px "Anek Bangla";background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:4px 10px;z-index:1}
+.lb .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.lb .bd p{margin:0;font-size:14.5px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lb .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:600 13.5px "Anek Bangla";color:var(--soft)}
+.lb .ft .cc{color:#2f8a5f;display:inline-flex;gap:6px;align-items:center}
+.lb .go{color:var(--gold);font:700 14.5px "Anek Bangla"}
+.lnav{display:flex;gap:10px}.lnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-size:20px;cursor:pointer}.lnav button:hover{background:var(--gold);color:var(--navy)}
+</style>
+<section class="sec libsec" id="lib"><div class="wrap">
+<div class="head rv"><div><span class="eyebrow" data-i="libk">MINDIVO লাইব্রেরি</span><h2 data-i="libh">৭টি বই, সহজ বাংলায়</h2><p data-i="libp">অধ্যায়ভিত্তিক সারসংক্ষেপ আর বিনামূল্যের ক্লাসিক বই। পড়া শেষ করে কুইজ দিন, পেয়ে যান সার্টিফিকেট।</p></div>
+<div class="lnav"><button type="button" id="lprev" aria-label="Previous">‹</button><button type="button" id="lnext" aria-label="Next">›</button></div></div>
+<div class="lrow rv" id="lrow"></div>
+</div></section>
+
+<style>
+.certsec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.steps{list-style:none;margin:26px 0 30px;padding:0;display:grid;gap:14px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:16px 18px;border-radius:18px;border:1px solid #2a3b55;background:var(--navy2)}
+.steps li::before{counter-increment:st;content:counter(st);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font:700 22px "Anek Bangla"}
+.steps b{display:block;color:var(--cream);font-size:18px}.steps span{color:#b9b3a6;font-size:15px}
+.mcert{position:relative;aspect-ratio:1.414;border-radius:10px;background:#F7F1E3;color:#1b2433;padding:7%;box-shadow:0 40px 80px rgba(0,0,0,.45);transform:rotate(-2.5deg);transition:transform .4s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.mcert:hover{transform:rotate(0) scale(1.02)}
+.mcert::before{content:"";position:absolute;inset:14px;border:2px solid #B8975A;border-radius:6px}
+.mcert::after{content:"";position:absolute;inset:22px;border:1px solid rgba(184,151,90,.5);border-radius:4px}
+.mcert small{font:600 clamp(10px,1.2vw,13px) "Anek Bangla";letter-spacing:.24em;color:#8a6d35}
+.mcert h3{font:600 clamp(20px,2.6vw,32px) "Bodoni Moda",serif;margin:8px 0 4px;color:#0E1A2B}
+.mcert p{margin:0;font-size:clamp(11px,1.3vw,14px);color:#5b6270}
+.mcert .nm{font:400 clamp(22px,3vw,38px) "Tiro Bangla",serif;color:#8a6d35;margin:10px 0 6px;border-bottom:1px solid #d9c79f;padding:0 24px 4px}
+.mcert .seal{position:absolute;right:9%;bottom:12%;width:clamp(54px,8vw,84px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d4b47a,#B8975A 60%,#8a6d35);display:grid;place-items:center;color:#0E1A2B;font:700 clamp(10px,1.1vw,13px) "Anek Bangla";box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.mcert .id{position:absolute;left:9%;bottom:12%;font:600 clamp(9px,1vw,12px) ui-monospace,monospace;color:#8a6d35}
+.cacts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.certsec .wrap{grid-template-columns:minmax(0,1fr)}.mcert{max-width:520px;margin:10px auto 0;width:100%}}
+</style>
+<section class="sec dark certsec" id="cert"><div class="wrap">
+<div class="rv"><span class="eyebrow" data-i="cek">সার্টিফিকেট</span><h2 style="font-size:clamp(30px,4vw,46px)" data-i="ceh">বই শেষ করুন, সার্টিফিকেট নিন</h2>
+<p class="sub" data-i="cep">শুধু পড়লেই হবে না, বুঝতেও হবে। প্রতিটি বইয়ের শেষে আছে একটা কঠিন কুইজ। ৮০% পেলে পাবেন যাচাইযোগ্য সার্টিফিকেট, নিজস্ব আইডিসহ।</p>
+<ol class="steps">
+<li><div><b data-i="ce1">পুরো বই পড়ুন</b><span data-i="ce1p">লাইব্রেরিতে প্রতিটি অধ্যায় পড়া শেষ করুন।</span></div></li>
+<li><div><b data-i="ce2">কুইজে ৮০% পান</b><span data-i="ce2p">সময়ের মধ্যে কঠিন প্রশ্নের উত্তর দিন।</span></div></li>
+<li><div><b data-i="ce3">সার্টিফিকেট শেয়ার করুন</b><span data-i="ce3p">ছবি ডাউনলোড করুন, প্রিন্ট করুন বা LinkedIn-এ যোগ করুন।</span></div></li>
+</ol>
+<div class="cacts"><a class="btn fill" href="#lib" data-i="ceb1">পড়া শুরু করুন</a><a class="btn line" href="cert?demo=1" data-i="ceb2">নমুনা সার্টিফিকেট</a><a class="btn line" href="cert" data-i="ceb3">সার্টিফিকেট যাচাই</a></div>
+</div>
+<a class="mcert rv" href="cert?demo=1" aria-label="Sample certificate" style="text-decoration:none">
+<small>CERTIFICATE OF COMPLETION</small>
+<h3>MINDIVO</h3>
+<p data-i="mc1">এই মর্মে প্রত্যয়ন করা হচ্ছে যে</p>
+<div class="nm" data-i="mc2">আপনার নাম</div>
+<p data-i="mc3">সফলভাবে “অ্যাটমিক হ্যাবিটস” পড়ে কুইজে উত্তীর্ণ হয়েছেন</p>
+<span class="id">MDV-XXXX-XXXX</span><span class="seal">MINDIVO</span>
+</a>
+</div></section>
+
 
 <style>
 .ideas{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
@@ -288,7 +379,57 @@ footer a{color:#cfc8b8}
 <p data-i="cp">নতুন ভিডিও পেতে ইউটিউবে MINDIVO সাবস্ক্রাইব করুন, লাইক দিন, আর কমেন্টে আপনার ভাবনা লিখুন।</p>
 <a class="btn fill" href="https://www.youtube.com/@mindivo.bangla-r1g?sub_confirmation=1" target="_blank" rel="noopener" data-i="cb">ইউটিউবে সাবস্ক্রাইব করুন</a></div>
 </div></section>
-<footer><div class="wrap"><span><b>MINDIVO</b> · Read. Think. Evolve. · <a href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener">youtube.com/@mindivo.bangla-r1g</a></span><span data-i="copy">© ২০২৬ MINDIVO</span></div></footer>
+<footer><div class="wrap fgrid">
+<div class="fb"><a class="brand" href="#top"><img src="img/logo.png" alt=""><b>MINDIVO</b></a><p data-i="ftag">বাংলায় সিনেমাটিক বুক রিভিউ। পড়ুন। ভাবুন। বিকশিত হোন।</p>
+<a class="ytl" href="https://www.youtube.com/@mindivo.bangla-r1g" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#d23a2f"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>@mindivo.bangla-r1g</a></div>
+<div><h4 data-i="fh1">দেখুন</h4><ul><li><a href="#shorts" data-i="nav1">ভিডিও</a></li><li><a href="#ideas" data-i="nav4">মূল শিক্ষা</a></li><li><a href="#challenge" data-i="nav5">৭ দিনের চ্যালেঞ্জ</a></li></ul></div>
+<div><h4 data-i="fh2">পড়ুন</h4><ul><li><a href="read" data-i="nav7">লাইব্রেরি</a></li><li><a href="#books" data-i="nav6">বইয়ের তাক</a></li><li><a href="cert" data-i="ceb3">সার্টিফিকেট যাচাই</a></li></ul></div>
+<div><h4 data-i="fh3">যুক্ত থাকুন</h4><ul><li><a href="https://www.youtube.com/@mindivo.bangla-r1g?sub_confirmation=1" target="_blank" rel="noopener" data-i="cb">ইউটিউবে সাবস্ক্রাইব করুন</a></li><li><a href="#subscribe" data-i="fmail">ইমেইলে খবর</a></li></ul></div>
+</div><div class="wrap fbot"><span>Read. Think. Evolve.</span><span data-i="copy">© ২০২৬ MINDIVO</span></div></footer>
+
+<style>
+/* ===== v2 polish ===== */
+:root{--bg2:#0E1A2B;--fg2:#B8975A}
+body{font-size:17.5px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 13.5px "Anek Bangla";letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.head h2,.sec>.wrap>h2{letter-spacing:-.01em}
+.sec{padding:96px 0}
+.btn{box-shadow:0 1px 0 rgba(255,255,255,.08) inset}.btn.fill{box-shadow:0 10px 24px rgba(184,151,90,.28)}.btn:hover{transform:translateY(-2px)}
+.card{border-radius:20px}.card:hover{box-shadow:0 24px 50px rgba(14,26,43,.24);border-color:var(--gold)}
+nav{background:rgba(11,21,34,.82);backdrop-filter:saturate(1.4) blur(12px)}
+nav ul a{position:relative;padding:6px 0}nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+nav ul a:hover::after,nav ul a.on::after{transform:none}nav ul a.on{color:var(--gold)}
+.hero{padding-top:72px}
+.hero h1{font-size:clamp(44px,6.4vw,80px)}
+.hero .wrap{min-height:min(640px,80vh)}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));max-width:600px}
+.stats b{font-size:32px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage{position:relative;justify-self:center;width:min(440px,92vw);display:grid;place-items:center;padding:10px 0}
+.stage .phone{z-index:2}
+.fc{position:absolute;width:150px;aspect-ratio:2/3;border-radius:5px 12px 12px 5px;background:var(--bg);color:var(--fg);padding:16px 12px 14px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 8px 0 0 rgba(0,0,0,.25),0 22px 40px rgba(0,0,0,.45);animation:fl 7s ease-in-out infinite;z-index:1}
+.fc small{font:700 9.5px "Anek Bangla";letter-spacing:.12em;opacity:.8}.fc b{font:400 21px/1.15 "Tiro Bangla",serif}
+.fc1{left:-34px;top:70px;--r:-12deg}.fc2{right:-40px;top:20px;--r:10deg;animation-delay:-2.3s}.fc3{right:-24px;bottom:30px;--r:7deg;animation-delay:-4.6s;width:132px}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(var(--r))}}
+.chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 14.5px "Anek Bangla";border-radius:999px;padding:9px 16px}
+.cchip{position:absolute;left:-10px;bottom:26px;z-index:3;background:var(--cream);color:var(--navy);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.cchip:hover{background:#fff}
+@media(max-width:1100px){.fc1{left:-6px}.fc2{right:-6px}.fc3{right:0}}@media(max-width:860px){.fc1{left:2px}.fc2{right:2px}.cchip{left:4px}}
+@media(max-width:480px){.fc{width:110px}.fc b{font-size:16px}.fc3{width:100px}}
+.shelf .cover{border-radius:6px 16px 16px 6px}
+footer{padding:56px 0 0;background:#060d17}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:34px}
+.fgrid h4{margin:0 0 12px;color:var(--cream);font:700 14px "Anek Bangla";letter-spacing:.1em;text-transform:uppercase}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.fgrid a{text-decoration:none;color:#aab0ba}.fgrid a:hover{color:var(--gold)}
+.fb p{margin:14px 0;color:#8b9099;max-width:24em}
+.ytl{display:inline-flex;align-items:center;gap:8px}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;padding-bottom:24px;border-top:1px solid #1a2638;font-size:13.5px}
+@media(max-width:820px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-column:1/-1}}
+html[lang=bn] .eyebrow,html[lang=bn] .fgrid h4{letter-spacing:.02em;text-transform:none}
+.certsec{background:radial-gradient(60% 80% at 80% 40%,rgba(184,151,90,.16),transparent 70%),#0A1424}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.meta{padding:10px 12px 14px}.meta h3{font-size:16.5px}.meta small{font-size:12.5px}.thumb .pl{width:38px;height:38px;font-size:15px}.sec{padding:72px 0}}
+</style>
 
 <style>
 dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
@@ -366,7 +507,7 @@ dialog::backdrop{background:rgba(5,10,18,.9)}
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const C=window.MINDIVO_CONFIG||{REFRESH_SECONDS:20};
 const T={
-bn:{nav1:"ভিডিও",nav4:"মূল শিক্ষা",nav5:"৭ দিনের চ্যালেঞ্জ",nav6:"বইয়ের তাক",nav7:"লাইব্রেরি",lch:"📖 MINDIVO লাইব্রেরি",lcp:"বইয়ের অধ্যায়ভিত্তিক সারসংক্ষেপ আর বিনামূল্যের ক্লাসিক বই পড়ুন, এখানেই।",lcb:"লাইব্রেরি খুলুন",rdsum:"📖 সারসংক্ষেপ পড়ুন",kick:"বাংলায় সিনেমাটিক বুক রিভিউ",h1a:"পড়ুন। ভাবুন।",h1b:"বিকশিত হোন।",
+bn:{navC:"সার্টিফিকেট",cta3:"📖 লাইব্রেরি খুলুন",stBv:"৭",stB:"বই লাইব্রেরিতে",stCv:"৮০%",stC:"পেলেই সার্টিফিকেট",chipC:"বই পড়ুন, সার্টিফিকেট নিন",soonk:"শীঘ্রই আসছে",soonh1:"নতুন সিরিজ:",soonh2:"দ্য সাইকোলজি অব মানি",soonp:"ঝাড়ুদার কীভাবে রেখে গেলেন ৮০ লাখ ডলার? টাকা আর মনের সম্পর্ক নিয়ে ১০টি অ্যানিমেটেড গল্প, মানুষ আর চরিত্রসহ।",libk:"MINDIVO লাইব্রেরি",libh:"৭টি বই, সহজ বাংলায়",libp:"অধ্যায়ভিত্তিক সারসংক্ষেপ আর বিনামূল্যের ক্লাসিক বই। পড়া শেষ করে কুইজ দিন, পেয়ে যান সার্টিফিকেট।",lsum:"সারসংক্ষেপ",lfull:"পুরো বই",lchap:"টি অধ্যায়",lcert:"🎓 সার্টিফিকেট",lgo:"পড়ুন →",cek:"সার্টিফিকেট",ceh:"বই শেষ করুন, সার্টিফিকেট নিন",cep:"শুধু পড়লেই হবে না, বুঝতেও হবে। প্রতিটি বইয়ের শেষে আছে একটা কঠিন কুইজ। ৮০% পেলে পাবেন যাচাইযোগ্য সার্টিফিকেট, নিজস্ব আইডিসহ।",ce1:"পুরো বই পড়ুন",ce1p:"লাইব্রেরিতে প্রতিটি অধ্যায় পড়া শেষ করুন।",ce2:"কুইজে ৮০% পান",ce2p:"সময়ের মধ্যে কঠিন প্রশ্নের উত্তর দিন।",ce3:"সার্টিফিকেট শেয়ার করুন",ce3p:"ছবি ডাউনলোড করুন, প্রিন্ট করুন বা LinkedIn-এ যোগ করুন।",ceb1:"পড়া শুরু করুন",ceb2:"নমুনা সার্টিফিকেট",ceb3:"সার্টিফিকেট যাচাই",mc1:"এই মর্মে প্রত্যয়ন করা হচ্ছে যে",mc2:"আপনার নাম",mc3:"সফলভাবে “অ্যাটমিক হ্যাবিটস” পড়ে কুইজে উত্তীর্ণ হয়েছেন",ftag:"বাংলায় সিনেমাটিক বুক রিভিউ। পড়ুন। ভাবুন। বিকশিত হোন।",fh1:"দেখুন",fh2:"পড়ুন",fh3:"যুক্ত থাকুন",fmail:"ইমেইলে খবর",nav1:"ভিডিও",nav4:"মূল শিক্ষা",nav5:"৭ দিনের চ্যালেঞ্জ",nav6:"বইয়ের তাক",nav7:"লাইব্রেরি",lch:"📖 MINDIVO লাইব্রেরি",lcp:"বইয়ের অধ্যায়ভিত্তিক সারসংক্ষেপ আর বিনামূল্যের ক্লাসিক বই পড়ুন, এখানেই।",lcb:"লাইব্রেরি খুলুন",rdsum:"📖 সারসংক্ষেপ পড়ুন",kick:"বাংলায় সিনেমাটিক বুক রিভিউ",h1a:"পড়ুন। ভাবুন।",h1b:"বিকশিত হোন।",
 lead:"বই পড়ার সময় নেই? MINDIVO প্রতিটি বিখ্যাত বইয়ের মূল শিক্ষা সহজ বাংলায়, অ্যানিমেশনে তুলে ধরে। কয়েক মিনিটেই বুঝে নিন বইটির আসল ভাবনা, আর কাজে লাগান নিজের জীবনে।",
 cta1:"▶ প্রথম পর্ব দেখুন",cta2:"৭ দিনের চ্যালেঞ্জ",st1:"পর্ব",st2v:"১",st2:"বই শেষ",st3v:"৮টা",st3:"রোজ রাতে নতুন",new:"নতুন সিরিজ",
 sh:"অ্যাটমিক হ্যাবিটস: ১০টি শিক্ষা",sp:"জেমস ক্লিয়ারের বিখ্যাত বই থেকে ছোট অভ্যাস, বড় পরিবর্তনের ১০টি শিক্ষা, প্রতিটি এক মিনিটের মতো।",
@@ -387,7 +528,7 @@ mn:"যোগ দিলে আপনার ইমেইল শুধু MINDIVO-
 ch:"ভালো লাগলে সাথে থাকুন",cp:"নতুন ভিডিও পেতে ইউটিউবে MINDIVO সাবস্ক্রাইব করুন, লাইক দিন, আর কমেন্টে আপনার ভাবনা লিখুন।",cb:"ইউটিউবে সাবস্ক্রাইব করুন",copy:"© ২০২৬ MINDIVO",
 spsub:"বাংলায় সিনেমাটিক বুক রিভিউ",sptext:"ভিডিও ভালো লাগলে চ্যানেলটি সাবস্ক্রাইব করুন। প্রতিদিন রাত ৮টায় নতুন পর্ব আসছে।",spbtn:"সাবস্ক্রাইব করুন",spnext:"আপনার পরের পর্ব",spall:"সব পর্ব দেখেছেন! আবার দেখুন",spcd:"পরের নতুন পর্ব আসছে",sps1:"১. সাবস্ক্রাইব",sps2:"২. 🔔 সব নোটিফিকেশন",sps3:"৩. রাত ৮টায় দেখুন",
 switch:"English",videos:"{n}টি ভিডিও",ep:"পর্ব {n}",soon:"শীঘ্রই আসছে",watch:"দেখুন"},
-en:{nav1:"Videos",nav4:"Key ideas",nav5:"7-day challenge",nav6:"Bookshelf",nav7:"Library",lch:"📖 MINDIVO Library",lcp:"Read chapter-by-chapter book summaries and free classic books, right here.",lcb:"Open the library",rdsum:"📖 Read the summary",kick:"Cinematic book reviews in Bangla",h1a:"Read. Think.",h1b:"Evolve.",
+en:{navC:"Certificate",cta3:"📖 Open the library",stBv:"7",stB:"books in the library",stCv:"80%",stC:"to earn a certificate",chipC:"Read a book, earn a certificate",soonk:"Coming soon",soonh1:"New series:",soonh2:"The Psychology of Money",soonp:"How did a janitor leave $8 million? Ten animated stories about money and the mind, with characters and people.",libk:"MINDIVO Library",libh:"7 books, in simple Bangla",libp:"Chapter-by-chapter summaries and free classics. Finish a book, pass the quiz, earn a certificate.",lsum:"Summary",lfull:"Full book",lchap:" chapters",lcert:"🎓 Certificate",lgo:"Read →",cek:"Certificate",ceh:"Finish a book, earn a certificate",cep:"Reading is not enough; understanding is. Every book ends with a hard quiz. Score 80% and get a verifiable certificate with its own ID.",ce1:"Read the whole book",ce1p:"Finish every chapter in the library.",ce2:"Score 80% on the quiz",ce2p:"Answer hard questions within the time limit.",ce3:"Share your certificate",ce3p:"Download the image, print it or add it to LinkedIn.",ceb1:"Start reading",ceb2:"Sample certificate",ceb3:"Verify a certificate",mc1:"This is to certify that",mc2:"Your name",mc3:"has read “Atomic Habits” and passed the quiz",ftag:"Cinematic book reviews in Bangla. Read. Think. Evolve.",fh1:"Watch",fh2:"Read",fh3:"Stay connected",fmail:"News by email",nav1:"Videos",nav4:"Key ideas",nav5:"7-day challenge",nav6:"Bookshelf",nav7:"Library",lch:"📖 MINDIVO Library",lcp:"Read chapter-by-chapter book summaries and free classic books, right here.",lcb:"Open the library",rdsum:"📖 Read the summary",kick:"Cinematic book reviews in Bangla",h1a:"Read. Think.",h1b:"Evolve.",
 lead:"No time to read? MINDIVO turns the big ideas of famous books into short, animated videos in simple Bangla. Get the heart of a book in minutes, and put it to work in your own life.",
 cta1:"▶ Watch episode 1",cta2:"7-day challenge",st1:"episodes",st2v:"1",st2:"book done",st3v:"8 PM",st3:"new every night",new:"New series",
 sh:"Atomic Habits: 10 lessons",sp:"Ten lessons on small habits and big change from James Clear's bestseller, each about a minute long.",
@@ -541,7 +682,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>{const v=T[L][e.dataset.i];if(v!=null)e.textContent=v});
   $('lang').textContent=T[L].switch;$('em').placeholder=tr('mph');
   document.title=L==='en'?'MINDIVO: Read. Think. Evolve.':'MINDIVO';
-  renderLaws();renderOne();renderDays();renderShelf();if(all.length)render();if(typeof renderSP==='function'&&spShown)renderSP();if(typeof renderBanner==='function')renderBanner();
+  renderLaws();renderOne();renderDays();renderShelf();if(all.length)render();if(typeof renderSP==='function'&&spShown)renderSP();if(typeof renderBanner==='function')renderBanner();if(typeof renderLib==='function')renderLib();
 }
 $('lang').onclick=()=>{L=L==='bn'?'en':'bn';store.set('mindivo-lang2',L);applyLang()};
 $('menu').onclick=()=>{const o=$('navl').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
@@ -594,6 +735,35 @@ fetch('/api/site',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{if(!o
     if(T.bn[k]!==undefined){if(v.bn)T.bn[k]=v.bn;if(v.en)T.en[k]=v.en}
   }
   applyLang()}).catch(()=>{});
+
+/* ---------- v2: library row + scroll-spy ---------- */
+let LIBS=[];
+function renderLib(){
+  const row=$('lrow');if(!row||!LIBS.length)return;
+  row.innerHTML='';
+  LIBS.forEach(b=>{
+    const a=document.createElement('a');a.className='lb';a.href='read#'+b.slug;
+    const en=L==='en';
+    const cv=document.createElement('div');cv.className='cv';cv.style.setProperty('--bg2',b.bg||'#0E1A2B');cv.style.setProperty('--fg2',b.fg||'#B8975A');
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=b.kind==='full'?tr('lfull'):tr('lsum');
+    const sm=document.createElement('small');sm.textContent='MINDIVO';
+    const mid=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=en?(b.title_en||b.title):b.title;
+    const ru=document.createElement('div');ru.className='ru';
+    const au=document.createElement('div');au.className='au';au.textContent=en?(b.author_en||b.author):b.author;
+    mid.append(h,ru,au);cv.append(tag,sm,mid);
+    const bd=document.createElement('div');bd.className='bd';
+    const p=document.createElement('p');p.textContent=en?(b.blurb_en||b.blurb):b.blurb;
+    const ft=document.createElement('div');ft.className='ft';
+    const ch=document.createElement('span');ch.textContent=num(b.chapters||0)+tr('lchap');
+    const cc=document.createElement('span');cc.className='cc';cc.textContent=tr('lcert');
+    ft.append(ch,cc);
+    const go=document.createElement('span');go.className='go';go.textContent=tr('lgo');
+    bd.append(p,ft,go);a.append(cv,bd);row.append(a)});
+}
+fetch('books/index.json').then(r=>r.json()).then(j=>{LIBS=Array.isArray(j)?j:[];const n=LIBS.length;if(n){T.bn.stBv=bn(n);T.en.stBv=String(n);T.bn.libh=bn(n)+'টি বই, সহজ বাংলায়';T.en.libh=n+' books, in simple Bangla';applyLang()}}).catch(()=>{});
+{const step=d=>{const r=$('lrow');if(r)r.scrollBy({left:d*Math.min(r.clientWidth*.8,540),behavior:'smooth'})};$('lprev').onclick=()=>step(-1);$('lnext').onclick=()=>step(1)}
+if('IntersectionObserver' in window){const links=[...document.querySelectorAll('#navl a[href^="#"]')];const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)spy.observe(t)})}
 applyLang();refresh();loadVotes();setInterval(refresh,(C.REFRESH_SECONDS||20)*1000);
 }
 </script>
